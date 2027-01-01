@@ -1,0 +1,23 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const noop=()=>{};const node=()=>({innerHTML:'',textContent:'',dataset:{},style:{},classList:{add:noop,remove:noop,contains:()=>false,toggle:noop},addEventListener:noop,focus:noop,querySelector:()=>null,querySelectorAll:()=>[],setAttribute:noop,scrollIntoView:noop});const els=new Map();const get=k=>{if(!els.has(k))els.set(k,node());return els.get(k)};
+const context={window:{scrollTo:noop,addEventListener:noop,scrollY:0},document:{querySelector:get,getElementById:k=>get('#'+k),addEventListener:noop,title:''},location:{hash:'#home'},localStorage:{getItem:()=>null,setItem:noop},setInterval:noop,setTimeout:noop,clearTimeout:noop,console,confirm:()=>true,Date};vm.createContext(context);
+for(const f of ['curriculum.js','week1.js','week1-ui.js','app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f});
+const run=s=>vm.runInContext(s,context);
+const ls=run('lessons.filter(l=>l.week===1)');assert.equal(ls.length,4);assert.equal(ls.reduce((a,l)=>a+l.deep.chapters.length,0),17);
+assert.equal(ls.reduce((a,l)=>a+l.quiz.length,0),96);assert.equal(ls.reduce((a,l)=>a+l.interviews.length,0),67);
+assert.equal(ls.reduce((a,l)=>a+l.tasks.length,0),30);assert.equal(ls.reduce((a,l)=>a+l.code.length,0),8);
+for(const l of ls){assert.equal(new Set(l.quiz.map(q=>q.id)).size,l.quiz.length);assert.ok(l.quiz.every(q=>q.options.length===4&&q.answer>=0&&q.answer<4&&new Set(q.options).size===4));assert.ok(l.deep.interviews.every(q=>q.source?.url.startsWith('https://')));assert.ok(l.deep.chapters.every(c=>c.body.length>600));}
+assert.equal(run('mockItems().length'),32);assert.equal(run('new Set(mockItems().map(({q})=>q.id)).size'),32);
+assert.match(run("week1Reading(byId['cloud-01'])"),/Cloud Computing: Overview/);
+assert.match(run("week1SourceAudit(byId['edge-01'])"),/not verified/);
+assert.match(run("quiz(byId['distributed-01'])"),/not PYQs/);
+assert.match(run("practice(byId['algorithms-01'])"),/LeetCode 704/);
+assert.match(run("interviews(byId['cloud-01'])"),/GeeksforGeeks/);
+assert.equal(run("sanitize({version:1,read:{'cloud-01':true},chapterRead:{'cloud-01-ch1':true,unknown:true}}).chapterRead['cloud-01-ch1']"),true);
+assert.equal(run("sanitize({version:1,read:{'cloud-01':true}}).read['cloud-01']"),true);
+assert.match(run("markdown("+JSON.stringify("**bold**\n\n| A | B |\n|---|---|\n| 1 | 2 |")+")"),/<table/);
+assert.ok(!run("markdown('<img src=x onerror=alert(1)>')").includes('<img'));
+assert.match(run("markdown('[bad](javascript:alert(1))')"),/javascript/);
+run("mockState={mode:'running',answers:{},deadline:Date.now()+25000,items:mockItems()}");assert.match(run('mockPage()'),/Submit mock/);
+run("mockState.mode='done'");assert.match(run('mockPage()'),/0 \/ 32 correct/);
+console.log('PASS: Week 1 data, source links, 17 lectures, 96 MCQs, 67 interview prompts, 30 tasks, 8 examples, 32-question mock, renderer and progress compatibility.');
