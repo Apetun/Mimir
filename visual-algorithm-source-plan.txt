@@ -1,0 +1,17 @@
+# section|consolidation paragraph|file lecture number|page.frame (1 based)|caption
+algorithms-01-ch2-s1|0|1|3.1|The lecturer highlights the first minimum search in the example [4,2,1,3]: j is the location of 1; reverse the segment from i to j.
+algorithms-01-ch2-s1|0|1|3.2|The result of the first reversal fixes 1 at the front. On the next iteration the algorithm searches only the remaining suffix.
+algorithms-01-ch2-s1|1|1|4.1|A singleton reversal is still a step with cost one. The already-fixed element is not reconsidered.
+algorithms-01-ch2-s1|1|1|4.2|The last nontrivial reversal sorts the remaining suffix.
+algorithms-01-ch2-s2|0|1|9.1|The instructor's Reversort cost example counts the length of each reversed segment, including endpoints.
+algorithms-01-ch2-s2|0|1|10.3|Total cost accumulates even if a reversal is a singleton; in this example total cost is 3+1+2=6.
+algorithms-01-ch3-s2|1|2|8.1|The archived lecture develops the recursive construction by separating the first reversal cost from the suffix cost.
+algorithms-01-ch3-s2|1|2|8.3|The construction restores the desired suffix while locating the smallest value so that the first reversal incurs the selected cost.
+algorithms-01-ch4-s3|0|3|16.1|The source derives ratio regions for the Number Game using A and B. In the unresolved region a single subtraction creates the next position.
+algorithms-01-ch4-s3|0|3|17.1|Further applications of the forced-move recurrence produce narrower bounds.
+algorithms-01-ch4-s3|1|3|19.1|The lecture tabulates successive inequalities defining the winning and losing ranges; this leads to consecutive Fibonacci ratios approaching the golden ratio.
+algorithms-01-ch5-s1|1|4|4.1|The lecturer experiments with individual values of n and traces the program's state before deriving an invariant.
+algorithms-01-bridge-1-s2|0|5|11.1|The archived colour-coded picture illustrates the separation of elements by index parity, independent sorting and interleaving.
+algorithms-01-bridge-2-s2|0|6|10.1|Source diagram of the search for minimum feasible meeting time: feasibility determines which side of the search interval is retained.
+algorithms-01-bridge-3-s1|0|7|2.1|Course illustration of a ship on the coordinate grid with a periodic weather forecast. Displacement combines wind and the captain's chosen action.
+algorithms-01-bridge-3-s2|0|7|10.1|Course illustration of a wind-only position and the area reachable with the captain's own moves. The reachability test becomes a Manhattan-distance inequality.

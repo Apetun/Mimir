@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const noop=()=>{};const node=()=>({innerHTML:'',textContent:'',dataset:{},style:{},classList:{add:noop,remove:noop,contains:()=>false,toggle:noop},addEventListener:noop,focus:noop,querySelector:()=>null,querySelectorAll:()=>[],setAttribute:noop,scrollIntoView:noop});const els=new Map();const get=k=>{if(!els.has(k))els.set(k,node());return els.get(k)};
 const context={window:{scrollTo:noop,addEventListener:noop,scrollY:0},document:{querySelector:get,getElementById:k=>get('#'+k),addEventListener:noop,title:''},location:{hash:'#home'},localStorage:{getItem:()=>null,setItem:noop},setInterval:noop,setTimeout:noop,clearTimeout:noop,console,confirm:()=>true,Date};vm.createContext(context);
-for(const f of ['curriculum.js','week1.js','week1-ui.js','textbook-cloud.js','textbook-distributed.js','textbook-edge.js','textbook-algorithms.js','slide-decks.js','source-practice.js','textbook-ui.js','app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f});
+for(const f of ['curriculum.js','week1.js','week1-ui.js','textbook-cloud.js','textbook-distributed.js','textbook-edge.js','textbook-algorithms.js','slide-decks.js','source-practice.js','visuals-index.js','visuals-ui.js','textbook-ui.js','app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f});
 const run=s=>vm.runInContext(s,context);
 const ls=run('lessons.filter(l=>l.week===1)');assert.equal(ls.length,4);assert.equal(ls.reduce((a,l)=>a+l.deep.chapters.length,0),17);
 assert.equal(ls.reduce((a,l)=>a+l.quiz.length,0),112);assert.equal(ls.reduce((a,l)=>a+l.interviews.length,0),67);
@@ -52,3 +52,16 @@ assert.match(reading,/<details class="source-text" data-source-details="[^"]+"\s
 console.log('PASS: consolidated lessons in all 73 sections, 31k+ instructional words and closed optional source panels');
 console.log('PASS: 73 sequential sections, 13 Week 1 + 3 bridge source PDFs, four Edge lecture transcripts, standalone slide decks, persisted progress and chapter completion');
 console.log('PASS: Week 1 data, source links, 17 lectures, 112 MCQs, 67 interview prompts, 30 tasks, 8 examples, 32-question mock, renderer and progress compatibility.');
+const visualManifest=context.window.MIMIR_VISUALS;assert.equal(visualManifest.figureCount,138);assert.equal(Object.keys(visualManifest.sections).length,73);
+assert.equal(visualManifest.coverage.cloud.length,134);assert.equal(visualManifest.coverage.distributed.length,91);
+const allFigures=Object.values(visualManifest.sections).flat();assert.equal(new Set(allFigures.map(f=>f.id)).size,138);
+for(const [sid,items] of Object.entries(visualManifest.sections)){
+ const c=sid.replace(/-s\d+$/,''),sec=run('TEXTBOOK['+JSON.stringify(c)+'].sections.find(s=>s.id==='+JSON.stringify(sid)+')');
+ assert.ok(sec);const html=run('illustratedMarkdown(TEXTBOOK['+JSON.stringify(c)+'].sections.find(s=>s.id==='+JSON.stringify(sid)+'))');
+ assert.equal((html.match(/class="inline-figure"/g)||[]).length,items.length);
+ for(const f of items){assert.ok(sec.body.includes(f.anchor));assert.ok(html.includes(f.id));assert.ok(f.caption.length>35&&f.width>0&&f.height>0);assert.ok(fs.existsSync('visuals/'+f.chapter+'.js'));}
+}
+for(const file of fs.readdirSync('visuals')) vm.runInContext(fs.readFileSync('visuals/'+file,'utf8'),context);
+for(const f of allFigures){const uri=context.window.MIMIR_VISUAL_ASSETS[f.id];assert.ok(uri.startsWith('data:image/webp;base64,'));assert.equal(Buffer.from(uri.split(',')[1],'base64').subarray(0,4).toString(),'RIFF');}
+assert.match(run("week1SourceAudit(byId['cloud-01'])"),/Slide-to-section crosswalk \(134 slides\)/);
+console.log('PASS: 138 inline figures, all 73 sections, 20 lazy-load bundles, valid WebP headers, unique figure IDs, 225 slide mappings.');

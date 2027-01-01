@@ -1,0 +1,80 @@
+# course-section|paragraph from consolidation (0-based)|source slide|caption and interpretation
+cloud-01-ch1-s3|0|7|Centralized versus distributed computation. Compare where computation and control reside: a central processor serves terminals, while separately executing computers communicate over a network.
+cloud-01-ch1-s3|1|8|A distributed system's separate processors and memories. Follow the communication links instead of assuming shared memory.
+cloud-01-ch2-s1|0|17|Client-server model: requests originate at clients and are directed to the appropriate server processes. Multiple clients may request one server's resources.
+cloud-01-ch2-s1|1|18|Peer architecture: peer processes can provide and consume resources; communication is not restricted to one dedicated central server.
+cloud-01-ch2-s2|1|27|Grid components and virtual organizations. The overlapping groups, users and sites show how sharing crosses administrative boundaries.
+cloud-01-ch2-s2|3|24|Scientific grid applications: heterogeneous simulations, visualization and data resources share a distributed research infrastructure.
+cloud-01-ch2-s3|0|32|Cluster architecture: individual computing nodes and their local resources join through an interconnect; the interconnect is not the same as SMP shared memory.
+cloud-01-ch2-s4|0|36|Utility-service analogy: consumer demand is served by a provider's shared infrastructure without each consumer constructing the whole system.
+cloud-01-ch2-s4|1|38|Utility computing's on-demand cyberinfrastructure: provisioning and managed services connect consumers to pooled capacity.
+cloud-01-ch2-s5|0|39|Supplier and consumer responsibilities in the utility model: interpret the overlap as contractual and service-management concerns, not shared ownership of all equipment.
+cloud-01-ch2-s5|2|43|Cloud abstraction: heterogeneous access devices request computing and storage services over the network. The cloud symbol hides the underlying allocation details.
+cloud-01-ch3-s2|1|53|Service-model pyramid: the layers indicate levels of supplied abstraction, from infrastructure to platforms and complete applications. Deployment ownership is a separate question.
+cloud-01-ch3-s3|0|55|Virtual workspace: a provisioned execution environment includes operating system, applications and virtual resources with access through a network interface.
+cloud-01-ch3-s3|1|56|Virtual machines and the hypervisor: separate guest operating systems sit on virtual hardware and share a physical machine under a monitor.
+cloud-01-ch3-s4|3|72|Lecture's historical in-house versus cloud cost example: compare utilization-adjusted hourly cost, then add power, cooling and management; these are example assumptions, not present-day prices.
+cloud-01-ch3-s4|4|75|Historical Microsoft survey (3,000 SMBs): present use → projected use in 2–3 years: project management 12→22%, instant messaging 23→47%, online backup/database 22→49%, voice 23→54%, marketing 8→13%, email 40→65%, web conferencing 17→35%, file sharing 21→45%. These are historical survey projections; the relative-growth labels were calculated before rounding, and are not percentage-point increases.
+cloud-01-ch3-s4|5|80|IDC Enterprise Panel, August 2008 (n=244), percent rating benefits 4 or 5 on a five-point importance scale: fast deployment 63.9%, pay for what you use 61.5%, reduced internal IT staff/cost 57.0%, low monthly payments 53.3%, latest functionality 50.0%, standard IT 46.3%, simpler sharing 43.4%, future direction 29.1%. Multiple benefits can be rated highly.
+cloud-01-ch3-s4|5|81|Historical survey of drivers by large / medium / small company: infrastructure cost reduction 78/65/64%; flexibility 55/46/56%; scalability 40/31/43%; continuity/disaster recovery 15/38/37%; implementation speed 30/8/19%. These percentages are reported drivers, not spending amounts.
+cloud-01-ch3-s4|5|82|Top three reported investment factors: infrastructure cost reduction 67%, flexibility 54%, scalability 41%. The rates are separate survey responses and must not be interpreted as mutually exclusive shares summing to 100%.
+cloud-01-ch4-s1|0|88|Architectural design starts with business goals, turns them into quality attributes and derives architecture tactics. The technical stack and deployment/management decisions must support these requirements.
+cloud-01-ch4-s2|0|90|XaaS layered architecture: track the progression from hardware and virtualization to platform services and applications; management and security cut across the stack.
+cloud-01-ch4-s2|1|91|Consumer and provider viewpoints: the same infrastructure is exposed at different levels depending on the service contract.
+cloud-01-ch4-s2|1|92|Historical Microsoft Azure and AWS comparison from the lecture: match product examples to the service abstractions, rather than treating this as a current product catalog.
+cloud-01-ch4-s3|0|93|Scale up versus scale out: expand one resource or add more resources. The inverse operations reduce capacity; elasticity follows demand.
+cloud-01-ch4-s3|1|95|Extended XaaS service composition: in addition to infrastructure, platform and software, a business process itself can be supplied as a service.
+cloud-01-ch4-s3|1|96|Stack of service layers with examples: product names are historical; identify the capability at each layer.
+cloud-01-ch4-s4|0|99|Extended as-a-service pyramid: specialized capabilities supplement the main infrastructure/platform/application categories.
+cloud-01-ch4-s4|1|100|Classical IT architecture: compare separately provisioned stacks with distinct business applications and the integration overhead.
+cloud-01-ch4-s4|1|101|Legacy-to-evergreen transition: service management changes not just where software runs but how systems are maintained and refreshed.
+cloud-01-ch4-s4|2|102|Classic IT versus XaaS comparison: note which responsibilities move to providers and which remain with business users and service management.
+cloud-01-ch5-s1|0|106|Client-server interaction: client requests travel through the network to server processes that supply services and return responses.
+cloud-01-ch5-s1|1|108|Three-tier design: presentation, business logic and data are distinct responsibilities; requests flow through the application tier rather than directly from every client to storage.
+cloud-01-ch5-s1|2|110|Cloud service integration: separately delivered capabilities require interfaces, coordination and management to work as one service.
+cloud-01-ch5-s1|2|111|Service-model comparison: the three models are defined by the abstraction supplied and the control delegated to consumers.
+cloud-01-ch5-s2|0|126|Examples of SaaS providers from the lecture. Identify the finished application exposed to customers; names and market offerings are historical examples.
+cloud-01-ch5-s3|0|127|Historical PaaS comparison table: runtime, tools and deployment constraints vary by provider. The platform layer manages infrastructure and supports application construction.
+cloud-01-ch5-s4|0|128|Historical IaaS provider comparison: match the offered compute, storage and networking features to infrastructure requirements.
+cloud-01-ch5-s4|2|129|Responsibility matrix: compare the traditional self-managed stack with IaaS, PaaS and SaaS. Higher-level services leave fewer layers under direct customer control.
+cloud-01-ch5-s5|0|131|Network layer comparison: review the logical responsibilities of the OSI layers. Virtualized network components still perform real network functions.
+cloud-01-ch5-s5|1|133|Network functions virtualization: dedicated physical appliances are replaced by network functions running on shared commodity infrastructure; note the difference between function and hardware implementation.
+distributed-01-ch1-s1|1|6|Public versus private clouds are distinguished by access scope and ownership, not whether virtualization is used. Historical examples illustrate externally rented capacity.
+distributed-01-ch1-s1|2|5|Historical provider landscape: EC2, S3 and EBS are distinct resource types; product logos date from the original lecture.
+distributed-01-ch1-s2|0|11|Historical computing timeline: early data centers, timesharing, personal computing, clusters, grids, peer-to-peer systems and cloud coexist rather than simply replacing one another.
+distributed-01-ch1-s2|1|12|Expanded timeline of influential systems and organizations. Read the dates as the instructor's historical illustration of computing moving between centralized and distributed models.
+distributed-01-ch1-s2|1|10|Computing paradigm comparison: a distributed system contains autonomous communicating computers; cloud is a service-access model that can be implemented with distributed resources.
+distributed-01-ch1-s3|0|17|Inside a data center: photographs show the physical scale of server racks and equipment behind the abstract cloud service.
+distributed-01-ch1-s3|1|9|Single-site clouds include compute nodes grouped into racks, hierarchical switches, storage and a front-end for requests; geographically dispersed clouds add separately configured sites.
+distributed-01-ch1-s3|2|18|Power and energy: separate off-site power generation and on-site equipment; PUE is total facility energy divided by IT energy, not its inverse.
+distributed-01-ch1-s3|2|19|Cooling equipment and airflow: heat removal requires additional energy. This connects equipment density to operational costs.
+distributed-01-ch1-s5|1|25|Historical own-versus-outsource calculation. Follow the assumptions for 128 servers and 524 TB: one option pays for consumed resources, the other includes equipment and ongoing operations.
+distributed-01-ch2-s1|0|29|Virtualization architecture: independent guests with applications, guest operating systems and virtual resources share the hardware through a virtualization layer.
+distributed-01-ch2-s1|1|30|Definition and VMM goals: fidelity, performance and safety/isolation describe what the virtual-machine monitor must preserve.
+distributed-01-ch2-s2|0|32|Overview of the bare-metal and hosted virtualization models. Locate the host OS and VMM in each arrangement before comparing trade-offs.
+distributed-01-ch2-s2|0|33|Type 1 model: the VMM controls hardware directly, with a privileged service VM and isolated guest VMs above it.
+distributed-01-ch2-s2|0|34|Xen/ESX example: domain 0 handles privileged management and device services; guest domains run workloads.
+distributed-01-ch2-s2|1|35|Type 2 model: a host OS controls hardware and supplies the hosted monitor with device and resource services.
+distributed-01-ch2-s2|1|36|KVM example from the lecture: the Linux kernel includes the KVM module and interacts with QEMU. The historical categorization is not a universal rule for classifying modern hypervisors.
+distributed-01-ch2-s3|0|37|x86 protection rings: ring 0 is highest privilege, ring 3 least privilege; historical instruction behavior motivates virtualization mechanisms.
+distributed-01-ch2-s3|0|38|Native x86 execution: user instructions execute at low privilege, while the OS kernel accesses hardware at ring 0.
+distributed-01-ch2-s3|0|40|Historical pre-2005 x86 trap-and-emulate problem: deprivileged guest operations can fail without trapping to the VMM. The 17-instruction limitation is architecture-specific history.
+distributed-01-ch2-s3|1|42|Dynamic binary translation rewrites sensitive guest code while allowing ordinary user instructions to execute directly; translated blocks can be cached.
+distributed-01-ch2-s3|2|43|Paravirtualization makes the guest aware of the VMM and replaces selected sensitive operations with explicit hypercalls.
+distributed-01-ch2-s4|1|46|Shadow page table lookup: CPU virtual address enters TLB; if absent, a page table is consulted. The hardware-visible mapping is the shadow table.
+distributed-01-ch2-s4|1|47|Full memory virtualization: guest virtual addresses, guest physical addresses and machine frames are distinct. Compare separate translation with a VMM-maintained shadow mapping.
+distributed-01-ch2-s4|2|48|Paravirtualized memory management: guest page-table changes are made through validated hypercalls to the hypervisor.
+distributed-01-ch2-s5|0|50|Passthrough I/O: guest directly accesses an exclusively assigned physical NIC after the VMM sets permissions. Direct access reduces mediation but complicates sharing and migration.
+distributed-01-ch2-s5|1|51|Hypervisor-direct I/O: the VMM intercepts guest accesses and uses a generic I/O operation, VMM-resident I/O stack and physical driver.
+distributed-01-ch2-s5|2|52|Split-device driver: a guest front-end communicates with a privileged service-domain back-end that drives the physical NIC.
+distributed-01-ch3-s1|0|58|Workload graphs show recurring variation over days and flash crowds over hours. Provisioning for a fixed average may violate SLAs during spikes; sizing for the peak leaves capacity idle.
+distributed-01-ch3-s2|0|64|Sandpiper architecture: per-machine nuclei report to the centralized control plane, where the hotspot detector, profiler and migration manager choose a new placement.
+distributed-01-ch3-s2|1|65|Black-box monitoring sees data outside the guest; gray-box monitoring also uses OS statistics and application logs. The distinction is observability, not whether the VM is isolated.
+distributed-01-ch3-s2|1|66|Xen driver-domain monitoring: scheduling events estimate CPU, device activity estimates network and disk traffic, memory pressure is inferred rather than directly visible.
+distributed-01-ch3-s3|2|75|Autoregressive prediction uses recent observations (AR(n)) to forecast the next demand; AR(1) uses the mean and preceding observation.
+distributed-01-ch3-s3|2|76|Hotspot-detection graphs: a brief crossing alone is insufficient; sustained threshold breaches and a predicted breach distinguish an actual hotspot.
+distributed-01-ch3-s4|1|81|Queueing-theory model for estimated peak CPU demand: response time depends on service time and waiting; the SLA bounds the permissible response time.
+distributed-01-ch3-s4|1|82|Estimated peak requests versus service capacity: scale assigned CPU by the ratio when the workload estimate exceeds existing capacity.
+distributed-01-ch3-s4|2|88|Placement volume treats CPU, network and memory simultaneously; higher volume represents pressure near saturation. Volume/RAM balances load relief against migration-copy overhead.
+distributed-01-ch3-s5|0|84|Live-migration state diagram: pre-migration, reservation, iterative pre-copy, stop-and-copy, commitment and activation; trace both source and destination roles.
+distributed-01-ch3-s5|2|89|VM placement heuristic: first attempt ordinary migration to a host with spare capacity, then swaps if necessary. A swap may require a temporary third location and more migrations.
