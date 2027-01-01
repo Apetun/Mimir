@@ -1,0 +1,362 @@
+{
+  "cloud-01": [
+    {
+      "title": "Calculate elastic capacity",
+      "language": "python",
+      "code": "def cost(hours, instances, price=0.10):\n    return hours * instances * price\nfixed = cost(24, 3)\nelastic = cost(8, 3) + cost(16, 1)\nprint(round(fixed - elastic, 2))",
+      "prompt": "Predict output and identify what real costs are omitted.",
+      "answer": "3.2. Ignore storage, egress, managed services, commitments, overhead and timing of scaling."
+    }
+  ],
+  "cloud-02": [
+    {
+      "title": "Health-aware routing",
+      "language": "python",
+      "code": "def choose(nodes, request_id):\n    live = [n for n in nodes if n['ready']]\n    if not live:\n        return None\n    return live[request_id % len(live)]['name']",
+      "prompt": "What if a node becomes unhealthy just after selection?",
+      "answer": "A readiness snapshot is stale. Use bounded retry only when safe, health checks, timeouts, and handle no targets."
+    }
+  ],
+  "cloud-03": [
+    {
+      "title": "Reconcile desired replicas",
+      "language": "python",
+      "code": "def reconcile(desired, observed):\n    delta = desired - observed\n    if delta > 0:\n        return ('create', delta)\n    if delta < 0:\n        return ('remove', -delta)\n    return ('noop', 0)",
+      "prompt": "Trace desired=3 with observed=1 then 3; why is repeated actual execution harder?",
+      "answer": "Create 2, then noop. Real control loops handle stale observations, failed creates, resource identity and idempotent reconciliation."
+    }
+  ],
+  "cloud-04": [
+    {
+      "title": "Idempotent object keys",
+      "language": "python",
+      "code": "import hashlib\n\ndef object_key(data):\n    return hashlib.sha256(data).hexdigest()\n\nprint(object_key(b'hello') == object_key(b'hello'))",
+      "prompt": "Does a content-addressed key alone grant safe tenant isolation?",
+      "answer": "True; no. Include authorization, scoped namespace and access policy. Equal content hash does not imply shared authorization."
+    }
+  ],
+  "cloud-05": [
+    {
+      "title": "Naive autoscaler",
+      "language": "python",
+      "code": "def target(current, utilization):\n    if utilization > 0.75:\n        return current + 1\n    if utilization < 0.30:\n        return max(1, current - 1)\n    return current",
+      "prompt": "Why might this oscillate or lag?",
+      "answer": "Thresholds alone ignore metric delay, startup time, min/max capacity, stabilization windows and backlog; test bursts and steady load."
+    }
+  ],
+  "cloud-06": [
+    {
+      "title": "Object ownership guard",
+      "language": "python",
+      "code": "def read_document(user, doc):\n    if doc['tenant'] != user['tenant']:\n        raise PermissionError('forbidden')\n    if 'read' not in user['permissions']:\n        raise PermissionError('forbidden')\n    return doc['content']",
+      "prompt": "Which negative tests should accompany this function?",
+      "answer": "Cross-tenant guessed ID, same tenant missing read permission, revoked identity, wrong object ID, missing tenant and data leakage through errors/logs. Real policy may also require object owner and role scopes."
+    }
+  ],
+  "cloud-07": [
+    {
+      "title": "Simple simulation",
+      "language": "python",
+      "code": "def simulate(demand, capacity):\n    served = [min(d, capacity) for d in demand]\n    return sum(served), sum(d - s for d,s in zip(demand, served))\nprint(simulate([2,9,4], 5))",
+      "prompt": "Predict served and unserved; what limits realism?",
+      "answer": "(11,4). It ignores queues, service time, startup, failure, concurrency and costs."
+    }
+  ],
+  "cloud-08": [
+    {
+      "title": "Offloading decision",
+      "language": "python",
+      "code": "def choose(local, uplink, queue, remote, return_ms):\n    estimated = uplink + queue + remote + return_ms\n    return 'edge' if local <= estimated else 'cloud'",
+      "prompt": "What if cloud looks faster but network is unstable?",
+      "answer": "Model tail and failure probability, deadlines, privacy, energy and fallback; mean latency is insufficient."
+    }
+  ],
+  "cloud-09": [
+    {
+      "title": "Capacity-aware placement",
+      "language": "python",
+      "code": "def place(hosts, requested):\n    for name, free in hosts.items():\n        if free >= requested:\n            return name\n    return None\nprint(place({'h1': 4,'h2': 9}, 6))",
+      "prompt": "What result and what constraints are missing?",
+      "answer": "h2. Check memory/CPU/I/O dimensions, failure domains, affinity, reservations and race-safe allocation."
+    }
+  ],
+  "cloud-10": [
+    {
+      "title": "Dedup before aggregate",
+      "language": "python",
+      "code": "events = [('a',20),('b',30),('b',30),('c',40)]\nseen = {}\nfor event_id, value in events:\n    seen.setdefault(event_id, value)\nprint(sum(seen.values()) / len(seen))",
+      "prompt": "Predict result. What if duplicate ID contains different values?",
+      "answer": "30.0; treat inconsistent payloads as data quality/identity problems, alert and apply explicit conflict rules rather than silently accept."
+    }
+  ],
+  "cloud-11": [
+    {
+      "title": "Idempotency concept",
+      "language": "python",
+      "code": "def handle(event_id, ledger):\n    if event_id in ledger:\n        return ledger[event_id]\n    result = {'status':'processed'}\n    ledger[event_id] = result\n    return result",
+      "prompt": "Why is this unsafe for concurrent production executions?",
+      "answer": "In-memory ledger is not durable or shared; check-then-write race. Use durable atomic conditional write/transaction and coordinate external effects."
+    }
+  ],
+  "cloud-12": [
+    {
+      "title": "Bounded retry policy",
+      "language": "python",
+      "code": "def delay(attempt, base=0.2, cap=5):\n    return min(cap, base * (2 ** attempt))\nprint([delay(a) for a in range(5)])",
+      "prompt": "What else is needed for production retry?",
+      "answer": "[0.2,0.4,0.8,1.6,3.2]; add jitter, overall deadline, max attempts, retryable error classification, idempotency and metrics."
+    }
+  ],
+  "distributed-01": [
+    {
+      "title": "Pre-copy convergence model",
+      "language": "python",
+      "code": "remaining = 1000  # MB, simplified discrete transfer\nbandwidth, dirty_rate = 400, 200\nfor _ in range(3):\n    remaining = remaining / bandwidth * dirty_rate\n    print(remaining)",
+      "prompt": "Trace remaining and explain simplifications.",
+      "answer": "500, 250, 125 MB. Real systems track unique dirty pages, transfer overheads, nonlinear workload and final pause."
+    }
+  ],
+  "distributed-02": [
+    {
+      "title": "Subnet membership check",
+      "language": "python",
+      "code": "from ipaddress import ip_address, ip_network\nnetwork = ip_network('10.0.1.0/24')\nfor address in ['10.0.1.7', '10.0.2.7']:\n    print(ip_address(address) in network)",
+      "prompt": "Is same CIDR sufficient for connectivity?",
+      "answer": "True then False. Actual routes, security policies, overlay isolation and listener matter."
+    }
+  ],
+  "distributed-03": [
+    {
+      "title": "Fencing a stale leader",
+      "language": "python",
+      "code": "class Resource:\n    epoch = 0\n    def write(self, token, value):\n        if token < self.epoch:\n            return 'rejected'\n        self.epoch = token\n        self.value = value\n        return 'ok'",
+      "prompt": "Trace write(2,\"b\"), then write(1,\"a\"). Where must checks occur?",
+      "answer": "ok then rejected; resource must atomically validate monotonic unique tokens. Real persistence and authorization required."
+    }
+  ],
+  "distributed-04": [
+    {
+      "title": "Lamport receive rule",
+      "language": "python",
+      "code": "def receive(local, remote):\n    return max(local, remote) + 1\nprint(receive(7,2))",
+      "prompt": "Does timestamp 8 mean wall-clock second 8?",
+      "answer": "8; no, logical ordering only, not physical duration."
+    }
+  ],
+  "distributed-05": [
+    {
+      "title": "Majority quorum",
+      "language": "python",
+      "code": "def has_quorum(votes, members):\n    return len(set(votes) & set(members)) > len(set(members))//2\nprint(has_quorum([1,2,2,3],[1,2,3,4,5]))",
+      "prompt": "Why deduplicate and restrict votes to members?",
+      "answer": "True (3 distinct). Repeated votes or non-members must not inflate quorum. This alone does not implement consensus or voting terms."
+    }
+  ],
+  "distributed-06": [
+    {
+      "title": "Replica-quorum arithmetic",
+      "language": "python",
+      "code": "def intersects(n, r, w):\n    return r + w > n\nprint(intersects(5, 2, 3), intersects(5, 3, 3))",
+      "prompt": "Why is intersection not a full linearizability proof?",
+      "answer": "False, True. Versions, concurrent writes/read repair, membership changes and failure model also matter."
+    }
+  ],
+  "distributed-07": [
+    {
+      "title": "Ring lookup",
+      "language": "python",
+      "code": "from bisect import bisect_left\nnodes = [10, 40, 70]\ndef owner(key):\n    i = bisect_left(nodes, key)\n    return nodes[i % len(nodes)]\nprint(owner(50), owner(90))",
+      "prompt": "Trace outputs and what happens with no nodes.",
+      "answer": "70 and 10. Empty ring must be explicitly handled; real DHT includes routing, replication and churn."
+    }
+  ],
+  "distributed-08": [
+    {
+      "title": "Map and reduce locally",
+      "language": "python",
+      "code": "from collections import Counter\nparts = ['a b a', 'b c']\npartial = [Counter(p.split()) for p in parts]\ntotal = Counter()\nfor result in partial:\n    total.update(result)\nprint(dict(total))",
+      "prompt": "Identify map and reduce; where is network shuffle?",
+      "answer": "Map counts each input, reduce sums grouped counts: a2,b2,c1. Local example omits physical shuffle/partition and worker retries."
+    }
+  ],
+  "edge-01": [
+    {
+      "title": "Latency budget",
+      "language": "python",
+      "code": "cloud = {'rtt':70, 'compute':8}\nedge = {'rtt':4, 'compute':22}\nprint(sum(cloud.values()), sum(edge.values()))",
+      "prompt": "Predict, then identify missing latency contributors.",
+      "answer": "78 and 26ms. Include queueing, setup, sensing, serialization, jitter and tail behavior."
+    }
+  ],
+  "edge-02": [
+    {
+      "title": "Bounded offline buffer",
+      "language": "python",
+      "code": "from collections import deque\nbuffer = deque(maxlen=3)\nfor event in [1,2,3,4]:\n    buffer.append(event)\nprint(list(buffer))",
+      "prompt": "Which event disappears and why is explicit loss policy needed?",
+      "answer": "[2,3,4], oldest dropped. Need durability, drop metrics, priority/expiry policy, and validation of business requirements."
+    }
+  ],
+  "edge-03": [
+    {
+      "title": "Deadline classifier",
+      "language": "python",
+      "code": "def deadline_ok(samples, budget):\n    return sum(t <= budget for t in samples) / len(samples)\nprint(deadline_ok([5,7,11,12,8], 10))",
+      "prompt": "Is this sufficient for safety-critical operation?",
+      "answer": "0.6; no. Deadline distribution, failure handling, fail-safe behavior and stringent verified requirements matter."
+    }
+  ],
+  "edge-04": [
+    {
+      "title": "Detect missing sequence",
+      "language": "python",
+      "code": "seq = [1,2,4,4,5]\nseen = set(seq)\nmissing = set(range(min(seen),max(seen)+1)) - seen\nprint(missing)",
+      "prompt": "What do duplicates and gaps imply?",
+      "answer": "{3}; duplicate 4 may be retry. Gap may be delayed/lost event; sequence resets and source identity need tracking."
+    }
+  ],
+  "edge-05": [
+    {
+      "title": "Priority capacity",
+      "language": "python",
+      "code": "available = 8\ncritical = 3\nbest_effort = [4,4]\nfor demand in best_effort:\n    granted = min(demand, available-critical)\n    available -= granted\n    print(granted)",
+      "prompt": "Trace and explain resource assumptions.",
+      "answer": "4,1. Reserves 3 for critical tasks; real scheduler must enforce isolation, fairness and multiple resource types."
+    }
+  ],
+  "edge-06": [
+    {
+      "title": "Read Kubernetes workload spec",
+      "language": "yaml",
+      "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: example\nspec:\n  replicas: 2\n  selector:\n    matchLabels: {app: example}\n  template:\n    metadata:\n      labels: {app: example}\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.27\n          resources:\n            requests: {cpu: 100m, memory: 64Mi}",
+      "prompt": "What is desired replica count? Which fields select pods? What is missing for robust operations?",
+      "answer": "2; selector matches template labels. Add readiness, appropriate limits, Service, pinned vetted image, security context, monitoring and persistence if needed. Illustrative, not deployment-ready."
+    }
+  ],
+  "edge-07": [
+    {
+      "title": "Message deduplication",
+      "language": "python",
+      "code": "def consume(event, seen):\n    key = (event['device'], event['seq'])\n    if key in seen:\n        return 'duplicate'\n    seen.add(key)\n    return 'accepted'",
+      "prompt": "Why is set-based dedup insufficient after crash?",
+      "answer": "Set is ephemeral and not atomic with durable business effect. Persist IDs with retention and transaction/conditional update; handle device reboot IDs."
+    }
+  ],
+  "edge-08": [
+    {
+      "title": "Confusion matrix metrics",
+      "language": "python",
+      "code": "tp,fp,fn,tn = 90,10,30,870\nprecision = tp/(tp+fp)\nrecall = tp/(tp+fn)\nprint(precision, recall)",
+      "prompt": "Which metric flags missed positives?",
+      "answer": "Precision .90, recall .75; 25% of positives missed, important for hazards. Use domain-specific risk evaluation; never rely on accuracy alone."
+    }
+  ],
+  "algorithms-01": [
+    {
+      "title": "Lower bound and monotone search",
+      "language": "python",
+      "code": "def lower_bound(a, target):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = lo + (hi - lo)//2\n        if a[mid] >= target:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\nprint(lower_bound([1,2,2,4,8],2))",
+      "prompt": "Trace lo/hi/mid and explain why it terminates; test empty input and target beyond end.",
+      "answer": "1; interval strictly shrinks. For empty array return 0; target beyond end returns n. Requires sorted order."
+    }
+  ],
+  "algorithms-02": [
+    {
+      "title": "Interval scheduling",
+      "language": "python",
+      "code": "def schedule(intervals):\n    chosen = []\n    end = float('-inf')\n    for a,b in sorted(intervals,key=lambda x:x[1]):\n        if a >= end:\n            chosen.append((a,b))\n            end = b\n    return chosen",
+      "prompt": "Which proof supports sorting by finish? What if weighted?",
+      "answer": "Exchange earliest finishing interval into optimum; compatible remainder remains feasible. Weighted objective does not preserve greedy choice in general."
+    }
+  ],
+  "algorithms-03": [
+    {
+      "title": "Huffman merge cost",
+      "language": "python",
+      "code": "import heapq\ndef merge_cost(weights):\n    heapq.heapify(weights)\n    cost = 0\n    while len(weights)>1:\n        total=heapq.heappop(weights)+heapq.heappop(weights)\n        cost += total\n        heapq.heappush(weights,total)\n    return cost\nprint(merge_cost([2,3,7,9]))",
+      "prompt": "Predict cost and spot a caller-visible side effect.",
+      "answer": "38; heapify and pops mutate input list. Copy list if caller requires original."
+    }
+  ],
+  "algorithms-04": [
+    {
+      "title": "Union-find",
+      "language": "python",
+      "code": "class DSU:\n    def __init__(self,n):\n        self.p=list(range(n)); self.size=[1]*n\n    def find(self,x):\n        while self.p[x]!=x:\n            self.p[x]=self.p[self.p[x]]\n            x=self.p[x]\n        return x\n    def union(self,a,b):\n        a,b=self.find(a),self.find(b)\n        if a==b: return False\n        if self.size[a]<self.size[b]: a,b=b,a\n        self.p[b]=a; self.size[a]+=self.size[b]\n        return True",
+      "prompt": "What does returning False mean? Trace repeated union.",
+      "answer": "Already same component, so no merge. Avoids changing component count and size twice."
+    }
+  ],
+  "algorithms-05": [
+    {
+      "title": "Kruskal with DSU",
+      "language": "python",
+      "code": "def kruskal(n,edges):\n    d=DSU(n)  # previous lesson\n    tree=[]\n    for w,u,v in sorted(edges):\n        if d.union(u,v):\n            tree.append((w,u,v))\n    return tree",
+      "prompt": "What is missing if caller demands spanning tree?",
+      "answer": "Check len(tree)==n-1 for connected nonempty graph, otherwise report forest/no spanning tree. Total weight=sum weights."
+    }
+  ],
+  "algorithms-06": [
+    {
+      "title": "Heap-based Dijkstra",
+      "language": "python",
+      "code": "from heapq import heappush,heappop\ndef dijkstra(adj,src):\n    dist=[float('inf')]*len(adj)\n    dist[src]=0; heap=[(0,src)]\n    while heap:\n        d,u=heappop(heap)\n        if d!=dist[u]: continue\n        for v,w in adj[u]:\n            nd=d+w\n            if nd<dist[v]:\n                dist[v]=nd; heappush(heap,(nd,v))\n    return dist",
+      "prompt": "Why skip stale heap entries? Which weights are allowed?",
+      "answer": "A later relaxation may insert better distance; stale entries waste work. Require nonnegative weights for Dijkstra guarantees."
+    }
+  ],
+  "algorithms-07": [
+    {
+      "title": "Residual augmentation",
+      "language": "python",
+      "code": "def augment(residual,path):\n    edges=list(zip(path,path[1:]))\n    delta=min(residual[u][v] for u,v in edges)\n    for u,v in edges:\n        residual[u][v]-=delta\n        residual[v][u]+=delta\n    return delta",
+      "prompt": "What assumptions are needed for this helper?",
+      "answer": "Path valid, positive residual, simple path, reverse slots exist; solver must search from s to t and maintain residual matrix. This is only augmentation helper."
+    }
+  ],
+  "algorithms-08": [
+    {
+      "title": "Merge helper",
+      "language": "python",
+      "code": "def merge(a,b):\n    i=j=0; result=[]\n    while i<len(a) and j<len(b):\n        if a[i]<=b[j]:\n            result.append(a[i]); i+=1\n        else:\n            result.append(b[j]); j+=1\n    return result+a[i:]+b[j:]",
+      "prompt": "What invariant ensures correctness and why choose left on ties?",
+      "answer": "Result holds smallest consumed values in order; next is smaller front. Choosing left on ties preserves relative order across split if left precedes right."
+    }
+  ],
+  "algorithms-09": [
+    {
+      "title": "Minimum coin dynamic program",
+      "language": "python",
+      "code": "def min_coins(coins,target):\n    dp=[0]+[float('inf')]*target\n    for x in range(1,target+1):\n        for c in coins:\n            if 0<c<=x:\n                dp[x]=min(dp[x],1+dp[x-c])\n    return dp[target]",
+      "prompt": "Trace [1,3,4],6; what if no reachable solution?",
+      "answer": "2; infinity indicates impossible. Define caller behavior and input validation."
+    }
+  ],
+  "algorithms-10": [
+    {
+      "title": "0/1 knapsack, space optimized",
+      "language": "python",
+      "code": "def knapsack(items,W):\n    dp=[0]*(W+1)\n    for weight,value in items:\n        for w in range(W, weight-1, -1):\n            dp[w]=max(dp[w],dp[w-weight]+value)\n    return dp[W]",
+      "prompt": "Why descending? What if exact total weight is required?",
+      "answer": "Avoid reuse of current item. Exact weight requires dp[0]=0 and other unreachable sentinel, check transitions."
+    }
+  ],
+  "algorithms-11": [
+    {
+      "title": "Tree independent set",
+      "language": "python",
+      "code": "def dfs(u,parent,adj):\n    take,skip=1,0\n    for v in adj[u]:\n        if v==parent: continue\n        child_take,child_skip=dfs(v,u,adj)\n        take += child_skip\n        skip += max(child_take,child_skip)\n    return take,skip",
+      "prompt": "Why does parent guard suffice for tree but not general graph?",
+      "answer": "Tree has unique paths and no cycles. General graph may revisit nodes and child subproblems overlap; recurrence invalid for graph."
+    }
+  ],
+  "algorithms-12": [
+    {
+      "title": "Weighted interval scheduling",
+      "language": "python",
+      "code": "from bisect import bisect_right\ndef weighted(intervals):\n    jobs=sorted(intervals,key=lambda x:x[1])\n    ends=[b for a,b,v in jobs]\n    dp=[0]*(len(jobs)+1)\n    for i,(a,b,v) in enumerate(jobs):\n        p=bisect_right(ends,a,0,i)\n        dp[i+1]=max(dp[i],v+dp[p])\n    return dp[-1]",
+      "prompt": "Why restrict binary search to prior jobs? What if endpoints touch?",
+      "answer": "Prior jobs ensure smaller DP state and no self-reference. With half-open intervals, finish≤start compatible; bisect_right gives count of eligible predecessors."
+    }
+  ]
+}
