@@ -1,0 +1,936 @@
+@@ cloud-01-ch1|1-3|Computing, service quality and the scope of the course
+Computing is the use of algorithms, hardware, software, communications and information to achieve practical objectives. The important shift in cloud computing is not that computers suddenly became remote: it is that the resources needed to execute a task are offered as services, can be obtained at the time they are required, and are managed by someone other than the consumer.
+
+Think of computing on two axes: the **work** (collecting data, transforming it, storing it, querying it, delivering a result) and the **resources** (CPU time, memory, storage, network bandwidth, execution environment and human administration). A cloud service must match the resources to the work while satisfying its users. A provider benefits when expensive capacity is used productively; a consumer benefits when an application is usable, responsive, predictable and reasonably priced. These goals are related, but they are not identical.
+
+A service-level indicator (SLI) is what is measured, such as fraction of successful API requests. A service-level objective (SLO) is the target, such as 99.9% successful requests in a month. A service-level agreement (SLA) is the contractual promise and its scope, exclusions or remedies. A server may be up while an application fails a request; distinguish infrastructure and user-visible availability.
+
+**Worked example:** a test-execution platform receives 60 jobs per hour. If each worker completes 20 jobs/hour, three workers meet average demand but leave zero spare capacity. Four allow a nominal 20-job/hour reserve. If arrivals are bursty, latency and queue depth matter even when average throughput looks adequate.
+
+?? A dashboard reports 99.9% VM uptime but only 98% of requests succeed. Is the application meeting a 99.9% request-success SLO?
+!! No. The VM metric describes a different layer. Measure successful qualifying requests in the same window as the SLO; investigate database, network and application failures.
+@@ cloud-01-ch1|4-6|Resource economics, data and trust
+Buying resources and renting resources differ in payment structure, ownership, capacity limits and operational responsibility. The car-rental analogy is useful: ownership may be cheaper at sustained high utilization, while rental is flexible for infrequent or unpredictable needs. Cloud pricing can include compute, storage size and requests, network egress, managed software and support, so the total cost cannot be inferred from the per-hour compute price alone.
+
+Data has different failure consequences from software. A lost binary may be recreated from a build artifact; a lost transaction, audit record or user-generated file may not. Backups preserve recoverable historical versions, replication provides redundant copies, and failure recovery restores service. Replication alone is not a backup: an accidental deletion may be replicated too. Scalability must be paired with data lifecycle, retention and recovery.
+
+Trust is a technical and organizational property. Authentication establishes identity; authorization checks permissions; auditing records activity; encryption reduces exposure in transit or at rest. Isolation limits the effect of one user's actions on another. A cloud provider's reputation is useful evidence but does not substitute for architecture and controls.
+
+**Worked example:** a shared database receives a mistaken delete command. A synchronous replica faithfully copies the deletion. Point-in-time recovery from a retained backup and transaction log can reconstruct an earlier state. The choice of backup frequency depends on recovery point objective (RPO) and recovery time objective (RTO), not merely on disk price.
+
+?? A backup is taken at midnight and the service fails at 10:00. No subsequent log exists. What is potentially lost, and what metric expresses that?
+!! Up to ten hours of updates could be lost; RPO expresses the tolerated data-loss window. RTO expresses how soon the service must be restored.
+@@ cloud-01-ch1|7-9|From centralized computing to distributed systems
+In a centralized system the main execution and storage responsibilities reside in one logical authority. Terminals may be geographically distributed while the computation remains centralized. A distributed system has multiple independently executing processes or machines that coordinate through messages over a network. Even if all machines are in one rack, communication may fail independently of local computation.
+
+A parallel algorithm divides work so several processing elements can perform it concurrently. A distributed design divides execution across components with separate resources and potentially independent failures. Parallelism is about overlapping work; distribution is about where state and execution live. A multithreaded program on one machine is parallel but not necessarily distributed; a replicated web service is distributed even if each request is processed serially.
+
+```text
+Centralized:  terminals ---> one computing system
+
+Distributed:  client ---> coordinator ---> worker A
+                                      |--> worker B
+                                      +--> worker C
+                            separate processes, state and failure modes
+```
+
+Distribution introduces partial failure: a coordinator may receive no reply from worker B even though B actually completed the work. No reply does not prove failure. A retry therefore needs an agreed task identifier and consistent completion semantics to avoid performing a side effect twice.
+
+?? A worker writes a result, then crashes before acknowledging it. What can the coordinator know?
+!! Only that it did not receive the acknowledgement; the task may have succeeded. Use a durable job identifier, idempotent completion and reconciliation rather than assuming the write never happened.
+@@ cloud-01-ch1|10-13|Distributed applications, nodes and reasons for distribution
+Workstations, servers, mobile devices and networked sensors can participate in distributed applications. Common motivations are natural geographic separation, load sharing, resource access, increased processing throughput, reliability and service availability.
+
+There are distinct forms of expansion. Vertical scaling adds capacity to a machine. Horizontal scaling adds machines or replicas. If a job can be partitioned into independent tasks, horizontal scaling may improve throughput substantially; if every task waits for a single serialized lock or database, more workers cannot remove that bottleneck. Fault tolerance also requires deliberate redundancy and recovery. Adding a second server without removing a shared single point of failure may not help.
+
+**Worked reasoning:** four services each require 20 CPU-seconds per minute: total 80 CPU-seconds per minute. One core provides 60 CPU-seconds/minute, so no scheduling policy can satisfy steady demand on that core. With two cores there is capacity, but resources must still be scheduled, and memory/I/O constraints may intervene.
+
+**Engineering connection:** represent each API request or test as a unique trace. Observe throughput, queue time, error rate and latency at each component; inject a single worker failure in a sandbox and verify that task results are recovered. Distinguish degraded service from total outage.
+
+?? Why does adding workers sometimes increase response latency?
+!! Work may contend for a shared database, queue, network or lock. Coordination overhead, queueing and retries can rise as concurrency grows. Capacity is limited by the effective bottleneck, not by worker count alone.
+@@ cloud-01-ch2|1-4|Distributed application architecture: client-server and peer-to-peer
+A client initiates a request and a server provides a service. Client-server is a logical role model, not a requirement that one physical system serve everything. A browser requests HTML from a front end; that front end becomes a client to an authentication service or database. A server can balance requests over a pool or delegate to other systems.
+
+A peer-to-peer design enables peers to both consume and offer resources. The resource-discovery scheme might be centralized, decentralized, or hybrid. Peers can be heterogeneous and may leave unpredictably. No central server does not automatically imply no coordination: discovery, identity, replication, routing and membership changes still have to be handled.
+
+An important architectural trade-off is control versus decentralization. A central catalog enables efficient discovery and policy but may become a bottleneck or failure domain. A purely distributed catalog trades single-node dependence for consistency, search cost and protocol complexity.
+
+**Example:** a file-distribution network can retrieve different chunks from independent peers. A checksum detects corruption; content identity separates the logical file from the machine delivering it. A central metadata directory could still exist even if the bulk data travels peer-to-peer.
+
+?? A server that receives an HTTP request then calls another service is a client or server?
+!! Both, relative to different interactions. It is server to its upstream requester and client to its downstream dependency.
+@@ cloud-01-ch2|5-10|Grid computing, heterogeneous resources and virtual organizations
+Grid computing federates resources so that workloads can run across independently managed computing facilities. The electric-grid analogy emphasizes access through a standard abstraction, but computing resources differ in hardware, operating system, access policy, data location and required software. Grid middleware helps discover resources, authenticate users, schedule jobs and move data between administrative domains.
+
+Scientific workloads are a natural fit: experimental analysis may use independently managed clusters, large datasets and periodic bursts of batch jobs. The stakeholders include the resource provider, grid operator or middleware administrator, application owner and end user. A virtual organization defines a sharing and policy relationship without requiring all participants to belong to one physical institution.
+
+The main difficulty is interoperability. A task compiled for one architecture may not execute on another; shared filesystems and credentials may differ; moving 1 TB can dominate computation time. The scheduler therefore considers data locality and capability as well as available cycles.
+
+**Worked example:** a workload must process 800 GB. Link throughput is 100 MB/s, so moving the data takes at least 8,000 seconds (2.22 hours), ignoring overhead. A remote system that saves only 30 minutes of compute is not advantageous if it requires this transfer first.
+
+?? Why is a grid not simply a cluster with more machines?
+!! A grid typically spans heterogeneous resources and independent administrative domains with sharing and interoperability policies. A cluster generally operates under a more coordinated local management domain; neither is necessarily a cloud.
+@@ cloud-01-ch2|11-14|Clusters, interconnects and cluster types
+A cluster connects standalone nodes so they can provide coordinated computation or service. It can be optimized for high performance (cooperating processes), high throughput (many independent tasks), load balancing (spread requests) or high availability/failover (keep service available after failures). These categories overlap but imply different designs.
+
+Typical components are node CPUs/memory/storage, network adapters, interconnect or switch, operating system, scheduler and application runtime. Cluster middleware may provide job assignment, process communication, membership or monitoring; it does not cause parallelism automatically. A computational job that communicates every millisecond needs a low-latency interconnect; independent jobs can often tolerate ordinary networking.
+
+```text
+            scheduler / user entry
+                      |
+             interconnect/switch
+            /         |         \
+         node 1     node 2      node 3
+       CPU/MEM/I/O CPU/MEM/I/O CPU/MEM/I/O
+```
+
+The difference between HA and load balancing is subtle: balancing distributes load among healthy replicas; failover redirects work after a failure. A complete HA design has health checking, failure detection, spare capacity and safe state handling. A healthy network alone does not guarantee that the application has correct state.
+
+?? If every cluster node reads the same database on a single non-redundant server, is the database fault tolerated?
+!! No. That database is a common failure domain. Replication or another tested recovery path is required.
+@@ cloud-01-ch2|15-18|Utility computing and on-demand cyberinfrastructure
+Utility computing describes a consumption and accounting model for IT capacity. Consumers obtain computing, storage or service as they need them rather than pre-purchasing every resource. The resource provider meters consumption and recovers its costs under an agreed pricing scheme.
+
+A pay-as-you-go model is distinct from elasticity. A customer can pay for a fixed allocated server every hour even when it is idle. Elasticity changes allocation in response to workload. Utility can be delivered by a centralized data center, a pooled cluster or a distributed cloud; it describes the commercial/service interface rather than one topology.
+
+**Worked cost comparison:** a startup needs 8 workers for a 6-hour nightly batch and 2 workers for the other 18 hours. A fixed 8-worker allocation consumes 192 worker-hours/day; the elastic allocation consumes 8×6 + 2×18 = 84. At 0.12 units per worker-hour, elastic compute costs 10.08 rather than 23.04 (ignoring transition, fixed, storage and network costs). Rate discounts or startup time can change the result.
+
+?? Does metering guarantee that the user pays only for useful CPU instructions?
+!! No. The billing unit may be provisioned instance time, requests, reserved capacity, stored data or other quantities. Idle provisioned resources may still cost money.
+@@ cloud-01-ch2|19-23|Pricing models, utility risks and transition to cloud
+Business models can use a flat subscription, tiered rate, pay-per-use or reserved commitment. The provider estimates capacity, utilization and service commitments; the user estimates predictable workload, burst risk and the economics of outsourcing. A flat rate can make spending more predictable but obscure marginal demand. Consumption pricing can make experimentation cheap but cause unexpected spend if resources are left running.
+
+Outsourcing creates a management boundary. Important concerns are data backup, service continuity, security, accessibility, privacy, provider dependency and contractual obligations. A provider outage can prevent access even when the customer's code is correct. Plan how to export data and recover elsewhere; validate that handoff procedures actually work.
+
+Cloud uses a combination of service delivery, network access, shared resources, automation and measurable allocation. Grid computing, clusters, virtualization and utility-based charging contribute important ideas but are not interchangeable with cloud itself.
+
+**QA scenario:** an automated test creates 100 temporary VMs and a later cleanup request times out. The cleanup code must reconcile state, retry safely, inspect billing estimates and confirm that no resources remain. API correctness includes resource lifecycle and cost control.
+
+?? A cluster exposes a fixed login node and permits submitting jobs, but capacity is manually allocated by an administrator. Does this necessarily meet the complete NIST cloud model?
+!! No. It can be distributed/cluster computing without on-demand self-service or rapid elasticity. Check all essential cloud characteristics rather than relying on the word cloud.
+@@ cloud-01-ch3|1-5|Essential characteristics and service-oriented interaction
+The NIST model distinguishes five essential characteristics. On-demand self-service means a consumer can obtain resources without a manual operator interaction. Broad network access means service is available by appropriate standard network mechanisms. Resource pooling means provider resources are shared dynamically across consumers, often through logical isolation. Rapid elasticity means allocation can expand and contract with demand. Measured service means resource use is monitored and accounted for.
+
+A separate set of properties—availability, scalability, security, resilience, portability and programmability—are common design goals. They should not be falsely substituted for the five essential characteristics. Service-oriented architecture (SOA) describes services accessed through contracts; a catalog or registry helps discover or manage them. A service consumer needs a stable interface, not knowledge of every provider implementation detail.
+
+```text
+Service consumer -> interface/contract -> service provider
+                         ^
+                  registry/catalog
+```
+
+A contract defines operations, inputs, outputs, errors and guarantees. Explicit contracts let implementation change while consumers remain compatible; backwards compatibility is not automatic. An API can fail without the provider infrastructure failing if response semantics break.
+
+?? A VM can be purchased through a billing portal, but provisioning requires waiting two days for an administrator. Which essential characteristic is weak?
+!! On-demand self-service; the consumer cannot provision automatically without provider intervention.
+@@ cloud-01-ch3|6-11|Service layers, deployment models and ownership
+Service models describe the responsibility boundary. IaaS provides infrastructure primitives such as compute, networking and storage; the customer usually manages the guest software stack. PaaS exposes an application development or execution environment, abstracting more infrastructure. SaaS delivers a complete application to end users. The service categories are not brands: one provider can offer all three.
+
+| Responsibility | IaaS | PaaS | SaaS |
+|---|---|---|---|
+| Physical host | Provider | Provider | Provider |
+| Guest operating system | Customer usually | Provider usually | Provider |
+| Application code | Customer | Customer | Provider |
+| User access, data policy | Shared/contract-specific | Shared/contract-specific | Shared/contract-specific |
+
+Deployment model is independent of service model: public cloud serves broad consumer access; private is exclusive to one organization; community is shared by a defined community with common concerns; hybrid combines distinct cloud infrastructures with technology enabling coordination or portability. Public does not automatically mean data is public. Private does not automatically mean secure.
+
+**Example:** an organization could run internal PaaS on a private cloud or rent IaaS publicly. It could burst some workloads to public infrastructure while keeping regulated data in private facilities, if integration and policy permit it.
+
+?? A managed platform offers serverless execution of customer code; the customer cannot patch the host OS. Does that make the service public?
+!! No. The abstraction is a service-model question (platform-like); public/private depends on which consumers can access the deployment.
+@@ cloud-01-ch3|12-15|Virtual workspaces, virtual machines and cloud sourcing
+Virtualization abstracts physical resources into logical resources. In full-system virtualization the guest operating system sees virtual CPU, memory and devices; a hypervisor mediates underlying hardware. Multiple guests can coexist when their resource requirements and isolation constraints are met. Virtual machine images allow repeated deployment, but an image must be patched, trusted and configured correctly.
+
+A virtual workspace describes a repeatable execution environment for users or applications. Encapsulating an environment makes allocation and movement easier: instead of reconfiguring every physical machine for a different software stack, the provider allocates a logical unit. Cloud sourcing goes beyond virtualization when resource provisioning, measured service, broad access and elasticity are made available.
+
+**Resource example:** a physical host has 32 GB memory, of which 4 GB is reserved operationally. Two VMs with 12 GB and 10 GB leave a nominal 6 GB. A request for an 8 GB third VM needs another host or a deliberate overcommit policy; the abstraction does not create physical capacity.
+
+?? Why might two VMs on the same physical machine have performance interference despite separate guest OSs?
+!! Underlying queues, CPU schedulers, cache, disk and network are shared. Isolation and resource reservations reduce but do not necessarily eliminate contention.
+@@ cloud-01-ch3|16-19|Advantages, trade-offs and standards
+Cloud can lower upfront spending, reduce maintenance workload, speed provisioning, enable access across devices and improve utilization. The effects depend on workload and design. A service dependent on the internet may be unusable under poor connectivity; application latency and network cost can dominate. Moving a system between platforms can be difficult if it relies on proprietary APIs, data formats or service-specific behavior.
+
+Standards and open interfaces improve interoperability, but a standard syntax is not a complete portability guarantee. Data model, semantics, identity, failure behavior and operational expectations may differ. Security is a shared responsibility, and the physical infrastructure may lie in a different jurisdiction from customers or data subjects.
+
+A useful procurement analysis compares workload shape, latency target, data placement, availability, operational skills, exit strategy and full lifecycle cost. This is a repeatable decision process, not a claim that cloud is always cheaper.
+
+?? A cloud service supplies standard SQL, but its authentication, replication and backup methods are provider-specific. Is the database perfectly portable?
+!! No. SQL can improve portability of certain queries, but operational and data-export semantics may still depend on the provider.
+@@ cloud-01-ch4|1-3|From requirements to architecture
+Architecture begins with the required service and constraints; selecting a product before defining requirements obscures the decision. Identify users, workload, data volume, response deadlines, failure tolerance, compliance, identity and provisioning needs. Then map each requirement to components and interfaces.
+
+The technical structure of cloud architecture can be viewed as horizontal layers of infrastructure, platform and application, while management and security cut vertically across them. A monitoring service needs data from virtual resources and applications; IAM roles and network policies occur at every layer. Architecture also includes processes, not merely machines: provisioning, mapping resources, deployments, billing, auditing and support.
+
+**Example:** design a CI service that temporarily spins up test runners. Requirements include authentication, job acceptance, environment creation, artifact retention, teardown and billing. If a runner fails after a test, preserve logs and retry only safe jobs. A diagram limited to CPU and disk is not adequate.
+
+?? Which components are cross-cutting rather than confined to the SaaS layer?
+!! Identity, authorization, monitoring, resource management, accounting and security. They require controls at multiple layers.
+@@ cloud-01-ch4|4-8|XaaS stack, consumer viewpoints and security/management
+A cloud service stack can be understood from both provider and consumer perspectives. The provider operates resources, virtualization, platform/runtime and application services. The consumer interacts with the layer matching the responsibility contract. An infrastructure architect may need VM size, network topology and storage policy; a developer wants runtime and deployment tools; an end user wants the application behavior.
+
+```text
+          End-user application (SaaS)
+        Application runtime & tools (PaaS)
+       Virtual compute/storage/network (IaaS)
+             Physical infrastructure
+      | resource management | security |
+```
+
+Management controls include inventory, configuration, quotas, monitoring, lifecycle orchestration and measurement. Security includes identity, access control, isolation, protection of data, network policy, auditing and recovery. These controls are vertical because each layer introduces different threats and operational dependencies.
+
+Provider names and product mappings in archived slides reflect their time of recording; examine the underlying category rather than assuming all historical products are current. A modern product can combine service layers or offer different levels of management.
+
+?? A platform service authenticates users correctly, but its underlying storage allows public read access to data. What architectural principle failed?
+!! Security must be enforced across layers, including storage/resource policy; good application-level login does not compensate for a lower-layer authorization defect.
+@@ cloud-01-ch4|9-13|Elasticity, service composition and business processes
+Elasticity involves capacity adjustment, including release. Scale-up increases resources assigned to an execution unit; scale-out adds units. Scale-down reduces capacity after load subsides. Decisions require a metric, thresholds, a delay or smoothing policy, min/max capacity and a service-level target. Too-aggressive scale-up may waste resources; too-aggressive scale-down may cause flapping or loss of in-flight work.
+
+Service-oriented infrastructure and SOA enable combining independent services into higher-level business processes. Business Process as a Service (BPaaS) offers aspects of an end-to-end business workflow, not simply infrastructure. The workflow can have branches, dependencies, compensation and state. For example, an order workflow uses identity, inventory, payment and notification; the consumer cares about the outcome and failure semantics.
+
+**Worked example:** demand is 450 requests/s, each worker sustains 100 requests/s at target latency and desired headroom is 20%. Effective planned capacity is 80 requests/s per worker. Round up 450/80 to six workers. A shared database capped at 400 requests/s still prevents the expected service level. Capacity planning must identify downstream constraints.
+
+?? Why can adding application replicas without examining dependencies fail to improve throughput?
+!! A shared dependency may saturate first. Each layer's service rate, queue length and latency must be measured; adding capacity outside the bottleneck can merely move contention.
+@@ cloud-01-ch4|14-20|Extended service models, productivity and legacy-to-cloud transitions
+XaaS is an umbrella for many service categories such as storage, data, communication, security and business-process services. Categories help define the consumer interface and responsibilities rather than imply separate isolated products. A service portfolio may combine managed databases, queues, identity and compute.
+
+Legacy IT typically involves procurement, equipment setup, licensed software, configuration and internal operational staff. Service-based IT shifts some work into automated on-demand service consumption. It is an architectural, commercial and operational transition; lift-and-shift of an existing system into one VM does not automatically create an elastic application. Existing client-server interfaces, business workflows and data often survive migration.
+
+**Comparison scenario:** a development team waits weeks for a new physical test server. On-demand environment creation reduces the lead time, but if the team lacks versioned configuration or cleanup policy it may create snowflake environments and excessive cost. The new delivery mechanism makes both agility and discipline important.
+
+?? A legacy application is migrated unchanged into a cloud VM. Which benefits are immediate, and which require redesign?
+!! Provisioning/hosting and perhaps managed infrastructure improve; horizontal scaling, fault recovery, idempotency and statelessness require workload design and tests.
+@@ cloud-01-ch5|1-5|Client/server communication and integration architecture
+Client/server applications communicate through protocols; server software listens on a logical port and receives requests. A single machine can run multiple services with distinct addresses/ports, and multiple instances can be reached through a load balancer. A TCP connection provides a transport abstraction, while HTTP defines request and response semantics. Neither eliminates application failures.
+
+Cloud service integration includes operational systems, service interfaces, composition/orchestration, business processes and consumer-facing channels. A service should be described by contract, discoverability, policy and lifecycle rather than by only its physical location.
+
+```text
+client -> DNS/name -> load balancer -> app service -> data store
+                            | health status      | auth / policy
+                            +--> second replica
+```
+
+Failure may occur at each boundary. For example, a client timeout may be caused by local DNS failure, connection refusal, queueing at the load balancer, slow authentication or database contention. Debug from observable signals and traces, not from assumptions about the root cause.
+
+?? An HTTP service is healthy on its VM but the public endpoint returns a gateway error. What should you inspect?
+!! Routing and load-balancer health checks, security/network policy, DNS, upstream connectivity, application response time and logs. VM health does not prove endpoint health.
+@@ cloud-01-ch5|6-10|Software as a Service: use cases and limitations
+SaaS provides a complete software application accessed through network interfaces. Customers use configuration, identity and application functionality rather than maintaining server software. The benefit may include rapid onboarding, browser/mobile access, standardized updates and reduced installation work.
+
+SaaS suits widely used common applications, short-term projects, collaboration across locations and services that do not require customized infrastructure. It can be less suitable for hard real-time workloads, highly specialized application behavior, very restrictive data policy or environments where connectivity cannot be assumed. A SaaS vendor must manage tenant isolation, compatibility, uptime and data export.
+
+A SaaS user remains responsible for their account access, privileges, correct data entry and compliance policy as specified by the contract. An administrator who authorizes a user with inappropriate privileges creates a failure at the organization boundary, even if the provider's software operates correctly.
+
+?? A company needs a common collaboration tool for users across locations; no special operating system controls are needed. Which service abstraction is a reasonable first option?
+!! SaaS; evaluate feature fit, data export, security, compliance and SLA before adopting a product.
+@@ cloud-01-ch5|11-14|Platform as a Service: development workflow and trade-offs
+PaaS abstracts the execution and development environment, offering capabilities to build, deploy, host and maintain applications without directly managing most infrastructure. A platform may supply language runtimes, build systems, databases, deployment pipelines, scaling services and observability.
+
+PaaS is useful for teams cooperating on an application, standard environments, rapid delivery and projects where framework/platform support matters more than low-level hardware control. It may constrain portability, runtime version choices, custom system dependencies or specialized networking. Understand whether the platform can run a workload with its CPU, memory, execution-time and state requirements.
+
+**Code-reading connection:** a deployment descriptor specifies runtime version, environment variables, health probe and replica count. Changing a health probe from a real readiness check to a static 200 response causes the router to send traffic before dependencies are ready. Configuration is part of correctness.
+
+?? Why is a successful build not sufficient evidence that a PaaS deployment is healthy?
+!! The actual runtime, secrets/configuration, networking, dependencies, readiness and resource constraints still need validation under service conditions.
+@@ cloud-01-ch5|15-19|IaaS: raw infrastructure, control and responsibility
+IaaS exposes compute, storage, networking and related primitives. It supports variable demand and custom software, lets a project avoid purchasing physical hardware, and provides fine-grained infrastructure control. The user configures guest OSs, application/runtime, security rules within their boundary and often backups.
+
+IaaS may be less appropriate where data/control restrictions prohibit outsourcing, where a workload demands special hardware or direct physical access, or where organizational capability cannot safely administer the guest stack. Higher control usually increases operational responsibility. Cloud models may use different pricing units (instance time, requests, subscriptions, traffic, reserved capacity).
+
+**Worked scenario:** temporary performance tests need ten hosts for one week. IaaS makes short-lived allocation practical, but a leaked credential could create many more hosts. Use scoped identities, quotas, resource tags, lifecycle cleanup, audit records and budget alerts. Verify not just creation but cleanup.
+
+?? Which model generally gives the consumer more guest operating system control: IaaS or PaaS?
+!! IaaS generally gives more control over the guest and its configuration; the exact boundary depends on the provider's contract.
+@@ cloud-01-ch5|20-22|Cloud networking, layers and network-function virtualization
+Network connectivity makes remote resource access possible. Application behavior depends on protocol layers: physical/link communication, IP routing, transport connections, and application protocols. Logical networks, subnets, routes, filtering and addressing may be provisioned over shared physical switches. Virtual network boundaries enable isolation but must be configured and tested.
+
+Traditional network functions may run on purpose-built hardware. Network Function Virtualization (NFV) implements selected functions (routing, firewalling, load balancing, etc.) as software on general-purpose compute. Software-defined networking (SDN) emphasizes separating control decisions from data-plane forwarding; NFV and SDN are related but distinct. They can be composed in a service chain.
+
+**Example:** a virtual firewall and load balancer protect a pool of API servers. The traffic path must apply policy before reaching sensitive internal resources. Test allow and deny flows, policy changes, failover, monitoring and whether tenant addresses collide.
+
+?? Virtualizing a firewall automatically guarantees tenant isolation. True or false?
+!! False. Logical network boundaries and firewall state/policies must be correctly defined, enforced and tested. Software can be misconfigured, and common infrastructure remains a shared failure domain.
+@@ distributed-01-ch1|1-7|Why clouds emerged: workload variability and economics
+The cloud follows decades of distributed computing: clusters and grids combined computational capacity; peer-to-peer systems federated participants; service-oriented interfaces enabled shared functionality. Variable workloads and growing data sets motivated automated provisioning and pooling. Hardware, storage, networking and virtualization improvements made it feasible for a service provider to offer capacity at large scale.
+
+The lecture's early forecasts and provider examples belong to the recording's historical context. Treat them as illustrations of economic and technological change, not current market share or prices. What persists is the problem of obtaining capacity quickly without operating every physical server.
+
+**Detailed workload model:** suppose a service receives requests at rates 50, 200 and 500 per minute at different times. If a fixed server serves 100 per minute, buying five servers covers the maximum but leaves four mostly idle during the smallest period. A pool can assign fewer workers then add capacity at peaks, provided startup delay, quota and downstream service rates allow it. A distributed execution framework handles data partitions and failures; a cloud provisioning platform handles the resources on which that framework runs. They solve complementary problems.
+
+The customer gains immediate access and operational flexibility; the provider gains economies of scale and shared capacity. Both must understand total cost, performance and failures. A cloud cannot make a poor algorithm efficient just by branding it as a service.
+
+?? What is the difference between elasticity and large static capacity?
+!! Elasticity can acquire and release resources in response to changing demand. Large fixed capacity may provide scalability or headroom but is not elastic by itself.
+@@ distributed-01-ch1|8-13|Inside a data center and the path to utility computing
+A cloud data center connects racks of servers via a network fabric. Each server includes cores, memory, local storage and interfaces. Rack networking connects machines and uplinks to aggregation, leaf/spine or other data-center networks. Power distribution, cooling, redundancy and physical access controls maintain the facility. These layers have different failure domains: one disk, machine, rack, switch, power domain, room or site.
+
+Large workloads may be data-intensive rather than CPU-intensive. If every worker repeatedly fetches large data over a constrained network, the network/storage subsystem can limit throughput. Place computation near its input or use partition-aware scheduling where appropriate. A distributed program may expose parallel tasks and data locality, while underlying resource management supplies CPU/memory/network capacity.
+
+Historical computing trends lead from standalone systems and time sharing through networked PCs, clusters, grids, SOA and clouds. Utility computing makes consumption and measured services central. The desired direction is automatic resource allocation and management rather than manual procurement for each application.
+
+**Calculated example:** 20 servers consume 400 W each at a particular load; IT power = 8 kW. If facility total power = 12 kW, PUE = 1.5. This measures facility overhead relative to IT power. It does not directly describe per-request energy, which also depends on useful work and utilization.
+
+?? A failure of a top-of-rack switch disconnects all twenty servers in that rack. Are twenty replicas sufficient for rack-level fault tolerance?
+!! Not if every replica belongs to that rack. Place copies across failure domains with independent connectivity and test routing and recovery after rack loss.
+@@ distributed-01-ch1|14-18|Massive scale: hardware footprint, power and cooling
+The lecture's four distinguishing cloud features emphasize massive scale, on-demand access, data-intensive workloads and suitable programming abstractions. Massive scale is not merely many machines: software must manage them as pooled resources, observe health, distribute work and tolerate routine component failures. With thousands of servers, individual machine failure becomes ordinary.
+
+Data centers require power and cooling; wasted idle capacity is economically significant. Resource consolidation improves utilization, but tightly packing workloads may create noisy neighbors or insufficient headroom during simultaneous peaks. The design must weigh average utilization against service-level objectives and shared failure domains.
+
+Facility engineering includes power generation/distribution, UPS or other continuity measures, heat exchange and cooling. PUE = total facility energy / IT equipment energy over the same interval. A lower PUE means less facility overhead for a unit of IT energy; it does not automatically mean lower overall environmental impact or per-job energy.
+
+**Worked example:** 100 tasks each need 6 core-minutes. A pool of 50 cores provides 50 core-minutes per minute, so the ideal processing floor is 600/50 = 12 minutes before scheduling, serialization and transfer overhead. Doubling cores halves only the perfectly parallel portion. Observe actual speed-up and investigate saturation or coordination.
+
+?? A second data center has a lower PUE but serves half as many requests at the same facility energy. Which uses less energy per request?
+!! PUE alone cannot answer the end-to-end efficiency question. Compute total facility energy divided by completed useful requests, and include relevant network/device energy where applicable.
+@@ distributed-01-ch1|19-22|On-demand access, data-intensive workloads and cloud programs
+On-demand infrastructure supplies configurable execution resources. Storage as a service, infrastructure as a service, platform as a service and software as a service expose different abstractions. Users provision what they need through service interfaces and consume it as defined by the contract.
+
+Compute-intensive work performs many operations per unit of data; data-intensive work processes substantial datasets, often with I/O, network and partitioning as central concerns. Cloud programming models make distributed work tractable. MapReduce, for example, expresses independent processing of input partitions followed by grouping and aggregating outputs. The system manages distribution, scheduling and retries. A user must still define correct aggregation, partitioning and side effects.
+
+```text
+Input partitions -> independent map tasks -> shuffle by key
+                           -> grouped reduce tasks -> result
+```
+
+**Example:** counting log entries by status code. Each worker emits local counts per status. A reducer adds counts for each code. Counts can be combined associatively, so work is partitionable. If a worker writes its count twice after a retry, the final total is wrong unless the framework or data model enforces the expected semantics.
+
+?? Why does a large data set motivate data locality?
+!! Transferring the data can consume more time, energy and cost than computation. Scheduling processing near existing partitions reduces unnecessary movement, subject to resource and replication constraints.
+@@ distributed-01-ch1|23-25|Private versus public cloud: break-even reasoning
+A private facility has fixed capital and operational costs plus variable costs. Public cloud is typically purchased using a consumption, reservation or subscription arrangement. Break-even compares equivalent service capacity, timespan, availability and full cost; it does not compare unrelated VM specifications.
+
+Let fixed private cost for a period be F, marginal private cost per work-unit be v, public cost per work-unit p. For quantity q, private total = F + vq and public total = pq. If p>v, break-even q = F/(p-v). If p≤v, this simplified cost model has no positive private-cost crossover. Include staffing, hardware depreciation, power, redundancy, storage, traffic, utilization and dependency risk for real decisions.
+
+**Example:** private fixed cost 12,000 per month, marginal private cost 0.05 per instance-hour, public variable cost 0.20. Break-even 12,000/(0.20-0.05)=80,000 instance-hours per month. At 50,000 hours private costs 14,500 and public 10,000; at 100,000 hours private costs 17,000 and public 20,000. This calculation is an illustrative model, not a claim about current provider rates.
+
+?? If private fixed expense increases and variable rates remain constant, how does break-even change?
+!! Required usage increases linearly with F. The private facility needs more sustained usage to recover the fixed investment.
+@@ distributed-01-ch2|1-6|Virtualization foundations, equivalence, isolation and consolidation
+A virtual machine is a logical computing environment consisting of virtual resources, guest OS and applications. A VMM/hypervisor manages real CPUs, memory and devices and presents an appropriate virtual hardware view to each guest. A program running in a guest should observe behavior compatible with running on the corresponding machine, except for permitted differences such as timing and resource allocation.
+
+Classical virtualization goals distinguish **equivalence** (guest behavior is meaningfully comparable to a real machine), **resource control** (the monitor retains effective control over hardware), and **efficiency** (a substantial portion of instructions execute directly). Isolation is central to multi-tenancy; a guest must not manipulate other guests' memory or devices through ordinary operations.
+
+Consolidation places multiple underutilized workloads on one host to improve utilization and reduce physical footprint. The resource allocation problem is multidimensional. Four servers with idle CPU may still have no spare memory or network capacity. Overcommit means exposing more virtual capacity than physically exists based on assumptions about concurrent demand; it can improve utilization but makes burst behavior and performance guarantees critical.
+
+```text
+Guest A apps + OS     Guest B apps + OS
+        virtual CPU/memory/device views
+                hypervisor / VMM
+             physical CPU memory I/O
+```
+
+**Worked allocation:** host 12 cores, 48 GB RAM (after reserve). VM A=(4,16), B=(6,24) leaves (2 cores,8 GB). VM C=(2,12) cannot fit without changing allocations, even though CPU fits. Test the vector, not one dimension.
+
+?? If a guest can change the physical page table mapping of another guest directly, which virtualization goal is violated?
+!! Resource control and isolation. The VMM must mediate physical mapping changes and prevent unauthorized cross-guest access.
+@@ distributed-01-ch2|7-12|Native and hosted hypervisor models: Xen, KVM and VMware context
+A native/type-1 hypervisor executes at the system virtualization layer directly on physical hardware. A hosted/type-2 hypervisor relies on an underlying host OS and its device support. The diagrams distinguish the architectural control and I/O layers rather than asserting every modern implementation fits a perfectly rigid taxonomy.
+
+In a Xen-style architecture the hypervisor mediates hardware and guests, while a privileged management domain may provide device backend and control operations. A hosted hypervisor obtains I/O and memory services from its host OS. Linux KVM integrates hardware virtualization facilities with a host kernel; userspace components such as QEMU can provide virtual devices and management. Such architectures can blur simplistic type-1/type-2 labeling, so explain the actual privilege and resource path.
+
+A VM monitor schedules virtual CPU execution on physical processors. A vCPU may be runnable but waiting while another VM consumes physical cores; observe scheduling delay, guest utilization and host capacity together. Device paths can introduce extra context switches or emulation costs. Migration and resource sharing depend on hypervisor, virtual device and storage support.
+
+**Engineering comparison:** use a VM when separate kernel/OS or certain isolation properties are needed, and a container when sharing the host kernel is acceptable and lightweight execution matters. Containers are not mini VMs: they rely on kernel-level process and resource isolation.
+
+?? Why might a hosted hypervisor be easier to install on a laptop but not be the preferred model for a tightly controlled production virtualization host?
+!! It can reuse a general-purpose host OS and devices, but introduces host OS dependencies and resource/management boundaries. Production architecture may prefer more direct control, predictable isolation and integrated management.
+@@ distributed-01-ch2|13-20|Processor virtualization: privilege, trap-and-emulate, binary translation and paravirtualization
+Processors expose privilege levels to control which software may configure hardware. A traditional OS kernel executes privileged instructions; applications execute with restricted privileges. Virtualization must allow a guest OS to behave as a kernel while preserving the VMM's ultimate control over the physical machine.
+
+In **trap-and-emulate**, a sensitive guest operation triggers a trap or VM exit; the monitor checks and emulates its intended virtual effect, then resumes the guest. Historically, some x86 sensitive instructions behaved differently without trapping when executed outside the most privileged ring. A purely classical trap-and-emulate approach was insufficient for these cases. Binary translation rewrites problematic instruction sequences into safe equivalent operations; ordinary instructions may still execute directly. Full virtualization aims to run an unmodified guest OS. Paravirtualization deliberately modifies or cooperates with the guest, replacing some operations with hypercalls to the monitor; it can improve performance but requires compatible guests.
+
+Hardware virtualization extensions distinguish guest execution and monitor/root mode, enabling controlled execution and exits for selected operations. They reduce the need for dynamic translation in modern implementations, but do not remove I/O emulation, scheduling and VM-exit overhead.
+
+```text
+guest normal instruction -> executes on processor
+guest sensitive operation -> trap/exit -> VMM validates & models effect
+                          -> resume guest
+```
+
+**Trace:** guest A requests to set a privileged register. Unmediated access would let it change machine-wide state. The virtualization layer instead updates guest-local virtual state or refuses an illegal operation. A succeeding request can still cost extra due to an exit and resume.
+
+?? Distinguish a hypercall from a normal guest application system call.
+!! A guest application syscall enters its guest OS kernel; a hypercall explicitly requests a service from the hypervisor or virtualization layer. The guest kernel must cooperate with the virtualization interface for paravirtualized operations.
+@@ distributed-01-ch2|21-24|Memory virtualization: address translation and page tables
+A guest process issues a virtual address. Its OS manages page tables mapping guest virtual addresses to guest physical addresses. Yet guest physical memory is an abstraction: the hypervisor must map it onto real machine physical pages. This creates two conceptual translations, and a TLB can cache effective translations.
+
+```text
+Process guest VA --- guest page tables ---> guest PA
+        guest PA --- nested/monitor map --> host PA
+```
+
+With shadow page tables, a VMM maintains a hardware-visible mapping reflecting the guest's desired translation and the real mapping. Guest page-table changes must be intercepted or otherwise synchronized. Hardware-assisted nested translation supports traversal of both mappings; it can reduce costly software maintenance, although TLB misses may require more memory accesses. Paravirtualized memory management can let the guest cooperate via hypercalls or approved mapping updates.
+
+**Numerical example:** page size 4 KiB. Guest virtual address 0x2345 has page index 2 and offset 0x345. Guest page 2 maps to guest physical frame 8; guest PA=0x8345. The VMM maps frame 8 to host frame 0x20, so host PA=0x20345. The offset is unchanged across page-aligned mappings. If guest A and guest B use the same virtual address, the host frame can still differ.
+
+Ballooning, swapping and memory overcommit trade utilization against latency. A saturated guest may show page fault pressure even when average host CPU is low. Noisy-neighbor behavior must be tested under realistic simultaneous workload.
+
+?? A guest writes a page-table entry for a machine frame assigned to another VM. What must happen?
+!! The VMM or hardware-assisted mapping must prevent unauthorized access. Guest physical frame numbers are not unrestricted machine frame addresses.
+@@ distributed-01-ch2|25-29|Device virtualization: passthrough, emulation and split-driver paths
+Device access is more heterogeneous than CPU instruction execution: network cards, storage controllers, accelerators and buses have different device interfaces, state and access semantics. A guest expects to use devices through drivers. The virtualization system must map the requests to physical devices while preserving isolation and performance.
+
+A passthrough/assigned-device approach gives a VM direct controlled access to a physical device or virtual function; IOMMU protection can restrict DMA. It can reduce I/O overhead but may restrict device sharing and live migration. In direct emulation the VMM exposes a familiar virtual device and translates operations to the physical backend; compatibility improves but emulation can consume time. A split-driver model uses a frontend in the guest and a backend in a privileged domain or host, communicating via a virtualization-aware interface; this reduces some emulation overhead and supports managed sharing.
+
+```text
+Guest app -> guest OS -> frontend driver -> shared ring/queue
+                             -> backend driver -> real device
+```
+
+**QA scenario:** migrate a VM during sustained I/O, then compare application-observed results: written data, checksum, sequence IDs, packet loss, latency and connection behavior. A VM continuing to run is not proof of data integrity. Verify device-state handling and migration compatibility for assigned hardware.
+
+?? Which choice generally favors maximum direct device performance but can make migration and sharing harder?
+!! Passthrough/assignment. Emulated or paravirtualized devices may provide better portability and management; actual performance depends on hardware and implementation.
+@@ distributed-01-ch3|1-7|Dynamic provisioning, virtualization and the hotspot problem
+A data center must allocate resources to variable workloads. Static provisioning reserves capacity based on expected or worst-case demand; dynamic provisioning changes placement or allocation as demand changes. Virtual machines make workloads movable between physical hosts but movement itself costs memory transfer, network utilization, CPU work, and possible service interruption.
+
+A hotspot is a host or resource experiencing sustained pressure relative to capacity or service objectives. It is not necessarily high CPU: memory, network, storage, I/O queues or competing workloads may be limiting. A system needs to detect sustained overload, understand the resource demand, find an acceptable destination, migrate a suitable VM, and verify post-migration health. If all hosts are hot, migration alone cannot create additional capacity.
+
+**Illustration:** Host A is at 95% CPU with VMs X and Y; B is at 40% CPU but 95% memory. Moving X to B might reduce CPU at A while causing a memory hotspot at B. Choose a destination with enough spare capacity in every relevant dimension.
+
+Provisioning should account for service-level objectives, not merely maximize utilization. Temporary bursts may resolve without migration; moving VMs too frequently creates an oscillating system. A viable migration policy balances utilization, stability, headroom, cost and application guarantees.
+
+?? Why is it wrong to trigger migration for every above-threshold CPU sample?
+!! Single samples can be transient; moving can worsen workload and consume resources. Use persistent detection, prediction, headroom, cooldown and measured impact.
+@@ distributed-01-ch3|8-14|Sandpiper architecture, black-box and gray-box monitoring
+Sandpiper is a research system for automatically detecting hotspots and remapping VMs. A per-host monitor (nucleus) gathers resource measurements; a centralized decision mechanism receives summaries, identifies hotspots and selects migration actions. The design separates local measurement from global placement decisions.
+
+**Black box** monitoring obtains observable metrics from the hypervisor or outside the guest: CPU scheduling/consumption, network traffic and resource allocations. It needs little guest cooperation but can miss unmet demand behind a limit: a capped VM consuming 50% CPU may actually want 90%. **Gray box** monitoring adds information from within the OS or application, such as memory pressure or request arrival/queue behavior. This can make demand estimates more accurate but requires access and integration.
+
+Dynamic replication is another approach to fluctuating workloads, where additional service copies handle load. VM migration relocates a running virtual machine; it is not identical to scaling application replicas. Workload state, storage, destination eligibility and failure domains determine which action is appropriate.
+
+```text
+host A monitoring -> summarized demand -> decision engine
+host B monitoring -> summarized demand -> decision engine
+decision engine -> feasible placement -> migration mechanism
+```
+
+?? A capped VM reports stable 40% CPU and has a growing request queue. How would gray-box insight help?
+!! Queue growth or application response time reveals unmet demand even though externally measured usage stays at the cap. Combine demand estimates with host capacity and service indicators.
+@@ distributed-01-ch3|15-18|Persistent hotspot detection and time-series prediction
+A threshold defines a measurement beyond which pressure may threaten service. Using a k-of-n condition checks whether enough observations in a recent window exceed that threshold, ignoring very short spikes. Prediction assesses expected future load; forecasting is an estimate rather than proof. Sandpiper combines recent measurements and time-series prediction to decide whether sustained hotspot mitigation is warranted.
+
+**Worked sample:** utilization observations = [82, 78, 91, 93, 70], threshold=85%, k=3 out of n=5. Only two samples exceed the threshold, so the k-of-n condition does not trigger. New observation 96 replaces 82; window becomes [78,91,93,70,96], so three exceed threshold and the condition holds. Decide whether to migrate only after checking forecast and placement.
+
+A time-series forecast can use recent history or an autoregressive relationship. Such models assume historical patterns have predictive value; sudden deployment, workload change or synchronized traffic can violate this. A robust policy uses hysteresis/cooldown and compares forecast error to observed demand.
+
+**QA challenge:** test windows with exactly k samples, all below, threshold equality, missing samples, irregular sampling, a single spike, sustained overload, and a failed migration. Define whether equality counts. Record the decision trace so a false positive can be explained.
+
+?? Threshold 80%, rule requires at least 3 of 5 samples strictly above threshold. For [80,81,79,90,85], is the persistence condition met?
+!! Yes: 81, 90 and 85 are strictly above 80. Equality at 80 is not counted but three observations satisfy the rule.
+@@ distributed-01-ch3|19-22|Resource demand estimation, capacity vectors and volume metrics
+Observed usage and true demand differ when capacity is capped. With weighted fair scheduling, VMs may receive allocated fractions when all are runnable, but a VM consuming its full allocation can still have hidden demand. Black-box resource estimation tries to infer requirements from allocation and observed behavior; gray-box information can reveal request rates, memory statistics and working-set pressure.
+
+Represent each VM resource requirement as vector (CPU, network, memory), using compatible units. For a candidate host, remaining capacity = total - allocated or estimated peak demand. A placement is feasible if demand fits in every component, with appropriate headroom. Sandpiper's illustrative volume metric combines normalized resource utilizations in a multiplicative residual-capacity expression:
+
+`volume = 1 / ((1-cpu)(1-network)(1-memory))`
+
+for normalized utilizations in [0,1). As one dimension approaches saturation, the metric rises rapidly. Implementations must guard against zero denominator and measurement errors. Ranking candidates by volume or volume-to-size helps choose moves but does not replace per-resource feasibility. Size matters because transferring larger memory generally incurs more migration work.
+
+**Calculation:** host A residual CPU/net/mem = 0.10,0.60,0.50 → volume 1/0.03 = 33.33. Host B residual 0.40,0.40,0.40 → 15.625. A appears more stressed by this measure, but actual action still depends on VM requirements, destination and cost.
+
+?? VM needs 2 cores, 8GB and 100Mb/s. Destination A has 4 cores, 6GB, 500Mb/s; B has 3 cores, 10GB, 150Mb/s. Which fits without overcommit?
+!! B only. A fails the memory constraint despite stronger CPU and network capacity.
+@@ distributed-01-ch3|23-27|Live migration stages, convergence and placement choices
+Live migration transfers a VM while trying to minimize the time it is unavailable. In a pre-copy approach, memory is copied while the guest continues executing. The next round retransfers pages dirtied during the previous round. At the final stage the VM pauses, remaining memory and execution/device state are transferred, and it resumes at the destination. The source is fenced or deactivated to avoid conflicting execution.
+
+The **total migration duration** is not the same as **downtime**. A workload can run throughout several copy rounds but suffer reduced network performance. A simple model with memory M, copy bandwidth B and dirtying rate D estimates initial copy time M/B and residual after one copy round approximately M D/B (bounded by unique pages). If D/B is much less than one, rounds shrink; if at least one, convergence is not assured. Real systems account for unique dirty pages, compression, usable throughput, concurrent transfers, and stop criteria.
+
+**Worked example:** M=1000 MB, B=400 MB/s, D=200 MB/s. First round takes 2.5 s, residual ≈500 MB; next takes 1.25 s, residual 250 MB; then 0.625 s, residual 125 MB. Pausing after three rounds would require at least ~0.3125 s for remaining memory before other state overhead. If dirtying grows to 500 MB/s, the simple model cannot guarantee shrinking residual.
+
+Placement seeks a feasible destination with headroom, perhaps swapping or moving multiple workloads if no single move suffices. Multi-dimensional packing is combinatorial; heuristic decisions can be suboptimal. Add migration cost, cooldown and application constraints to avoid thrashing. Test both source and destination telemetry and application data integrity.
+
+?? A VM migrates for 30 seconds, pauses for 200 ms and its client retries one request. What should be validated besides downtime?
+!! Migration-time latency, error and retry behavior; no duplicate side effects, lost writes or split-brain; correct networking and destination state; source cleanup and resource accounting.
+@@ edge-01-ch1|-|Cloud as a centralized service model and its evolution
+Cloud data centers aggregate computation, storage and networking into large pools, with automation and service interfaces exposing resources to users. Earlier computing models include central mainframes, client/server systems, networked PCs, clusters, grids and utility services. Cloud adds the ability to provision, share, measure and release resources at scale. NIST's definition emphasizes on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.
+
+These characteristics explain cloud computing's usefulness for distributed applications, but they do not dictate where every calculation takes place. A network-delivered service can be implemented in a large regional data center, in several regions or close to the user. Centralization offers excellent opportunity for shared capacity and operations, while geographical distribution creates decisions around latency, bandwidth, replication, privacy and fault isolation.
+
+**Detailed application model:** a monitoring system has many sensors that produce data continuously. Each sensor creates measurements; a gateway collects them; a network transports them; an application computes alerts and stores historical values; a dashboard retrieves aggregated state. Centralized cloud processing is often good for a global history and large-scale training. It may be poor for a critical local response when every event must cross a WAN.
+
+```text
+sensor -> site gateway -> network/WAN -> regional data center
+   local observations            ingestion / analytics / storage
+```
+
+An edge/cloud split retains centralized capacity for work that benefits from it and places time-sensitive or locality-sensitive processing nearer to the user or source. The goal is appropriate placement, not declaring one model universally superior.
+
+?? Is edge computing an alternative that makes centralized cloud obsolete?
+!! No. Edge and cloud are complementary. Place work by latency, bandwidth, data locality, reliability, compute capacity and operations. Global aggregation, training and large shared services often remain centralized.
+@@ edge-01-ch1|-|Data center infrastructure, PUE and economies of scale
+A data center's capacity comprises servers, memory, local and remote storage, interconnects, networking, power distribution, cooling and management systems. Racks and network switches enable many machines to cooperate. Data-center architects plan utilization, redundancy and safety margins. Resource pooling smooths some workload variability because independent customers do not necessarily peak simultaneously; correlated bursts still matter.
+
+A facility consumes energy for IT hardware and overhead such as cooling and electrical conversion. **Power usage effectiveness (PUE)** is total facility energy divided by IT equipment energy over a comparable time interval. A PUE of 1.4 means 1.4 units of facility energy per unit consumed by IT hardware. The theoretical minimum is 1. This is a facility metric, not a workload-specific energy-per-result metric. Distributed devices may have small facilities but weaker utilization, less efficient cooling or large idle energy.
+
+Suppose a centralized pool consumes 100 kWh of IT energy and 140 kWh facility energy for a million results: PUE=1.4 and facility energy per result is 0.00014 kWh. An edge fleet consumes 80 kWh for computing and 20 kWh infrastructure overhead; it uses 100 kWh in aggregate for the same million results before network/device differences. The proper comparison includes local idle energy, data transfer, cooling, and quality/quantity of useful results. Lower PUE alone cannot settle the decision.
+
+**Resource exercise:** a central pool handles demand arriving in bursts because unused capacity can be assigned to other services. An edge node at a remote factory may have to remain powered all day even if its critical workload occurs twice. This is where meeting deadlines can outweigh simple utilization economics.
+
+?? Facility uses 240 kWh and servers use 160 kWh. Calculate PUE and interpret the result.
+!! 240/160=1.5. For every unit of IT energy, the facility uses 0.5 extra units on average. It is not necessarily the most energy-efficient location per completed task.
+@@ edge-01-ch1|-|Data-intensive computing, data movement and service foundations
+Cloud abstracts infrastructure and runtime services. IaaS provides virtual machines, storage and networking; PaaS provides application environments; SaaS delivers applications. Service abstraction is independent of deployment location. A small edge cluster might expose virtualized resources similarly while running a limited subset of central cloud services.
+
+Large applications differ in compute intensity and data intensity. Compute-intensive workloads execute many CPU/GPU operations per unit of input. Data-intensive workloads must store, scan, transfer, partition and aggregate substantial data. A workload can be both. The key question is whether moving data to the compute platform is more expensive than moving processing to the data source.
+
+**Worked throughput scenario:** 50 cameras emit 4 Mb/s each. Raw network demand = 50×4=200 Mb/s, not including protocol overhead. Over one hour, 200 Mb/s×3600/8 = 90,000 MB ≈90 GB in decimal units. A local system retains raw recordings and sends only 2% event summaries, reducing raw-equivalent WAN traffic to 4 Mb/s. Retention, event bursts and occasional upload of clips create additional demand.
+
+The centralized side still matters: consistent cross-site aggregation, global model training, fleet management, longer retention, authenticated dashboards and coordinated incident review. Local events should have stable identifiers and timestamps, so delayed data can be reconciled without accidentally counting duplicates.
+
+?? If bandwidth is plentiful, is moving every camera frame to a cloud always sensible?
+!! Not necessarily. Deadline, propagation latency, cost, privacy, connectivity, centralized processing capacity and retention requirements can still favor local filtering.
+@@ edge-01-ch2|-|Latency components, throughput and round-trip time
+Latency is elapsed time for an operation. Throughput is work or data completed per unit time. RTT is round-trip time for request/probe and response; one-way delays may differ. A user-observed interaction comprises sensing/capture, serialization, transport, protocol setup, queue waiting, processing and response delivery or actuation. High bandwidth does not eliminate propagation time or round trips.
+
+A useful approximate budget is `T = Tcapture + Tencode + Tnetwork + Tqueue + Tcompute + Tactuate`. Do not double count transport: if Tnetwork is a measured full RTT, separate one-way propagation should not be added unless it is a distinct portion of the path. Latency budgets depend on whether the system must receive a return response. For communication over fiber, signal propagation is finite (roughly 200,000 km/s as an order-of-magnitude estimate), so 2,000 km of path yields about 10 ms one-way minimum before routing, queue and protocol delays.
+
+A 40 ms deadline and a 75 ms measured WAN RTT cannot be met by a synchronous cloud round trip even with zero application processing time. Similarly an edge server can fail the target if queueing or computation consumes the saved delay. Deadlines are evaluated against actual distributions, not mean only.
+
+**Example:** local path capture 3 ms, network 6 ms, queue 2 ms, compute 15 ms, actuation 5 ms → 31 ms. Cloud path same capture/actuation, network 70 ms, queue 3 ms, compute 5 ms → 86 ms. Both have possible variance. Evaluate p95/p99 and deadline miss fraction.
+
+?? Which metric better answers whether a system reliably meets a 40 ms deadline: mean response time 25 ms or p99 response time 65 ms?
+!! p99 and the actual deadline miss fraction matter. A 25 ms mean can conceal a long tail, while p99=65 ms shows some requests exceed 40 ms.
+@@ edge-01-ch2|-|Centralized cloud limitations: access, bandwidth and disruption
+Cloud's network dependency has multiple forms: distance and propagation, queueing and congested links, last-mile variability, DNS/connection establishment, unreliable connectivity, and capacity or failure at a remote service. A remote cloud may be highly available while a particular site is unable to reach it. A local edge system can preserve some service when WAN fails, but its own hardware and local network may still fail.
+
+Bandwidth is a maximum rate; actual goodput is useful delivered payload per unit time after overhead, contention, retransmissions and other flows. A data source generating more than link capacity produces growing backlog. Suppose a gateway creates 10 MB/s but uploads 6 MB/s. Backlog increases 4 MB/s, so a 2,000 MB spool fills in 500 seconds from empty. A bounded buffer requires explicit priority/retention/compaction or dropping policy.
+
+One-size-fits-all placement also fails for privacy or legal requirements; transmitting raw records can expand exposure and compliance scope. Local filtering may reduce transferred data, but physical access, device authentication, patching, storage encryption and logs remain important.
+
+**Failure thought experiment:** a gateway loses WAN for 45 minutes. It must continue crucial local processing and store selected events. On reconnection, backlog must not saturate the WAN or cause duplicate events. Use stable event identity, durable queues, bounded backoff and freshness indicators, and define which operations can proceed offline.
+
+?? A device receives 1 MB/min and has 30 MB of free durable space. Upload stops for 40 minutes. What is the central design problem?
+!! 40 MB arrives, exceeding capacity by 10 MB. Define a bounded policy (compaction, priority, drop with counters, or local safe behavior) and notify operators. Do not silently assume infinite storage.
+@@ edge-01-ch2|-|Latency-sensitive applications and selecting appropriate deployment
+Applications have different deadline and correctness requirements. Video streaming, gaming or interactive interfaces care about responsiveness and jitter. Industrial monitoring may alert within a defined time window. Augmented reality often needs processing close enough to reduce perceived response delays. Vehicle and safety-critical systems have additional physical safety requirements, verification and fail-safe local mechanisms; cloud/edge architecture alone does not establish that a safety system is safe.
+
+A best-effort analytics report can tolerate delay and often fits centralized storage and processing. A critical local control loop should not depend on remote connectivity when it cannot tolerate outage. The design may combine local inference/alert routines, nearby aggregation, central training and a human-facing dashboard. Separate control-plane model rollout and management from local data-plane execution.
+
+**Decision procedure:** 1. Define deadline and acceptable miss probability. 2. Estimate transport, compute, queue and setup latency in each location. 3. Identify hard requirements (offline, data residency, safety, equipment power). 4. Compare cost, fleet operations and energy. 5. Measure with realistic load, jitter and failures. 6. Specify degraded mode and rollback if the chosen placement fails.
+
+Example: alert computation takes 12 ms at edge, 4 ms centrally. If local network+overhead is 6 ms and cloud RTT+overhead 90 ms, edge nominal time 18 ms vs cloud 94 ms. If the edge node becomes saturated and waits 100 ms, it also misses a 40 ms deadline. Add headroom, priority, admission control or a fallback—not only faster network.
+
+?? A cloud model is more accurate and four times faster computationally, but its WAN latency exceeds a critical deadline. Should it always be used?
+!! No. Assess accuracy versus end-to-end deadline and safety requirements. Central model training or a fallback can complement a smaller local model; verifiable safety and reliability constraints dominate.
+@@ edge-01-ch2|-|Edge data centers and the location hierarchy
+An edge data center is a comparatively proximate facility offering compute, networking and storage near end users, sites or access networks. It can be a small regional point of presence, on-premises cluster or application-specific gateway. It is not defined solely by physical size; logical proximity, connectivity and the services exposed matter. A node on a local network may be closer in RTT than a physically nearby but poorly routed regional endpoint.
+
+```text
+device / sensor -> local gateway -> nearby edge site
+                    |                     |
+            immediate processing     aggregation/cache
+                                          |
+                                   regional cloud -> global analytics
+```
+
+A hierarchy can reduce WAN volume, enable fast response and pool capacity across nearby devices while retaining central coordination. It adds distributed operations: many hardware types, site outages, software versions, security certificate lifecycle, intermittent links, and capacity limits. Edge data centers may have fewer resources and less redundancy than central facilities. Place only the work that benefits enough from proximity; choose redundancy at the appropriate tier.
+
+**Engineering task:** a retail site must continue transaction capture if disconnected, but centralized inventory may become stale. Design an offline record, reconciliation, global uniqueness, consistency resolution and visibility of stale information. Define what actions requiring authoritative central state should be blocked or deferred when disconnected.
+
+?? Is an edge site automatically more available than cloud for every user?
+!! No. Its local path may survive WAN loss, but the site's own power, network and compute may be less redundant. Availability depends on failure domains, workload and fallback behavior.
+@@ edge-01-ch3|-|What edge computing means and where computation occurs
+Edge computing places selected computation or storage nearer the data source or consumer than a centralized cloud. It includes processing on a capable device, near a cluster of devices on a gateway, or a nearby infrastructure node. Proximity reduces transfer time and may reduce raw-data movement. Edge does not imply that all processing occurs directly on a sensor, nor that cloud is absent.
+
+IoT describes connected physical devices and their data/services; edge describes computation placement. IoT can upload everything to a cloud, while an edge service can cache web content or run application logic for ordinary clients. Fog computing often emphasizes a distributed intermediate layer between endpoints and central facilities; cloudlet and network-access edge are more specific examples of proximate compute. Definitions overlap in literature, so be explicit about the physical and administrative topology.
+
+```text
+Camera / sensor or mobile client
+            | local data
+       Device inference or gateway
+            | summarized events
+       Edge service / micro-data center
+            | authenticated WAN
+       Cloud ingestion, training, long-term storage
+```
+
+Work split is driven by deadlines, privacy, power, compute intensity, availability, and operational cost. Model versions can be produced centrally and executed locally. Logs and monitoring must cross the same failure boundaries as the service, or operators may not know whether a disconnected device is healthy.
+
+?? Is a sensor that transmits every raw sample to a central cloud necessarily doing edge computing?
+!! No. It is an IoT source; the question is whether meaningful processing/storage is performed locally or in nearby infrastructure rather than exclusively centrally.
+@@ edge-01-ch3|-|Ingest, local processing, communication and data reduction
+An edge application pipeline begins with acquisition and validation: read sensor values, attach stable identifiers/timestamps, check bounds, detect missing/duplicate samples, and normalize units. Local processing may filter noise, aggregate a window, detect anomalies or perform inference. The resulting event is transmitted to another tier; central services enrich, retain or compare results across devices.
+
+Data reduction can aggregate, compress, downsample or transmit selectively. It reduces traffic and exposure but can discard information needed for future analysis. A useful design defines what raw data is retained locally, for how long, who can retrieve it, which conditions trigger clip/raw upload, and what counts as an event. Distinguish lossless compression from semantic filtering.
+
+**Worked example:** 120 sensors produce 100 samples per second of 8 bytes each: payload 96,000 B/s ≈96 kB/s. Aggregating each sensor to one 32-byte record per second yields 3,840 B/s ≈3.84 kB/s, a 25× reduction before overhead. But a one-second aggregate may hide short spikes. For alerting retain local high-frequency rule detection and include min/max/count rather than average only.
+
+Reliability requires persistent event IDs and delivery semantics. If a queue retries after timeout, the central consumer may receive duplicates. A receiver can deduplicate by event ID and retain an appropriate deduplication window; failure handling must also address out-of-order arrival and corrupt payloads.
+
+?? Why can transmitting only averages conceal important anomalies?
+!! High and low transient values can cancel in averages. Include relevant distribution, extremes, threshold events or selected raw data according to the detection requirement.
+@@ edge-01-ch3|-|Resource constraints, placement and local reliability
+Edge resources are often constrained by memory, CPU/GPU, power, battery, thermal conditions, disk and network. A large model that works efficiently on a data-center accelerator may overwhelm a local device. Optimize work using bounded queues and memory, batching where deadlines permit, efficient runtime, model compression or selective offload. Performance must be measured under real conditions (thermal throttling, concurrent workloads and link variation).
+
+Work may be split: a local lightweight algorithm decides whether an event is time-sensitive, while the central service performs deeper analysis. A local subsystem needs defined behavior when the cloud is unavailable. Cache validated configuration with an expiry policy; maintain authenticated local operations as permitted; cap persistent spool size; recover safely after restarts.
+
+**Scenario:** edge node initially processes 100 events/sec, arrivals 80/sec. Thermal throttling drops throughput to 60/sec; backlog increases 20/sec. A 1,000-event queue fills in 50 seconds. The system must apply priority, shed noncritical work, change model/runtime, or offload if connectivity and deadline permit. Simply increasing the queue can worsen delay.
+
+Security includes boot integrity, physical device access, patching, signed updates, certificates, secret storage and authorization. Each edge node processes local data and is part of a distributed trust boundary; location alone does not make it secure.
+
+?? A device has no spare disk; outage buffering fills available space. Why is unlimited retry dangerous?
+!! It can exhaust storage, memory or CPU and interfere with critical local work. Cap buffers, define priority and backoff, expose loss/freshness, and test recovery.
+@@ edge-01-ch4|-|Thick, thin and micro-edge: degrees of local computation
+Thick-edge architectures execute substantial computation, storage and decision-making locally or in a nearby edge platform. Thin-edge architectures delegate more work to remote infrastructure; the local device performs minimal collection, presentation or gateway functions. A micro-edge refers to small, highly proximate resource constraints; terminology may vary across authors and deployments. Treat these as design patterns rather than a universal fixed classification.
+
+Thick edge can operate through WAN interruptions, reduce traffic and make local responses faster, but requires more capable hardware, distributed updates, security and monitoring. Thin edge can use shared central resources efficiently and simplify some local management but increases network dependence. A hybrid solution can shift work according to capacity, connectivity and workload.
+
+**Decision example:** a battery-powered environmental sensor has a simple threshold function and a site gateway with larger compute. Run basic checks on the sensor to save traffic; gateway aggregates, detects more complex patterns and buffers events; cloud handles global analysis. For a mobile user requiring expensive model inference, nearby edge resources may help without requiring the device to run the full model.
+
+A useful comparison is not merely local versus remote; ask who owns and operates the node, what availability guarantees it offers, how data is retained, and how software/configuration reach it.
+
+?? A gateway performs local anomaly detection and produces alerts without WAN, while cloud trains updated analytics models. Is this compatible with a thick-edge pattern?
+!! Yes. Substantial local processing and offline behavior are thick-edge characteristics; central training/management can still be used.
+@@ edge-01-ch4|-|Cloudlets, fog, mobile/multi-access edge and related paradigms
+A cloudlet is a resource-rich small computing facility near mobile clients; it can enable offload of computationally expensive work while reducing access delay. Multi-access edge computing (MEC) places service capabilities near network access infrastructure and may exploit proximity to radio/network services. Fog computing emphasizes a hierarchy of distributed computation, storage and networking between endpoints and cloud. The patterns overlap in placement, but differ in assumptions about operator integration, physical locations and service management.
+
+A CDN caches content at distributed points to reduce retrieval distance and central load; this is a common example of bringing data closer to consumers. Edge applications go beyond caching by executing computation. Peer-to-peer data exchange, distributed cache, gateways, and local clusters can support separate roles. Network functions can be virtualized at the edge, but network-function virtualization and edge application placement are distinct decisions.
+
+**Placement sketch:** mobile phone requests AR inference; a nearby access edge computes features; region-wide cloud stores model and analytics. If the phone roams to a different cell/site, session state may need to move or be available at the new site. Test handoff, identity, session continuity, latency and stale state; proximity changes as the user moves.
+
+?? Why is a cloudlet not necessarily identical to MEC?
+!! They overlap as nearby compute; MEC emphasizes service deployment near network access/operator infrastructure, while a cloudlet describes proximate resource-rich compute without requiring the same network/operator role.
+@@ edge-01-ch4|-|Control plane, data plane, orchestration and fleet management
+The data plane carries workload data and executes service requests; the control plane determines placement, versions, policy, access and configuration. For a sensor fleet, data-plane operations process live measurements and create events. The control plane deploys application/model versions, manages registration, identity, telemetry, scheduler policies and updates. Control-plane outage should not automatically stop a safely configured local workload; define which functions can continue, expiry and safe state.
+
+Edge orchestration faces heterogeneous hardware, geographic distribution, intermittent connectivity, constraints and version skew. A production deployment uses capability inventories, desired state, staged rollout, health checks and rollback. A disconnected device may miss updates; on reconnection it should reconcile rather than blindly replay every prior command. Track actual versions and state per device.
+
+**Worked QA scenario:** model v2 rollout begins on 5 of 100 sites. Two sites become disconnected mid-update. The system should install atomically or preserve last-known-good v1, report actual version when reconnected and avoid processing with partially written artifacts. Test corrupt artifacts, expired credentials, rollback, resource pressure and recovery from interruption.
+
+Security policy and identity are part of control-plane design. A compromise of a deployment service can influence many nodes. Use least privilege, signed updates, logs and tested recovery. Centralized fleet control may be an operational single point of failure; local data-plane operation should have deliberate behavior under control plane loss.
+
+?? Why does a dashboard that says "deployment requested" not prove all edge nodes run version v2?
+!! Request acceptance is desired state, not observed state. Devices may be disconnected or failed; validate reported version, health, integrity and reconciliation after reconnect.
+@@ edge-01-ch4|-|Quantitative placement, deadline budgets and evaluation
+Placement compares end-to-end service performance and cost. For alternatives compute nominal totals, identify hard constraints, then measure distributions and failure modes. Define an objective such as minimizing cost or energy subject to deadline miss rate, privacy, offline requirements and capacity. Avoid treating all objectives as interchangeable; a hard deadline cannot be traded for small cost savings without changing requirements.
+
+| Component | Local edge | Central cloud |
+|---|---:|---:|
+| Sensing + output | 8 ms | 8 ms |
+| Network / transport | 4 ms | 75 ms |
+| Compute | 26 ms | 8 ms |
+| Nominal total | 38 ms | 91 ms |
+
+For a 50 ms deadline local meets the nominal budget, cloud does not. With local p99 queueing of 18 ms, edge p99 total may reach 56 ms. This is a reason to measure and design for tail behavior rather than relying on averages. Network and compute may overlap depending on pipeline, so an additive model is a starting approximation, not universal.
+
+**Engineering experiment:** compare p50, p95, p99, deadline misses, throughput, CPU/memory and data transferred for local versus remote processing. Test under steady workload, correlated burst, WAN disruption, saturated local node and recovery. Use safe synthetic workloads. Document local operation during loss and how central data reconcile later.
+
+Placement may change over time. For low-priority batch inference offload when network is healthy; for deadline-critical behavior preserve a local path. If the local path cannot meet required safety constraints, switch to a defined safe response rather than assuming remote assistance will always be available.
+
+?? Edge compute 25 ms, network 7 ms, queue 8 ms, other 6 ms, deadline 45 ms. Is the nominal budget met? What next?
+!! Total=46 ms, misses by 1 ms before variability. Reevaluate processing/queue, reserve margin, measure tail latency and ensure any fallback respects the actual requirements.
+@@ algorithms-01-ch1|1-3|Course setup, problem-solving habits and prerequisites
+Competitive programming trains exact problem modeling, algorithmic reasoning, correctness arguments, complexity analysis and implementation discipline. The first archived group emphasizes ad hoc/direct implementation rather than requiring advanced algorithms. The most important skill is translating a statement into precise inputs, outputs, constraints and invariants.
+
+A good problem-solving workflow starts with a small concrete case, derives what must hold after every operation, checks boundaries and compares alternatives. Knowing a programming language and basic arrays, loops, functions and control flow is enough for these introductory problems. More advanced data structures will follow.
+
+Use AI as an implementation assistant, not a substitute for reasoning. Before accepting generated code, explain the invariant and estimate time and memory complexity. Build a small brute-force oracle when possible. Run deterministic boundary tests and randomized small cases; failing cases are learning opportunities. Success on provided samples alone does not prove correctness.
+
+?? Why is a program passing all sample tests insufficient evidence of correctness?
+!! Samples cover only selected scenarios. Derive a proof/invariant, cover boundary and adversarial inputs, and compare to an independent oracle for small cases.
+@@ algorithms-01-ch1|4-6|Language, tooling, input/output and debugging
+Choose a language you can reason about comfortably. Python offers concise syntax and arbitrary-precision integers; C++ offers efficient execution and fixed-width integer types requiring attention to range and overflow. Time limits, input size and libraries may influence language choice. Core reasoning is portable.
+
+A contest judge reads input and compares required output. Do not hardcode examples or rely on debug prints. Test through files or stdin/stdout; separate algorithm from parsing, and keep diagnostic output off official stdout. Use IDE/editor tooling to navigate and run examples; it does not replace your understanding of the data and loops.
+
+**Read this test structure:**
+```python
+def solve(values):
+    return sum(values)
+
+cases = [([],0), ([4],4), ([-2,3],1)]
+for a,expected in cases:
+    assert solve(a) == expected
+```
+This isn't a contest submission but a reproducible set of unit checks. The same habit transfers to algorithm implementations: define input and output, supply boundaries, test duplicates and negative values when permitted, and make expectations independent.
+
+?? In C++, values may be up to 10^9 and you add 10^5 of them. Is a signed 32-bit integer adequate for the sum?
+!! No; sum can reach 10^14, above about 2.1×10^9. Use an appropriate 64-bit type and ensure arithmetic is promoted before multiplication/addition.
+@@ algorithms-01-ch2|1-7|Reversort operation, invariant and manual simulation
+Reversort operates on a permutation of distinct integers. At round i (0-based) find index j of the minimum element in suffix a[i:n], reverse inclusive segment a[i:j+1], then continue to i+1. After the operation the least remaining element is at position i. The prefix a[0:i+1] is sorted and contains the i+1 smallest values; successive rounds do not touch it.
+
+Example a=[4,2,1,3].
+- i=0: suffix minimum 1 at j=2; reverse [4,2,1] → [1,2,4,3].
+- i=1: suffix minimum 2 at j=1; reverse one element, unchanged.
+- i=2: suffix minimum 3 at j=3; reverse [4,3] → [1,2,3,4].
+
+The invariant proves correctness by induction. Initially the empty prefix is sorted. Each round chooses the least remaining element and puts it exactly next, without altering the established prefix. After n−1 rounds the final untouched element must be largest.
+
+Reversort is related to selection sort in choosing the suffix minimum, but uses reversal rather than just swapping. It is intentionally not a fast general-purpose sort: the exercise asks to execute or reason about its cost.
+
+?? For [3,1,4,2], what is the first reversal and resulting array?
+!! i=0,j=1. Reverse [3,1] giving [1,3,4,2]. Cost length 2, and the first position is now permanently correct.
+@@ algorithms-01-ch2|8-16|Inclusive reversal cost, bounds and complexity
+The cost of a step is its reversal length j−i+1, not j−i. The one-element reversal still costs 1. For n elements there are n−1 rounds, with minimum per round 1. Minimum total cost n−1 occurs on a sorted list. At round i the suffix length is n−i, giving an upper bound of n+(n−1)+…+2 = n(n+1)/2−1. The inverse-construction lecture shows this bound can be reached.
+
+For the example [4,2,1,3], costs are 3+1+2=6. A descending array is not always the maximum-cost permutation: reversing the entire array in the first step may sort all later positions, leaving many length-one reversals.
+
+Naively finding the suffix minimum scans n−i elements at each round. Reversing the segment also requires linear time in its length. Summing the triangular series yields O(n²) time. An in-place reversal requires O(1) auxiliary space aside from input, while Python slicing creates temporary storage.
+
+```python
+def reversort(a):
+    a = list(a)
+    total = 0
+    for i in range(len(a)-1):
+        j = min(range(i,len(a)),key=lambda k:a[k])
+        total += j-i+1
+        a[i:j+1] = reversed(a[i:j+1])
+    return total
+```
+
+?? n=6: what are the theoretical minimum and maximum costs?
+!! Minimum 5; maximum 6+5+4+3+2=20. These bounds are inclusive.
+@@ algorithms-01-ch2|17-26|Implementation trace, input/output and edge-case validation
+The implementation must distinguish **position** from **value**. When choosing the suffix minimum, store the index to compute the reversal length and adjust array positions. In C++ standard-library reverse operates on a half-open range [first,last); to reverse inclusive indices [i,j] use one-past-end j+1. In Python a[i:j+1] is the same half-open convention. This is a common off-by-one bug.
+
+Read case count, then each case length and list, independently compute its total and format the expected case label. Avoid leaking state from a previous test case. Make the algorithm a function so it can be compared against known examples.
+
+**Testing plan:** sorted input (all reversals length one), input with minimum at final position, random permutations, length two, and an extremal reverse-engineered permutation. Verify that final array equals sorted(input) and cost equals the sum logged operations. Preserve input if function callers expect it unchanged.
+
+A second independent implementation can use a straightforward loop to find j and a two-pointer reversal; compare outputs on every permutation up to a small n. This validates implementation, not the proof, but finds indexing errors reliably.
+
+?? A Python implementation reverses a[i:j] and adds j−i. Which two mistakes occur?
+!! Slice excludes j, so the minimum may remain unmoved; cost omits the inclusive element. Use a[i:j+1] and j−i+1.
+@@ algorithms-01-ch3|1-7|Inverse problem, attainable costs and boundary proof
+Reversort Engineering reverses the perspective: given n and target C, construct any permutation whose Reversort cost is C, or detect impossibility. Necessary bounds are n−1 ≤ C ≤ n(n+1)/2−1. To prove sufficiency, identify the independent length choices permitted at each round: round i can have length L_i between 1 and n−i. Base cost sum is n−1; extras e_i=L_i−1 range from 0 to n−i−1.
+
+The total extra budget E=C−(n−1) can be allocated greedily among the rounds because each capacity is an integer interval starting at 0. Let e_i=min(E, n−i−1), reduce E. This produces a valid vector of reversal lengths if C is in range. Construction must realize those lengths, not simply choose them numerically.
+
+For n=4, C=7: base=3, extra=4. Allocate e=[3,1,0], lengths [4,2,1]. There are other valid vectors. A target C=10 exceeds maximum 9, so no permutation can satisfy it.
+
+?? Can we construct a permutation with n=5 and C=4? C=15?
+!! C=4 is the minimum and the sorted permutation works. C=15 exceeds maximum 14, so impossible.
+@@ algorithms-01-ch3|8-11|Reverse construction and proof
+A reversal is self-inverse: reversing the same positions twice restores the array. To construct the starting array, begin with sorted [1,2,…,n] and undo the chosen operations in reverse round order. Undoing later operations first ensures the element i+1 ends up at the desired index for round i, because later operations affect only suffixes to its right. Thus the forward Reversort process chooses and reverses exactly the intended segments.
+
+For n=4 and lengths [4,2,1]:
+- Begin [1,2,3,4].
+- Undo i=2 length1 → unchanged.
+- Undo i=1 length2 → [1,3,2,4].
+- Undo i=0 length4 → [4,2,3,1].
+- Forward i=0 reverses length4 → [1,3,2,4], i=1 length2 → [1,2,3,4], i=2 length1. Total 7.
+
+The alternate recursive perspective builds a smaller array with required cost and introduces the next smallest value by appropriate prefix reversal. Both approaches exploit the structure that each forward round fixes a prefix position and never changes it again.
+
+?? Why would undoing the same length vector in forward order generally fail?
+!! Reversals operate on overlapping segments and do not commute. Inverting a composition requires undoing the last transformation first.
+@@ algorithms-01-ch3|12-17|Executable verifier, constructive algorithms and judge output
+Construction problems can have many valid outputs; comparing against one printed sample permutation is not a correct oracle. Test the properties: the list contains each required integer exactly once, and a forward Reversort run has cost C. For impossible C, verify the bounds. This pattern is valuable for QA of any non-unique output (schedulers, layouts, optimizers, paths): validate constraints and objective rather than one arbitrary expected result.
+
+```python
+def construct(n,c):
+    low,high=n-1,n*(n+1)//2-1
+    if not low<=c<=high:
+        return None
+    extra=c-low
+    lengths=[]
+    for i in range(n-1):
+        add=min(extra,n-i-1)
+        lengths.append(1+add)
+        extra-=add
+    a=list(range(1,n+1))
+    for i in range(n-2,-1,-1):
+        a[i:i+lengths[i]]=reversed(a[i:i+lengths[i]])
+    return a
+```
+
+Use the previous reversort function to validate every C across small n. The simple construction is O(n²) worst-case due to slicing/reversal, with O(n) storage. In a language with fixed-width integers, consider n(n+1) overflow. Output format is separate from correctness.
+
+?? If two distinct permutations both have required cost, should a test reject one because it differs from the sample's output?
+!! No. Both are valid if they meet the specification. Test membership/permutation and forward cost, not literal expected sequence.
+@@ algorithms-01-ch4|1-8|Number Game: legal moves, game trees and optimal play
+The historical Number Game starts from two positive integers. On a turn a player subtracts a positive integer multiple of one from the other, keeping both positive to avoid losing; a position with no safe move is losing. Assume perfect information, alternating turns and optimal play. Every safe move decreases the sum, so play terminates.
+
+Normalize a≥b. The game tree contains states and legal transitions. Define win(a,b)=true if at least one safe successor is losing for the next player. A state with no safe moves (e.g. a=b) loses. Recursive enumeration with memoization provides a small-instance oracle. It becomes expensive for large ranges because many starting pairs and multiples can exist.
+
+**Example:** (3,2) only safe successor is (2,1). (2,1) can leave (1,1), a losing state for the next player, making (2,1) winning. Thus (3,2) is losing. This reasoning distinguishes "a legal move exists" from "a winning move exists."
+
+```text
+(3,2) forced -> (2,1) -> (1,1) no safe move
+ losing          winning       losing
+```
+
+?? Is (4,4) winning for the first player under the stated safe-move rule?
+!! No. Any positive multiple subtraction from the equal numbers makes one nonpositive, so there is no safe move.
+@@ algorithms-01-ch4|9-14|The Euclidean recurrence and winning choices
+Three cases determine the pattern. If a=b, lose. If b<a<2b, only safe move is (b,a−b) after normalization, so the outcome is the negation of that successor. If a≥2b, the current player wins under this game rule: for a multiple of b, a move can leave equal positive numbers; otherwise write a=kb+r for 0<r<b, k≥2. The player can leave either (b,r) or (b+r,b). The second state is forced to (b,r), so the two choices have opposite outcomes. Choose the losing state for the opponent.
+
+This resembles Euclid's algorithm because repeated subtraction maintains gcd: gcd(a,b)=gcd(a−kb,b). GCD is an invariant, but the win/lose classification also depends on the quotient and turn parity. Recursing on normalized decreasing pairs gives an efficient test for a single position.
+
+```python
+def wins(a,b):
+    if a<b: a,b=b,a
+    if a==b: return False
+    if a>=2*b: return True
+    return not wins(b,a-b)
+```
+
+The algorithm depends on the exact legal rule; different variants of Euclid's Game have different terminal rules. Always rederive base cases when the statement changes.
+
+?? Determine the outcome of (8,5) using the forced recurrence.
+!! 8<10, so forced to (5,3); 5<6, forced to (3,2); 3<4, forced to (2,1), a winning state. Negating back gives (3,2) losing, (5,3) winning, (8,5) losing.
+@@ algorithms-01-ch4|15-23|Scaling to ranges and the golden-ratio boundary
+For many starting pairs, iterating the entire Cartesian product can be impractical. Analyze ratios x=a/b≥1. In the forced case 1<x<2, normalized successor ratio is 1/(x−1). The boundary φ=(1+√5)/2 satisfies φ=1+1/φ. If x<φ then the successor ratio exceeds φ; if x>φ (but <2) the successor ratio is below φ. Together with a=b and a≥2b, induction on a+b gives losing states for 1≤x<φ and winning states above φ. Positive integer ratios cannot equal irrational φ exactly.
+
+Symmetry: a pair wins when a>φb or b>φa. For fixed b, let t=floor(φb). Large-a winning band starts at t+1 and small-a winning band ends at floor(b/φ)=t−b. Intersect with the integer interval [A1,A2] and count inclusive lengths, clamped to nonnegative. The two bands are disjoint.
+
+A binary search for the boundary also works using a monotone win predicate when a≥b. A closed-form threshold gives direct counting per b, but numerical precision must be considered. A floating-point estimate can be off at large integer thresholds; an exact integer square-root expression is possible.
+
+?? Why do adjacent Fibonacci ratios approach the threshold?
+!! The recurrence x↦1/(x−1) relates adjacent quotient patterns of Euclid's algorithm; successive Fibonacci ratios alternate around the fixed point φ and converge to it.
+@@ algorithms-01-ch4|24-29|Implementation details and exact integer counting
+Counting inclusive intervals: for range [l,r], count=max(0,r−l+1). For fixed b use:
+```python
+from math import isqrt
+def count_wins(a1,a2,b1,b2):
+    total=0
+    for b in range(b1,b2+1):
+        t=(b+isqrt(5*b*b))//2
+        total += max(0,min(a2,t-b)-a1+1)
+        total += max(0,a2-max(a1,t+1)+1)
+    return total
+```
+Here t=floor(φb). The exact square-root expression avoids floating rounding. It assumes positive integer endpoints and correct normalization. Complexity is O(length B) loop iterations, with integer arithmetic cost depending on size. By symmetry it is possible to iterate the shorter input interval.
+
+**Verification:** brute-force win(a,b) for all a,b≤30, compare pair classifications and count randomly selected tiny ranges. Test equal endpoints, a=b, a=2b, ratios near Fibonacci thresholds, and intervals entirely within or outside the winning bands. Check inclusive boundaries and avoid double counting.
+
+?? For b=3, floor(φb)=4. For a ranging 1..7, which a values win?
+!! Small band a≤4−3=1; large band a≥5. Winners are 1,5,6,7. a=2,3,4 lie in the losing region after normalization.
+@@ algorithms-01-ch5|1-6|Will It Stop? Experimentation versus proof
+The archived problem asks whether a particular integer process terminates for a given starting value. In the original variant, even n is replaced by n/2 and odd n>1 by 3n+3; the process stops at 1. It looks reminiscent of the Collatz family, but a tiny change to the update law significantly changes the mathematical question. Read the exact pseudocode before drawing conclusions.
+
+Simulating small inputs suggests patterns, but no arbitrary iteration limit proves nontermination. Look for an invariant or a cycle argument. Positive powers of two repeatedly halve and reach 1. Every positive integer can be represented as 2^k m, where m is odd. Repeated halving eventually reaches m. If m=1 it terminates; if m>1 the odd update produces 3(m+1), divisible by 3. Subsequent halving of an even multiple of 3 preserves divisibility by 3; another odd update also yields a multiple of 3. Positive multiples of 3 can never equal 1. This establishes nontermination for non-powers of two under this particular rule.
+
+?? Does seeing a simulation run for a million steps prove it will never reach 1?
+!! No. Termination/nontermination requires mathematical reasoning, a detected repeating state for deterministic finite behavior, or another proof. An arbitrary cutoff proves only that it did not stop within that many steps.
+@@ algorithms-01-ch5|7-10|Invariants, powers of two and the nearby 3n+1 problem
+A power of two has one set bit in binary: 1, 10, 100, 1000, and so forth. n−1 sets the lower bits and clears that one. Therefore n&(n−1) equals zero exactly for a positive integer with one set bit. Guard n>0, since zero also produces zero in many bitwise formulations.
+
+```text
+n = 8       1000
+n-1 = 7     0111
+AND         0000
+
+n = 12      1100
+n-1 = 11    1011
+AND         1000
+```
+
+Do not confuse the provided 3n+3 variant with the classic 3n+1 Collatz conjecture: the latter does not preserve divisibility by 3 after an odd step, and universal termination remains unproved. The value of the exercise is choosing the invariant from the actual update, not recognizing a superficial resemblance.
+
+?? Does 18 terminate in the stated 3n+3 process? Explain without running it.
+!! No. 18→9, which is odd and >1; 9→30, a positive multiple of 3. The multiple-of-3 invariant prevents reaching 1. Equivalently 18 is not a power of two.
+@@ algorithms-01-ch5|11-13|Bit trick implementation and boundaries
+A mathematical predicate enables a constant-sized bitwise computation for a fixed-width integer instead of a potentially unbounded simulation.
+
+```python
+def terminates(n):
+    if n<=0:
+        raise ValueError("positive integer required")
+    return (n & (n-1)) == 0
+```
+
+In fixed-width languages choose a type supporting the problem constraints and account for signedness. In Python integer cost depends on bit length; fixed-width complexity is often called O(1), but arbitrary-precision operations are not truly constant in input bit length. Avoid confusing complexity measures.
+
+Test n=1 (already finished), 2, 4, 8, 3, 6, 12, values directly adjacent to powers of two, and the largest allowed integer. Convert predicate to the judge's exact requested output labels only after proving correctness.
+
+?? Why is n>0 necessary in a general-purpose power-of-two test?
+!! Zero has no set bit and zero&(zero−1) also equals zero. Negative values can introduce representation-dependent behavior; the mathematical definition requires a positive integer.
+@@ algorithms-01-bridge-1|1-6|Trouble Sort: parity-preserving swaps
+This is an explicitly supplemental archived Week 2 lecture to support the January syllabus's sorting/searching theme. Trouble Sort swaps positions distance two apart whenever the earlier value exceeds the later value. Unlike adjacent swaps, these swaps preserve index parity: an element starting at an even index remains at an even index, and an element at an odd index remains odd.
+
+The sequence of even-indexed values is independently sorted by repeated exchanges of neighboring items in that subsequence; similarly for odd-indexed values. The final array is obtained by sorting the even and odd subsequences separately and interleaving. It may still not be globally sorted. Therefore simulating the original potentially quadratic operation is unnecessary if the goal is to identify final inversions.
+
+Example a=[8,9,7,6,5]: evens=[8,7,5] sorted=[5,7,8], odds=[9,6] sorted=[6,9], interleave=[5,6,7,9,8]. First inversion index 3 (9>8).
+
+?? What invariant proves that 8 originally at index 0 can never reach index 1?
+!! All swaps have endpoints differing by 2, so every movement preserves index parity.
+@@ algorithms-01-bridge-1|7-16|Efficient Trouble Sort verifier and testing
+Use list slices or two arrays to collect values at even and odd indices. Sort both O(n log n), reassemble in the original index parity pattern, and scan adjacent pairs for the first violation of nondecreasing order. If none, report success. Sorting whole array would erase the restriction that motivated the task.
+
+```python
+def trouble_check(a):
+    ev=sorted(a[::2])
+    od=sorted(a[1::2])
+    out=[ev[i//2] if i%2==0 else od[i//2]
+         for i in range(len(a))]
+    return next((i for i in range(len(out)-1)
+                 if out[i]>out[i+1]),-1)
+```
+
+Small oracle: simulate the literal swaps until no changes, then compare output and first inversion. Sort duplicates consistently; nondecreasing order permits equal adjacent values. Test n=1, n=2 (no permitted swap), odd/even n, sorted, reverse, and values that can appear in both parity classes.
+
+?? Input [2,1] cannot perform any distance-two swap. What first inversion index is returned?
+!! Index 0, because 2>1 and the algorithm leaves the array unchanged.
+@@ algorithms-01-bridge-2|1-9|Meeting Place: interval intersection and monotone feasibility
+Suppose people start at positions x_i on a line and can move at speeds v_i≥0. After T seconds, person i can reach any point in [x_i−v_iT,x_i+v_iT]. A simultaneous meeting exists exactly when all intervals have nonempty common intersection. Compute L=max lower endpoints and R=min upper endpoints. Feasible iff L≤R.
+
+For persons at 0 and 10 with speeds 1 and 1, T=4 gives intervals [-4,4] and [6,14], disjoint. T=5 gives [-5,5] and [5,15], intersect at 5. Once a T is feasible, any larger T also is feasible because reachable intervals expand or remain constant. This monotonicity makes a binary search on the answer possible even though time is real valued.
+
+```python
+def feasible(xs,vs,t):
+    left=max(x-v*t for x,v in zip(xs,vs))
+    right=min(x+v*t for x,v in zip(xs,vs))
+    return left<=right
+```
+
+Do not search directly for one meeting coordinate without analyzing the desired objective; the problem seeks the earliest feasible time. The predicate provides both feasibility and a possible meeting interval.
+
+?? People start at 0, 9 and 12 with speeds 2,1,1. At T=4, is a meeting feasible?
+!! Intervals [-8,8], [5,13], [8,16]. Max lower=8 and min upper=8, so yes, exactly at position 8.
+@@ algorithms-01-bridge-2|10-14|Binary search on a real answer and error bounds
+Select a low bound known not feasible (or 0 with explicit handling) and a high bound known feasible; if uncertain, double a positive high bound until feasible within constraints. Test midpoint, move high to mid if feasible; else low to mid. Invariants bracket the threshold. With real numbers, stop after a fixed number of iterations or when interval width is within required tolerance. Floating-point roundoff means exact equality is not a robust termination test.
+
+```python
+def earliest(xs,vs,hi):
+    if feasible(xs,vs,0): return 0.0
+    if not feasible(xs,vs,hi): raise ValueError("invalid upper bound")
+    lo=0.0
+    for _ in range(80):
+        mid=(lo+hi)/2
+        if feasible(xs,vs,mid): hi=mid
+        else: lo=mid
+    return hi
+```
+
+The interval shrinks geometrically. After k iterations starting width W, theoretical width becomes W/2^k before floating limitations. Each feasibility pass costs O(n); total O(n log(W/epsilon)) for conceptual precision epsilon. Handle zero speeds and impossible cases with constraints. Validate all positions equal, far apart, mixed speeds, and near floating boundaries.
+
+?? If initial width is 1024 and we perform ten ideal bisections, what is the remaining width?
+!! 1024/2^10=1. Further bisection reduces it geometrically; use the required precision.
+@@ algorithms-01-bridge-3|1-8|Magic Ship: periodic wind and controlled movement
+The ship starts at an integer coordinate and experiences a periodic sequence of wind displacements (e.g. north, south, east, west). Each day it can additionally choose a controlled move of at most one Manhattan unit. The challenge is minimum days to reach a destination. Direct day-by-day simulation may be infeasible because the required number of days can be very large.
+
+Let wind prefix displacement W[k] record the cumulative vector after k days of a cycle of length n, with W[0]=(0,0). For d days, q=d//n full cycles, r=d%n remainder. The wind-only position is start + q W[n] + W[r]. Controlled moves can add a total Manhattan displacement at most d. This yields a numerical predicate without simulating every day.
+
+Example wind cycle E,N,W has net displacement (0,1). After 8 days: q=2, r=2. Net wind=2×(0,1)+(1,1)=(1,3). If start=(0,0) and target=(5,4), wind-only endpoint=(1,3), residual Manhattan distance 5. Since 5≤8, controlled moves suffice under the specified optional-move rule.
+
+?? If wind cycle has zero net displacement, will wind-only position always equal the start after any number of days?
+!! Only after complete cycles; the remainder prefix can produce nonzero displacement.
+@@ algorithms-01-bridge-3|9-17|Feasibility proof, monotonicity and search limits
+For d days, compute the wind-only position (wx,wy). Any chosen controlled move changes Manhattan position by at most one per day. Necessity: if destination distance from (wx,wy) exceeds d, controlled moves cannot make up the difference. Sufficiency: if distance≤d, choose the necessary unit steps along axes and use optional no-moves for remaining days. Since displacements add, the net outcome equals target independent of how moves are ordered, under the task rules. Thus predicate `abs(tx-wx)+abs(ty-wy) <= d`.
+
+Monotonicity follows directly: adding another day increases wind-only path position by one unit, so residual distance increases by at most one; allowed movement budget also grows by one. Once feasible, remains feasible. Binary search for first feasible integer d within a valid bounded search range.
+
+Some target directions can be unreachable if wind always pushes the ship one way and controlled movement cannot make progress against it. For example constant east wind plus choosing at most one west move/day can maintain x but cannot move net west. An upper bound must be justified with constraints or explicitly detect impossibility rather than choosing a too-small arbitrary bound. The original lecture develops an appropriate bound for its constraints.
+
+?? Why is Euclidean distance not the correct feasibility measure?
+!! Controlled moves are axis-aligned unit steps; the minimum number needed for a displacement is Manhattan distance |dx|+|dy|. Euclidean distance may underestimate steps.
+@@ algorithms-01-bridge-3|18-22|Implementation, overflow and test cases
+Precompute prefix arrays of horizontal and vertical wind displacement. Then each feasibility call is O(1): divide d by cycle length, multiply full cycle displacement, add prefix remainder and compute Manhattan residual. Binary search is O(log upper_bound) predicate calls after O(n) preprocessing. Use fixed-width integer types large enough for coordinate, cycle count and product; overflow could make an impossible case falsely feasible. Python has arbitrary-precision integer arithmetic.
+
+```python
+def wind_position(start,prefix,days):
+    n=len(prefix)-1
+    q,r=divmod(days,n)
+    return (start[0]+q*prefix[-1][0]+prefix[r][0],
+            start[1]+q*prefix[-1][1]+prefix[r][1])
+```
+Given a verified high bound, binary search first true using inclusive feasible endpoint and update low=mid+1 on false, high=mid on true. If target equals starting point, day 0 is feasible. Test one-day cycle, zero net cycle, target opposite prevailing wind, huge coordinate differences, and days at cycle boundary. Validate small cases against a BFS or direct reachable-set oracle.
+
+?? Why must prefix include the zero-length prefix?
+!! When days is a multiple of n, the remainder r is zero. Prefix[0]=(0,0) correctly contributes no partial cycle and prevents off-by-one errors.
