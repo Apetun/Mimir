@@ -42,5 +42,13 @@ run("TEXTBOOK['cloud-01-ch1'].sections.forEach(s=>tbComplete(s.id,true))");asser
 assert.equal(run("bookCount(byId['cloud-01']).done"),4);
 assert.equal(run("firstUnreadBook(byId['cloud-01'])"),1);
 run("tbComplete('cloud-01-ch1-s1',false)");assert.equal(run("state.chapterRead['cloud-01-ch1']"),undefined);
+assert.ok(run("Object.values(TEXTBOOK).every(b=>b.sections.every(s=>s.consolidatedWordCount>=100&&s.body.includes('### Reasoning and application')))"));
+assert.ok(run("Object.values(TEXTBOOK).reduce((n,b)=>n+b.guideWordCount,0)")>31000);
+const reading=run("week1Reading(byId['cloud-01'])");
+assert.ok(reading.includes('What the course covers'));
+assert.ok(reading.indexOf('Active learning checkpoint')<reading.indexOf('Original source references (optional)'));
+assert.match(reading,/<details class="source-reference" data-source-reference="[^"]+"\s*>/);
+assert.match(reading,/<details class="source-text" data-source-details="[^"]+"\s*>/);
+console.log('PASS: consolidated lessons in all 73 sections, 31k+ instructional words and closed optional source panels');
 console.log('PASS: 73 sequential sections, 13 Week 1 + 3 bridge source PDFs, four Edge lecture transcripts, standalone slide decks, persisted progress and chapter completion');
 console.log('PASS: Week 1 data, source links, 17 lectures, 112 MCQs, 67 interview prompts, 30 tasks, 8 examples, 32-question mock, renderer and progress compatibility.');

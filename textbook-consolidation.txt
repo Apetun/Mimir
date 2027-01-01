@@ -1,0 +1,591 @@
+@@ cloud-01-ch1-s1
+### What the course covers
+The ACM's broad conception of computing (2005) includes designing hardware and software, managing information, performing scientific calculations, making systems behave intelligently, and creating and communicating digital media. It is not restricted to programming. The lecture uses this broad definition because cloud technology changes how practically every one of those activities obtains computing resources.
+
+The course progresses through eight connected areas. First, the introductory concepts, NIST definition and standards establish a vocabulary. Second, architectures explain service layers (everything as a service) and deployment models. Third, service-level agreements and cloud economics connect engineering decisions to cost and quality. Fourth, resource management explains allocating, scheduling and controlling capacity. Fifth, data management covers databases, scale and processing very large datasets. Sixth, security covers infrastructure, data protection, identities, access control, trust, reputation and risk. Seventh, practical case studies consider both open and commercial clouds and simulation. Finally, research directions include fog and other emerging computing paradigms.
+
+Every topic has a consumer side and a provider side. A consumer asks whether a service meets its specifications, how much it costs and what performance is promised. A provider must install and maintain infrastructure, decide how to allocate it, measure performance, and recover its investment. Thus, a service assurance problem cannot be reduced to how fast an individual processor executes.
+@@ cloud-01-ch1-s2
+### Ownership, inventory and service quality
+A conventional organization buys enough capacity to meet forecast demand, keeps hardware and software in inventory, maintains it, and eventually replaces it. Capital expenditure (CapEx) is the investment in assets; operational expenditure (OpEx) covers running costs and service consumption. Renting can replace some upfront capital expense with recurring operational payments, but the rental cost still has to be estimated across the lifetime of the service. The course draws an analogy with inventory management: both a shortage and a large unused inventory cost money. Provisioning close to actual demand reduces the second problem.
+
+Resource management encompasses acquiring and releasing servers, allocating CPU, storage and network capacity, monitoring use, and keeping the promised service quality. These decisions become substantially harder when many applications share a pool and demand is not known beforehand. An SLA might specify availability, maximum response time or capacity; the parties must agree what happens when those terms are not met.
+
+Large-scale data management requires deciding where the data should reside, how databases grow, how records are moved, and how information is accessed after failure. In a multi-organization service, the provider may administer machines holding somebody else's confidential data. Establishing the identity of a user (authentication) is different from deciding what that user may do (authorization). Risk assessment considers both possible harm and its likelihood; reputation is accumulated evidence about a provider's behaviour, not proof that a particular service is secure.
+@@ cloud-01-ch1-s3
+### The computing environment before the cloud
+The mainframe model put processors, memory, storage and administration in a central facility; peripheral terminals submitted input and displayed output. Such a system could support many users without each owning a powerful computer. As networks and relatively inexpensive computers developed, independently operating systems could exchange messages and share services. The connecting medium could be a local bus, a telephone link, a high-speed network, an intranet, the Internet or an ATM (asynchronous transfer mode) network. These are examples of communication technology, not definitions of distributed computing.
+
+In a distributed arrangement each machine has its own local memory and execution state. Typically it cannot inspect all other nodes' state directly, so processes rely on messages and observations. A component has only a partial view of the complete computation and may receive input unavailable to its peers. This explains why detecting a failed node is harder than testing a local variable. The network is part of the system, rather than a transparent guaranteed connection.
+
+A network of personal computers is useful only when some common task or service coordinates those machines. A distributed system might involve servers, workstations and personal-assistance devices, not merely identical servers. The increasing ubiquity of connected devices makes distribution a natural design choice, not always a deliberate optimization.
+@@ cloud-01-ch1-s4
+### Classes of distributed workloads
+**Computation-intensive** applications spend most of their effort performing calculations. A simple Monte Carlo estimate of pi illustrates why distribution helps: generate random points in a unit square, count points inside the inscribed quarter-circle, and approximate pi by four times the fraction inside. Workers can generate independent samples and combine their inside counts and total counts. The same pattern occurs in simulations that would take impractically long on one computer.
+
+**Data-intensive** applications may instead spend much of their effort retaining, transporting or transforming data. The lecture mentions social-network data (the Facebook example) and scientific observations from the Large Hadron Collider. Processing can move toward where records are held, rather than transferring all records to a central machine. Both kinds of work may need parallel computation; the distinction identifies the dominant constraint.
+
+Distribution is motivated by resource sharing, natural distribution of users and information, load sharing, easy growth, performance and increased reliability. A distributed service can check the behaviour of nodes and redirect tasks when members fail. Robustness is possible because work need not depend on one processor, but removing a single point of failure requires redundant communication and state as well as redundant computation. The characteristic of fault tolerance is a design result, not a property of every connected network.
+@@ cloud-01-ch2-s1
+### Two common structures
+In the client-server model presented in the lecture, numerous clients invoke individual server processes, which own or coordinate resources. For example, a file server handles shared files, a database server handles records, and a web server responds to document requests. Centralizing a particular resource simplifies certain policies and updates; clients do not need copies of the entire resource. However, a central service must deal with the aggregate request rate.
+
+A peer process, by contrast, may cooperate with other peer processes as an ensemble. In one exchange it offers a resource and in another it requests one. A system can combine these structures: a directory service discovers peers while peer processes exchange the data. The distinction concerns how responsibilities are distributed, rather than the presence of a network link or a particular protocol. A cloud platform may run either style of application.
+@@ cloud-01-ch2-s2
+### Grid computing: resource types and motivations
+Historical grid definitions emphasize slightly different aspects: PC Webopedia highlighted harnessing otherwise idle processor cycles, IBM emphasized making virtualized processing, bandwidth and storage appear as a unified system, and Sun emphasized dependable, pervasive and economical access. The electrical power analogy is that plugging into a socket does not require the consumer to choose which generator supplies the power. Grid middleware similarly masks details and can present very different facilities through a common access layer.
+
+A **virtual organization** is a dynamically formed community of participants in different real organizations. Members agree to share data, computation or applications under specified policies. This can involve local resource communities and a common management layer that gives users the impression of one larger facility. A laboratory need not buy enough machines to simulate every experiment; simulation and visualization can supplement costly physical experiments. Collaborative projects can spread expensive modelling and analysis across institutions.
+
+The lecture distinguishes five grid categories:
+- Computational grid: delivers processing cycles for CPU-intensive models and simulations.
+- Data grid: enables discovery, storage, manipulation and publication of widely distributed, heterogeneous data.
+- Collaboration grid: supports people in interacting across organizational boundaries; companies might collaborate on a CAD design without handing over every proprietary resource.
+- Network grid: uses networking resources, for example fault-tolerant routers or distributed caches, to supply communication capacity and reliability.
+- Utility grid: lets a customer use remote software or equipment without owning it and receive the processing results.
+
+These categories overlap. A scientific collaboration may need computation, distributed archives and secure exchange all at once.
+@@ cloud-01-ch2-s3
+### Cluster construction and trade-offs
+Cluster nodes can be PCs, workstations or multiprocessor servers. Unlike processors in an SMP (symmetric multiprocessing) machine that cooperate through a shared memory system, separate cluster nodes communicate via a comparatively loosely coupled interconnect. A tightly coordinated cluster is still distinct from one SMP machine. High bandwidth and especially low latency matter for frequent exchanges between parallel processes.
+
+The dimensions for classifying a cluster include its node hardware, network technology and network performance, operating system, cluster middleware, parallel programming environment and application software. High-availability configurations use redundancy and failover, sometimes including a redundant disk subsystem such as RAID. Load-balancing configurations distribute independent service requests over available nodes. Parallel-processing configurations run portions of one calculation concurrently. One organization may combine all three.
+
+Scaling can occur by adding nodes, joining further clusters or increasing each SMP node's processor resources. Software must be cluster-aware or use a suitable distributed runtime to benefit; simply connecting several computers does not cause a serial program to split itself. A redundant disk array improves resilience to certain disk failures but is not a substitute for independent backups.
+@@ cloud-01-ch2-s4
+### The utility idea in IT
+Telecommunications, electric power and water illustrate services acquired without installing every underlying facility. The provider makes the capital investment and sells access with little or no initial infrastructure purchase by the consumer. In computing, this may include processing, networking, disk capacity, software and support. The provider can serve many users with one managed data center and improve aggregate utilization.
+
+Utility computing depends on the ability to provision and meter resources. Data-center virtualization makes smaller logical allocations possible; web-service interfaces let programs request those allocations; automation makes provisioning and reclamation repeatable. Metering and pricing can then recover the provider's investment while outsourcing some equipment management from the consumer. These technologies are related, but charging alone does not guarantee that resources automatically grow and shrink.
+
+From the user's perspective, comparing conventional provision and utility provision includes buying equipment, staffing, sizing the application, managing contractors and consultants, upgrading technology and assuring availability. With utility procurement, the customer negotiates the service and checks its security and SLA; the supplier is responsible for purchasing and maintaining the infrastructure and managing much of its utilization. Operational responsibility is transferred, not eliminated.
+@@ cloud-01-ch2-s5
+### Pricing and the transition to cloud service
+A standing charge may pay for continued access, with a separate metered charge for actual consumption. A monthly subscription may bundle a quantity of use; tiered pricing changes the unit rate with volume; usage-based pricing meters quantities such as instance time, storage or transactions. Larger commitments and different payment frequencies can influence the rate. The provider must cover provisioning and operating costs and a profit margin, including backup and support when covered. A company may also operate a private utility and charge its internal departments for consumed resources (chargeback).
+
+Evaluation requires asking whether the supplier has the skills to run the service, whether backup and security measures are adequate, how service violations are handled, and whether there is a realistic alternative if the partner fails. Comparing unit costs without accounting for these obligations is incomplete.
+
+The next step is the NIST cloud idea: obtain a shared pool of configurable computing resources over a network, make them available at need, and provision or release them rapidly with little supplier or consumer management effort. Grid sharing, cluster performance and utility billing contributed mechanisms, but the defining cloud model combines several characteristics rather than adopting a single predecessor unchanged.
+@@ cloud-01-ch3-s1
+### Interpreting the NIST characteristics in practice
+For self-service, a customer can unilaterally request server time or storage, within an authorized account and quota, without a provider employee approving each operation. Broad access covers heterogeneous thin and thick clients, such as phones, workstations and laptops. In a multi-tenant pool the provider dynamically assigns and reassigns physical and virtual resources as demand changes. A customer normally does not control the exact physical machine, although location may be specified at a higher level such as a country or data center. Elastic resources appear very large to the customer; they are not literally infinite. Metered service monitors, controls and reports use: storage, processing, bandwidth and active accounts are possible units.
+
+The lecture also describes common cloud properties beyond NIST's essential five: massive scale, resilience, abstraction over relatively homogeneous resources, geographical distribution, virtualized provision, service orientation, economical software provision and sophisticated security controls. These are useful observations about architectures, not an additional mandatory NIST checklist.
+
+A service-oriented interaction involves a provider publishing a service description, a discovery registry or catalog where the description is found, and a consumer that uses the published contract to bind to the service. Discovery knows what interface is available; binding establishes use of the actual service. This separates requesting functionality from knowing which machine implements it.
+@@ cloud-01-ch3-s2
+### Service and deployment distinctions
+With IaaS, the customer obtains processing, storage, networks and other fundamental resources and deploys arbitrary software, including operating systems. The customer generally cannot administer the underlying physical cloud but can control the guest OS, storage and applications, with limited control over networking components such as host firewalls. Historical examples in the lecture include Amazon EC2 and Flexiscale.
+
+PaaS exposes a supported programming environment, libraries, tools and services. The customer controls the deployed application and possibly hosting configuration, not the OS or physical server. SaaS supplies the completed application accessible through a browser or programmatic interface; outside permitted user-specific configuration the application and lower layers are managed by the provider. Google Spreadsheet is given as a SaaS-style example.
+
+Deployment models are orthogonal to those service layers. A private cloud is for one organization, whether operated on-site or elsewhere and managed internally or by a third party (the lecture mentions Hyper-V/private institutional environments including Meghmala). A community cloud serves organizations sharing concerns such as mission, policy or compliance. A public cloud is available for broad use under a provider's terms, such as a public online document service. A hybrid cloud combines distinct cloud infrastructures using mechanisms that permit data or applications to move between them. One use is cloud bursting: excess demand is accommodated in another environment while baseline load stays private. It requires compatible interfaces, security and a usable data path.
+@@ cloud-01-ch3-s3
+### Virtual workspaces and cloud-sourcing
+A virtual workspace is an execution environment made available to an authorized user through an access protocol, with characteristics such as CPU and memory allocation, operating system and permitted duration. Virtual machines give users an abstraction of processor, memory, disks and networks. Examples discussed include VMware, Xen and KVM, hosting guest operating systems such as Linux, NetBSD and Windows. Hypervisor and management APIs can create a guest, suspend or resume it, support testing and debugging, and preserve a legacy software environment. Migration can be offline or live, with the latter attempting to minimize interruption. Paravirtualized cooperation can reduce overhead by modifying selected OS interactions.
+
+Pooling does not mean every individual workload will fit. Ten hosts with 4 GB of allocatable memory each yield 40 GB aggregate, but one guest requiring 16 GB cannot necessarily be placed on any host. A management system must respect individual host limits, network and storage constraints as well as total supply.
+
+Cloud-sourcing means obtaining IT capabilities as network services rather than owning every component. Browser access can simplify access away from the office, reduce local infrastructure upkeep and let an organization grow without purchasing a whole facility. EC2 illustrates remote computation and S3 illustrates a storage service; a phone or PC may retain only cached information. The consumer must still assess performance, SLA, control over data and application choice, privacy, legal compliance and trust. Exchanging data or moving an application between providers can be difficult when interfaces (for example SOAP and REST styles, or provider-specific APIs) differ.
+@@ cloud-01-ch3-s4
+### Detailed advantages and limitations
+A remote application may reduce local requirements for disk, CPU and memory, avoid running multiple installed applications, lower software acquisition and maintenance costs and deliver updates without installing each new version. Sharing a common application can reduce file-format incompatibilities; remote storage offers capacity beyond one local disk; losing a local PC need not destroy remote data. Centralized shared documents make the most recent version available to collaborators, across devices.
+
+The converse is network dependence: absent or slow Internet access can make a service unusable, thin-client features may be less complete than desktop equivalents (the lecture compares early web presentation tools with PowerPoint), and repeated round trips can slow interactions. Remote data can be stolen, deleted or made inaccessible; absence of local storage is no guarantee of remote backup. Tightly coupled HPC programs using MPI or OpenMP may require colocated machines, shared memory, fast interconnects or predictable performance. Cloud-specific APIs, non-standard database interfaces rather than SQL-92, and proprietary workflows can hinder portability.
+
+### Historical business case from the lecture
+Private resources sized for a peak may average only 5–20% utilization in the historical examples. A worked comparison uses an in-house 12-core, 12 GB RAM, 300 GB server costing $9,600, amortized over three years, versus cloud provision. These are instructional historical prices, not current quotes.
+
+| Cost component | In-house | Cloud |
+|---|---:|---:|
+| Nominal compute per hour | $0.36 | $0.68 |
+| Illustrative utilization | 40% | 80% |
+| Effective busy-hour cost | $0.90 | $0.85 |
+| Power/cooling allowance | $0.36 | $0.00 |
+| Management allowance | $0.10 | $0.01 |
+| Effective total (lecture assumptions) | $1.36 | $0.86 |
+
+The nominal rental rate is about 1.88 times the purchase-amortized rate, yet after accounting for different useful utilization and the example's running costs, in-house cost is around 1.58 times cloud. In another workload those ratios could reverse. Public providers can spread costs, support prototype startups and handle rapid scaling; an example 99% availability SLA with compensation is a contractual illustration, not a universal SLA. Private clouds can improve internal provisioning and utilization while retaining sensitive data: pooling twelve small 1-core/1-GB allocations or allocating a single 12-core/12-GB workload works only if the underlying host can satisfy that placement.
+
+The slides discuss interoperability initiatives such as the Cloud Computing Interoperability Forum and Open Cloud Consortium, and EC2-compatible Eucalyptus APIs as a historical example. Typical workloads include email, message archiving, backup, storage, security, virtual servers, CRM and hosted PBX/video conferencing; ERP, supply chains, multi-organization workflow, testing, large media archives, customer analytics, electronic government, research, rendering and batch conversions also feature. Shared capacity helps when demand spikes (e.g. forms or media processing). Compare workload requirements rather than assuming all these applications should move to cloud.
+@@ cloud-01-ch4-s1
+### Architectural decisions and operational concerns
+The high-level architecture diagram in the lecture starts with business goals and derives quality attributes (performance, reliability, security, availability), then architectural tactics that meet those attributes. Lower layers provide a technical implementation: a stack of software and hardware; middleware communication and coordination; management and security functions. A separate deployment view considers how the implemented services actually run, including geographical location, legal restrictions and export controls, operation, monitoring and administration.
+
+For example, a goal of serving users in multiple countries can create a latency requirement and a data-location constraint. Replicas, regional storage and routing are architectural tactics; a chosen cloud product is only an implementation decision. The architecture should state those requirements before choosing tools. A technically successful design may still fail if it cannot meet a jurisdiction's data-processing requirements.
+@@ cloud-01-ch4-s2
+### Reading the XaaS stack
+From the bottom, equipment and physical networks provide server CPU, disks and connectivity. Virtualization abstracts these resources into logical machines and networks. OS and middleware provide a stable environment, programming runtimes and data services support application construction, and completed applications communicate with end-user devices. Management and security cut across these layers rather than constituting a single separate top tier.
+
+The consumer view depends on which layer is exposed. For infrastructure consumers, a virtual machine or storage allocation is the useful product; for platform consumers the programming and deployment environment is the product; for software consumers the application and its functions are the product. The provider's view includes all the hidden lower components necessary to satisfy the consumer. Diagrams compare the historical Microsoft Azure and AWS offerings against the stack; treat their service names and placement as illustrations of that era, not a current service catalog.
+
+A business-driven service-oriented infrastructure combines reusable services, on-demand delivery and standardized interfaces with pooling and broad access. This is the motivation for XaaS, where X identifies the capability delivered as a service. The word as a service is not by itself enough: identify the supplied abstraction, how it is obtained and the division of control.
+@@ cloud-01-ch4-s3
+### Elastic scaling and service composition
+Scaling up increases a single allocation's capacity (for example one 64-unit server), and scaling out increases independent allocations (for example 64 one-unit servers). Scaling down and scaling in are the corresponding reductions. The latter approach helps workloads that can be replicated or divided into independent units. A serial task needing 64 units in its address space cannot automatically execute on sixty-four machines. Elasticity is matching the supply to changing demand, not merely supporting a large maximum capacity.
+
+Business-process management (BPM) treats the operations in an organization as a process with dependencies, decisions and outcomes. In a service-based diagram, two independent tasks P1 and P2 can run concurrently, but the later task P3 cannot commence until its dependencies are satisfied. Such a task graph gives a useful representation of a workflow. Orchestration runs the graph by invoking the chosen services and managing results, failures and dependencies. BPEL (Business Process Execution Language) is an example of a historical language for orchestrating web services. Business Process as a Service (BPaaS) exposes an entire business workflow instead of just one server or application. The consumer specifies or consumes the process while a provider supplies execution capability.
+@@ cloud-01-ch4-s4
+### Specialized services and the business transformation
+Storage as a Service, Database as a Service, Security as a Service (SECaaS), Monitoring as a Service (MaaS), Identity as a Service (IDaaS), Backup as a Service and Desktop as a Service are examples of specialized service abstractions. Acronyms are not unique: CaaS has been used for communications, content, compute and other services, and DaaS can mean desktop or data. State the actual capability rather than relying on the abbreviation. A managed identity system, for example, can supply authentication and identity lifecycle independently of the application runtime.
+
+A traditional dedicated IT stack often has a distinct custom application and hardware/software combination for each business activity. This creates tightly coupled, build-to-order systems, separate capital purchases, technology refreshes, licensed software and manual administrative work. Staff spend time maintaining the equipment rather than changing the business process itself. A shift toward a pooled service architecture can provide on-demand capabilities that are reused across projects and updated independently: the lecture describes the goal as evergreen IT.
+
+The transition is not achieved just by moving the old application onto a remote machine. The provider has to design service management, interfaces, monitoring and operational responsibility; the consumer has to decide which legacy customizations and data can move, and which must remain. Expected benefits are improved provider productivity, user satisfaction, innovation and agility. They should be evaluated as outcomes, not assumed from the label cloud.
+@@ cloud-01-ch5-s1
+### Server processes, tiers and service integration
+A server listens for requests through a network interface. Conventional server daemons include ftpd (FTP control port 21), telnetd (Telnet port 23) and httpd (HTTP port 80). These examples explain how a client locates a listening service; modern deployments may use encrypted protocols and other ports. The client sends requests to the server, receives responses and may display information through a thin client. A server cluster can have a load balancer in front of several equivalent server processes.
+
+A three-tier architecture divides presentation, application logic and database access. The presentation tier communicates with the application tier, and the latter coordinates business processing and obtains persistent records from the database. Tiers are logical responsibilities and may be placed on different machines. Conventional client-server systems may use all these structures without offering rapid self-service, pooling or resource elasticity. A cloud can provide the same underlying request/response architecture with automated provisioning and abstractions for compute, storage and network.
+
+Service integration introduces additional concerns: integrating independently supplied services, defining process and service execution, orchestration, governance and quality controls. The transport analogy illustrates the abstraction levels: road infrastructure corresponds to IaaS, vehicles built on the infrastructure correspond to a platform, and transporting a passenger or goods to a destination corresponds to consuming the completed software capability. Like any analogy it is limited, but it captures who is responsible for the lower layers.
+@@ cloud-01-ch5-s2
+### Software as a Service in greater detail
+SaaS is centrally managed, generally one-to-many delivery of a functional application over networks. The customer does not deploy, patch or independently upgrade the provider's application. A subscription, charge per use, or advertising-supported model can replace a traditional installed-software license. APIs may allow the SaaS application to exchange data with the customer's other systems. Salesforce's CRM is a historical example of a complete service.
+
+Good candidates include communications such as email and marketing tools shared outside an organization, software used from both web and mobile interfaces, web sales, a capability needed only temporarily, and capacity with large short-term increases (tax or billing periods, for example). A common implementation can be especially valuable when the software provides a necessary but non-differentiating business function.
+
+Poor candidates include workloads demanding extremely fast and predictable real-time response, data that cannot legally leave a controlled facility, or a situation where an existing internal system meets the need and the switching cost outweighs the benefits. The consumer should evaluate API completeness, customization, identity integration, accessibility, support, data export and contractual retention. SaaS removes the need to operate the server stack; it does not automatically remove the need to understand the information flowing through it.
+@@ cloud-01-ch5-s3
+### Platform services and development
+A PaaS environment integrates building, testing, deploying, hosting, scaling and maintaining applications. It may include graphical development tools, hosted and collaborative editors, build/test tools, supported programming languages, web-service and database integration, managed load balancing, failover, monitoring and usage billing. Developers share the managed environment, which is often itself multi-tenant, while each deployed project has its own configuration and access controls.
+
+It is useful when an agile team needs frequent releases, automated testing, several developers collaborating remotely, or external participants developing parts of an application. Consider a volatile transaction-processing service: an IaaS application may require a minimum number of provisioned instances running continuously, while a historical PaaS consumption model could meter work and handle scaling automatically. A hosted development environment also avoids independently installing or licensing every development tool. Microsoft Azure and Google App Engine are historical examples; actual runtime choices and billing vary by product and date.
+
+A platform can constrain libraries, language versions, deployment tools, network access and hardware tuning. Applications may become tied to proprietary APIs, databases and execution models. When a workload needs uncommon OS-level libraries, low-level driver controls or the highest hardware-specific performance, IaaS or dedicated resources may be preferable. Portability must be assessed before depending on a platform-specific feature.
+@@ cloud-01-ch5-s4
+### Infrastructure services and the consumer's responsibility
+IaaS provides configurable fundamental capacity, including processing, storage volumes, virtual networking and server images. Customers provision guest machines on demand, run chosen operating systems and application software, allocate capacity per workload and pay under the applicable variable or committed pricing model. The provider uses a shared resource pool, automation and virtualization to deliver machine configurations without installing separate physical infrastructure per customer.
+
+This is attractive to startups that do not want major upfront investment, projects whose demand varies widely, growing organizations that need rapid capacity expansion, and short-lived trials. It can shift capital purchases to service costs while giving customers substantial control. It is not always ideal when regulations forbid externally hosted data, where a dedicated resource is essential to the highest performance, or where a highly utilized existing system is economical.
+
+The responsibility diagram distinguishes the conventional stack (organization owns hardware through the application), IaaS (provider owns physical and virtualization layers; customer still handles OS, runtime, data and applications), PaaS (provider also handles platform/runtime; customer deploys its code and data), and SaaS (provider runs the application; customer handles its use, identities and data obligations under contract). Historical vendor comparison diagrams illustrate different instance, storage, operating-system and pricing options. Neither the diagram nor old price examples should substitute for checking today's exact product responsibility model.
+@@ cloud-01-ch5-s5
+### Virtual networking and network function virtualization
+Network abstractions allow logical networks to be created across shared physical links. A VLAN separates logical layer-2 broadcast domains; a VPN provides a private logical connection, commonly using authenticated and encrypted tunnels across shared networks. SSH and OpenVPN are examples of tools/protocols the lecture associates with network access and secure connectivity. The layered networking model separates physical transport, link, network, transport and application responsibilities. Logical isolation must be implemented and tested at the appropriate layers.
+
+Traditional specialized network appliances perform routing, firewalling, load balancing, NAT or other network processing using dedicated hardware. Network Function Virtualization (NFV) implements network functions as software on general-purpose high-volume servers, switches and storage resources. Consequently a function can be instantiated or moved to a data center, a network node or customer premises rather than requiring a new physical appliance for each service. Virtualizing a function does not eliminate its demand for CPU, memory, packet processing ability or reliability.
+
+Software-defined networking (SDN) is related but distinct: it concerns programmable network control, especially separating forwarding decisions from forwarding execution. NFV concerns software implementation of functions formerly provided by appliances. They can be used together. Evaluate virtual network functions for throughput, latency, isolation, failover and operational management as you would any other distributed service.
+@@ distributed-01-ch1-s1
+### Why utility-scale computing became attractive
+The opening lecture places cloud alongside high-throughput computing (HTC), clusters, service-oriented architectures, grids, peer-to-peer systems, Internet computing and the Internet of Things. It provides historical market forecasts (not verified outcomes): Gartner in 2009 projected over $150 billion in cloud services by 2013 and a significant share of IT spending by 2015; IDC projected an increase to $42 billion in five years; Forrester in 2010 contrasted about $40.7 billion with a forecast $241 billion by 2020. These figures illustrate the expectations that drove the technology's development, not present-day market measurements.
+
+In a conventional organization, a new project may wait for purchase orders, installation and configuration. The lecture contrasts reported cases of roughly three minutes versus seven and a half weeks to provision a server, and five minutes versus three months to obtain a 64-node cluster. These dramatic historical examples depend on the existing procurement process; they demonstrate the potential value of automated provision, not a promise that every cloud saves that much time or the roughly 30% cost cited in another reported case.
+
+Examples from the lecture's contemporary ecosystem include AWS EC2/S3/EBS, Microsoft Azure, Google Compute and App Engine, Salesforce, VMware, EMC, RightScale, GigaSpaces, 10gen, DataStax, Oracle, Yahoo and Cloudera. The services differ: S3 storage can be charged by GB-month, EC2 by instance/CPU time and chosen OS image, while App Engine supplies a supported programming framework and data facilities. A private cloud serves an organization and a public cloud supplies paying external customers. The differences arise from who may access the service and what is abstracted, not simply where the physical machines happen to be.
+@@ distributed-01-ch1-s2
+### Computing history and the utility vision
+Early centralized computers used vacuum tubes and electromechanical components (the lecture depicts ENIAC, ORDVAC and ILLIAC). Mainframes and later timesharing systems shared expensive computing capacity among users. Honeywell, IBM, Xerox, CDC, DEC and UNIVAC are listed in the historical timesharing context. The slides contrast the reported US data-processing business of roughly $70 million in 1968 with $3.15 billion in 1978. Personal computers made private computing widely accessible but did not automatically give users distributed resources. Networks of workstations (including Berkeley NOW), server farms such as Oceano, clusters and supercomputers coordinated machines; later P2P systems and grid projects such as GriPhyN, Open Science Grid, LambdaRail and Globus federated resources.
+
+John Gage's 1984 slogan identified the network with the computer; David Patterson's 2008 formulation emphasized the data center as computer; Buyya's utility vision extended the abstraction to cloud. Corbató's Multics-era utility vision (1965) imagined acquiring computing much like electricity or water, with dynamic resource discovery, automatic management and quality-of-service guarantees.
+
+A historical technology slide contrasts doubling times of approximately 18 months for compute capacity, 12 months for storage and nine months for network bandwidth, and depicts the growth from 56 kbps networking in the 1980s to terabit-scale links decades later. These are broad historical trends, not universal quantitative laws. Moore's observation concerns transistor scaling rather than guaranteeing that individual applications double in speed; Gilder-style bandwidth projections similarly describe technological trends. Increasing connectivity and cheaper storage made it practical for large networks of machines to be treated as a single pool.
+@@ distributed-01-ch1-s3
+### A data center as a machine
+Cloud facilities exploit massive scale. The archived slides list example reported machine counts rather than current inventories: Facebook 30,000 (2009), 60,000 (2010) and 180,000 (2012); Microsoft around 150,000 (2008), and later reported 110,000 across four facilities for a particular service; Yahoo roughly 100,000 with thousands of clusters (2009); AWS EC2 roughly 40,000 eight-core servers (2009); eBay 50,000 (2012); HP around 380,000 across 180 facilities. These correspond to different organizations, years and counting methods, so do not read them as a comparable present-day ranking. The message is the unprecedented scale on which computation, storage and networking were managed.
+
+Racks may contain individual machines or dense blades; switches connect servers, racks and larger sections through a multilevel network (often drawn as access, aggregation and core tiers). Storage devices, power distribution and monitoring are as necessary as CPUs. Air cooling removes heat from hardware; facilities may use purified water-based cooling loops. Power usage effectiveness, PUE = total facility energy divided by IT equipment energy, measures the energy overhead of the facility. Lower is better, with the ideal approaching 1. The lecture mentions an example of around 1.11 for a highly efficient Google facility. Water usage effectiveness relates facility water consumption to IT energy, often expressed in litres/kWh. Optimizing electrical power alone can miss water use and other environmental costs.
+
+Large-scale design requires standardization and automation: replacing failed disks or servers individually by manual administration becomes impractical. High-density racks improve capacity per square metre but power, thermal load and network oversubscription can constrain where hardware is placed.
+@@ distributed-01-ch1-s4
+### Four characteristic dimensions and programming models
+The lecture emphasizes massive scale, on-demand utility access, very large data-intensive workloads and new programming paradigms. HaaS (hardware as a service) can expose bare-metal equipment, useful when the workload requires direct hardware control or particular isolation. IaaS virtualizes capacity to provide flexible virtual machines (OpenStack and Eucalyptus are infrastructure examples, alongside commercial services). PaaS offers supported execution frameworks; historical App Engine supported languages including Python, Java and Go. SaaS offers a completed service, such as internet-hosted documents or office tools.
+
+Traditional high-performance computing targets fast execution of tightly cooperating calculations, using facilities such as Blue Waters and MPI-based programs. High-throughput computing targets large aggregate numbers of jobs over time. Data-intensive computing often optimizes locality, disk I/O and parallel scans rather than tightly coupled floating-point calculation. MapReduce divides data into pieces, applies independent map operations and groups/aggregates intermediate results through reduce operations. Systems such as Hadoop, Pig, Hive and Sawzall provide ways to express or operate on distributed data.
+
+The lecture illustrates scale with historical workload reports: Google used MapReduce/Sawzall for indexing (24 jobs in one index-building description; around 200,000 jobs and 50 PB processed monthly in 2006); Yahoo used Hadoop/Pig for WebMap (around 300 TB on 10,000 cores, processing in tens of hours); Facebook around 2008 reported Hadoop/Hive workloads of roughly 300 TB, growing 2 TB/day, 3,000 jobs and 55 TB processed daily. A Cassandra/MySQL comparison cited a large speedup (2,400× in a particular historical workload). These numbers demonstrate the importance of scalable access patterns, not guarantees of product speedups or equivalent benchmarks. In interpreting a benchmark ask which operation was timed, what hardware and data layout were used, and whether the durability and consistency requirements matched.
+@@ distributed-01-ch1-s5
+### Worked historical public/private cost calculation
+One archived example compares a data-center need of 128 eight-core servers (1,024 cores) and 524 TB storage. The then-illustrative S3 charge of $0.12/GB-month gives roughly $62,000 each month (depending on GB/TB convention); a $0.10 per CPU-hour illustrative EC2 charge across 1,024 CPUs for 24 hours × 30 days gives $73,728, about $74,000. The slide estimates public consumption of about $136,000/month before omitted costs.
+
+The private option includes acquisition of servers and storage, system administration (about one administrator per hundred servers in its assumptions), power and networking. The lecture's cost model spreads a hardware investment over three years and uses illustrative cost shares of roughly 45% hardware, 40% power and 15% networking. Its particular private purchase/runtime comparisons use historical values of around $349,000 and $1.555 million for equipment-related totals, with about $7,500 recurring management cost in the comparison; break-even times of about 5.55 or 12 months appear depending on capacity and cost assumptions. These are examples from the archived price/equipment model rather than directly applicable cloud quotes.
+
+For your own break-even calculation, define private upfront cost F, monthly private running cost R and expected monthly cloud consumption C. If C > R, the simplified break-even duration is F/(C−R). If C ≤ R, there is no positive break-even in this model. Add storage growth, bandwidth, maintenance, depreciation, staff, redundancy and utilization to make the comparison meaningful. A large, stable workload can eventually make ownership attractive; a transient or uncertain workload increases the value of rental and automated release.
+@@ distributed-01-ch2-s1
+### Origins and virtualization requirements
+Virtual machines were developed for mainframe computing in the 1960s, notably IBM systems. A virtual machine contains a guest OS and applications along with virtualized processors, memory and I/O devices. The virtual machine monitor (VMM) maps the virtual resources to real resources, controls their use and presents a machine-like abstraction.
+
+The classic VMM criteria associated with Popek and Goldberg are **equivalence or fidelity** (the guest should behave as if it ran on the real machine, apart from permitted differences such as timing or resource size), **resource control or safety** (the monitor retains control of physical resources), and **efficiency** (statistically dominant guest operations should run efficiently, ideally directly on the processor). Isolation means an untrusted or failed guest cannot arbitrarily alter another guest's memory or devices. These properties are related but distinct: faithful emulation can be slow, and speed alone does not imply isolation.
+
+Virtualization enables server consolidation, reducing the number of underused physical machines and potentially lowering power and staffing costs. It also enables cloning/testing, debugging and using older OS/application combinations. A VM can be moved away from a stressed or failing system, and security containment can separate workloads. These benefits require correct hypervisor implementation, appropriate resource scheduling and operational controls.
+@@ distributed-01-ch2-s2
+### Native, hosted and service domains
+A native or Type 1 hypervisor runs directly on hardware and schedules guest domains. In the Xen model a privileged control/driver domain (Dom0) provides management and drivers, while unprivileged guest domains (DomU) request services through controlled abstractions. Separating drivers and privileged management into a service domain avoids exposing physical devices directly to every guest. Xen and Citrix examples illustrate this architecture; the archived VMware ESX description discusses driver and management interfaces.
+
+A hosted or Type 2 monitor runs above a conventional host operating system; it can use the host's established device drivers and services. The host OS schedules work and communicates with hardware, while a monitor presents virtual devices to the guest. The lecture also depicts the Linux KVM kernel module and QEMU user-space device model as a hosted-style arrangement. Modern KVM classification is nuanced: enabling KVM turns the Linux kernel into a hardware hypervisor, so it is often described as Type 1 with a host Linux ecosystem, rather than a simple user-space Type 2 emulator. Distinguish the architectural drawing from the naming convention.
+
+The native path reduces some layering and is suited to data-center consolidation. Hosted approaches make use of existing OS capabilities and simplify many desktop/test use cases. Both need memory mapping, scheduling, interrupt delivery and device isolation.
+@@ distributed-01-ch2-s3
+### Processor mechanisms, including the historical x86 problem
+The traditional x86 protection model provides rings 0 through 3; ring 0 is most privileged and ring 3 typically runs user applications. Rings 1 and 2 provide intermediate levels. Before hardware virtualization extensions, a VMM wanted ring 0 for itself, so a guest kernel might be deprivileged to ring 1. Ordinary safe instructions can execute directly; privileged instructions trap into the VMM, which validates and emulates the requested action or denies it. A sensitive operation changes or inspects state relevant to the monitor. Not all historical x86 sensitive instructions trap when run outside ring 0, so the simple trap-and-emulate requirement fails. The lecture identifies 17 problematic instructions. For example POPF may silently fail to update the interrupt flag (IF) rather than raising a trap, leaving a guest with incorrect assumptions; PUSHF can reveal privileged-state differences.
+
+Dynamic binary translation addresses this by inspecting guest kernel instruction blocks, rewriting unsafe/sensitive sequences into safe monitor-controlled sequences, and caching translated blocks. It supports unmodified guest operating systems, and is associated with early VMware work including Mendel Rosenblum's Stanford research. The trade-off is translation complexity and overhead. Ordinary user-mode instruction streams can often execute directly.
+
+Paravirtualization modifies the guest OS so it explicitly invokes the monitor using hypercalls for operations such as updating page tables or changing interrupt state. This avoids trying to make every historically problematic instruction appear to run natively. A historical Xen result described a very small portion of guest OS code (under 2%) needing changes; it is not a guarantee for every kernel. Hardware-assisted virtualization (VT-x/AMD-V) provides hardware modes for the hypervisor and guest, permitting an unmodified guest to use its expected ring-0 interface within controlled non-root execution. Configured exits hand control back to the monitor. Privilege rings and root/non-root execution are separate concepts.
+@@ distributed-01-ch2-s4
+### Address mappings and memory protection
+A program generates a virtual address (VA), the guest OS maps it through its page tables to what it believes is a physical address (guest PA), and the VMM maps guest physical frames into actual machine addresses (MA). The guest expects a contiguous range of physical frames starting at zero; the actual frames may be scattered and shared with other guests' allocations only according to policy. A page number identifies a page or frame; the offset within the page is preserved. The MMU performs address translation and the TLB caches recent translations.
+
+Historically, shadow page tables used VMM-maintained mappings that combine the guest VA→PA and PA→MA mappings so hardware can perform the resulting VA→MA translation. The VMM has to intercept or otherwise detect guest page-table writes, maintain consistency and invalidate stale translations when address spaces or mappings change. Write-protecting page-table pages and handling attempted writes is a way to enforce that control. It is costly if a guest frequently changes its memory mappings.
+
+In paravirtualized systems the guest requests registration, update and switching of page tables by hypercalls; the VMM checks entries and may batch updates. Hardware-assisted nested paging (e.g. EPT or NPT) lets the MMU apply both guest and machine-level mappings under VMM control, reducing many shadow-table interventions. It still requires translation caching, correct invalidation and permission checks. The key distinction is which software layer owns each mapping and who can authorize access to a machine frame.
+@@ distributed-01-ch2-s5
+### Three I/O virtualization designs
+Devices vary far more than the processor instruction-set abstraction: network adapters, disks, displays and accelerators all have different registers, commands and drivers. Direct device passthrough configures a real physical device or function for a particular guest. It can bypass much of the VMM's data path, but needs protected configuration and DMA controls (commonly IOMMU), compatible drivers and an appropriate physical device. Exclusive access can limit sharing; migration becomes difficult if another host lacks a matching device.
+
+In hypervisor-directed emulation the guest sees a known virtual device; accesses are trapped or mediated by the virtualization layer, which translates the operations into use of physical hardware through a host driver. Multiple guests can share the device and need not know the actual card model; migration can preserve the virtual interface across different hardware. The cost is extra emulation and data movement, as well as the need for a maintained device model and driver ecosystem.
+
+A split-driver design (as in Xen's driver domain) uses a front-end driver in a guest and a back-end driver in a privileged/service domain. Instead of mimicking every detail of physical hardware, the two communicate through defined request queues/shared memory and notification mechanisms. This often reduces emulation overhead while retaining mediation. It requires a suitable guest driver, but modern paravirtualized interfaces such as virtio make this common. For each design compare isolation, portability, sharing, performance and ability to migrate rather than selecting solely by raw speed.
+@@ distributed-01-ch3-s1
+### Enterprise workloads and the hotspot mitigation problem
+Enterprise data centers consist of clusters of servers and network-attached storage. Many applications may execute on one server; one multi-tier application may span several servers. They must satisfy individual SLAs even while sharing capacity. Growth over days, repeating time-of-day patterns and flash crowds produce changes in request rate. The slides show both daily/long-term variation and a sudden spike to motivate dynamic allocation. Provisioning all applications for their peak demands wastes capacity and predicting peaks is difficult.
+
+Three dynamic provisioning mechanisms are considered. Dynamic replication changes the number of servers hosting an application; dynamic slicing changes the fraction of a server assigned to it (CPU shares or memory); application migration relocates a VM to change the mapping between virtual and physical resources. VM migration is intended to be transparent to the application and may avoid long outages, but copying memory and brief switchover still impose overhead.
+
+Sandpiper addresses three linked questions: when to migrate, how much of each resource to allocate, and where to place the VM. It automates monitoring, hotspot detection, demand estimation and mitigation. A placement satisfying all CPU, memory and network requirements is a multidimensional bin-packing problem: each physical machine is a vector of capacity, each VM a vector of demands. Even deciding whether an arbitrary collection has a valid packing is NP-hard. Practical systems therefore use heuristics rather than expecting a globally optimal answer for every reconfiguration.
+@@ distributed-01-ch3-s2
+### How Sandpiper gathers data
+Sandpiper's **nucleus** runs once per physical server, for example inside Xen's Dom0/driver domain. Nuclei measure resource use and report observations to a central control plane. The hotspot detector identifies persistent overload, the profiling engine estimates needed resource allocations, and the migration manager selects placement changes and initiates transfers. PM stands for physical machine and VM for virtual machine.
+
+Black-box monitoring is OS/application independent. Xen scheduling events identify when a guest is scheduled and relinquishes the CPU; summing scheduled durations over interval I gives CPU use. Dom0 implements physical network drivers, and a virtual firewall-router (VFR) multiplexes virtual interfaces onto the physical interface, making per-guest network measurements possible. Memory is harder: Xen assigns a fixed amount to a guest, whose OS alone knows how that memory is actually used. Shadow page table instrumentation could observe accesses, but trapping them is expensive and is used selectively during migration. Swap-related disk I/O is an indirect signal of memory pressure, often detected only after performance has degraded.
+
+Providers hosting third-party OS images such as the historical EC2 example cannot assume they may instrument guests. When control extends into the guest (e.g. a corporate facility with common ownership), gray-box monitoring can install a lightweight daemon and collect Linux /proc CPU, network and memory statistics, plus web/database logs. Request arrivals, dropped requests and service times enable explicit SLA observations and more proactive memory detection. The choice depends on permitted access, privacy, overhead and the accuracy needed.
+@@ distributed-01-ch3-s3
+### Thresholds, trend and persistence
+Black-box detection is primarily per physical server: a hotspot is indicated when aggregate CPU or network usage exceeds a configured threshold or aggregate swapping becomes excessive. Gray-box detection additionally works per VM, such as when memory utilization, response time or dropped-request rate exceeds the relevant specification. A threshold indicates a potential deficit, not automatically a need to move a VM.
+
+Let n be the number of recent observations and k the minimum number exceeding the threshold. Sandpiper additionally requires that the next predicted value exceed the threshold. This rejects short spikes and declining trends that are unlikely to persist. Small k for fixed n is more aggressive; large k demands sustained evidence. n=k=1 is the most immediate historical scheme (still subject to the prediction condition where used). A lower utilization threshold creates more headroom but may trigger more migrations; a higher threshold permits denser use but risks SLA violation.
+
+The prediction uses autoregression. AR(n) predicts from n previous measurements and statistics; the illustrative AR(1) takes the mean μ, most recent value u_k and an estimated coefficient φ capturing dependence on prior deviation: predicted u_(k+1) = μ + φ(u_k−μ). If μ=0.60, φ=0.75 and u_k=0.92, the forecast is 0.84. With threshold 0.80, the forecast condition is satisfied; the recent k-of-n condition still must be checked. Nuclei report repeatedly so the detector revises predictions as new observations arrive. This is a heuristic time-series model, not an assurance of future demand.
+@@ distributed-01-ch3-s4
+### Profiling peak demand
+The black-box profiler uses a high percentile (such as the 95th) of observed CPU or network use as an estimate of future peak demand, rather than provisioning to the average. Observed usage can understate latent demand when a resource is saturated. The slides give two VMs with CPU weights 1:1 (fair shares 50%). VM1 needs 70% of the CPU; if VM2 consumes 20%, the work-conserving Xen scheduler can supply VM1 its 70%, which is visible in the profile. If VM2 uses its full 50%, VM1 is held at 50%. Observed peak is then an underestimate; upon detecting full CPU utilization the algorithm estimates 50% + Δ as a conservative incremental increase. Fixed allocated memory cannot exceed its limit even when other guests have free memory. Black-box provisioning therefore uses swap pressure and increases memory by Δm when pressure is excessive.
+
+Gray-box provisioning estimates true arrival rate as serviced requests plus dropped requests. Let λ_peak be a high percentile of arrivals. The lecture models a web or database application as a G/G/1 queue: general inter-arrival and service-time distributions with one server. Mean response time d includes queue delay and mean active service time s; variability is represented by the variances of inter-arrival and service times. Using the queueing model with SLA target d and logged statistics gives a capacity estimate λ_cap for the VM. The slide presents the lower bound λ_cap ≥ [s + (σ_a² + σ_b²)/(2(d−s))]⁻¹, where σ_a² and σ_b² are respectively inter-arrival and service-time variances and d>s. For example, if s=.010 s, d=.050 s and both variances are .0001 s², the expression gives [0.010+0.0002/0.080]⁻¹=80 requests/s. This is a queueing-model bound with its own assumptions, not a measured guaranteed capacity. If λ_peak exceeds λ_cap, CPU allocation weight w is scaled by λ_peak / λ_cap. With λ_peak=120 requests/s and λ_cap=80, increase the CPU weight by a factor of 1.5, subject to host feasibility. Peak network throughput is approximately λ_peak × mean request/file size b; 120 requests/s each needing 40 KB implies 4.8 MB/s. The formula assumes that the observed per-request resource demands remain representative under the higher load.
+
+The placement volume metric explicitly combines CPU, network and memory as normalized fractions: V = 1/[(1−u_cpu)(1−u_net)(1−u_mem)]. A machine at u_cpu=.8, u_net=.5 and u_mem=.5 has V=20; a balanced machine at .5,.5,.5 has V=8. A saturated denominator needs special handling rather than division by zero. The metric prioritizes overloaded machines; individual vector feasibility still must be tested.
+@@ distributed-01-ch3-s5
+### Six stages of live migration and the placement heuristic
+Stage 0 (pre-migration): a VM runs on source A; a compatible destination B may be preselected. Stage 1 (reservation): verify B has required capacity and reserve a suitable VM container. If reservation fails, A keeps running. Stage 2 (iterative pre-copy): copy all memory pages while the guest executes, then repeatedly copy the pages dirtied since the previous transfer. The bulk image arrives without stopping the guest. Stage 3 (stop-and-copy): suspend execution at A, redirect the network as appropriate, and copy CPU state and remaining inconsistent pages. Both sides now have a suspended consistent image; the source is still primary and may resume if the transaction fails. Stage 4 (commitment): B confirms successful receipt, A acknowledges commitment and the destination becomes primary. Stage 5 (activation): start the guest at B, reattach device drivers and advertise changes such as moved IP addresses. These transaction boundaries prevent two authoritative guest instances.
+
+Repeated pre-copy only converges effectively if pages are transferred faster than they are dirtied. Memory interception, copy traffic and extra work temporarily reduce application performance. Reducing total transfer data therefore helps the application as well as the network.
+
+Sandpiper processes overloaded hosts in high-volume order, selects candidate VMs by high Volume/RAM ratio (relieve relatively more pressure while paying a smaller memory copy cost), and tries underloaded hosts that satisfy every demand vector. It must not create a new hotspot. If straightforward moves fail in a highly loaded cluster, swapping a high-volume VM for a lower-volume one can succeed. When neither host can hold both guests at once, temporary spare capacity permits a three-migration exchange. The heuristic may not solve every feasible packing. The lecture concludes that VM migration is viable for dynamic provision, gray-box data improves some decisions, proactive memory allocation helps, and better black-box memory inference and replicated-service support are open directions. Its research readings are Wood et al. (NSDI 2007, Sandpiper) and Clark et al. (NSDI 2005, live migration).
+@@ edge-01-ch1-s1
+### From time sharing to data-center utilities
+The opening lecture recaps the emergence of cloud before explaining why edge is needed. Early centralized computing in the 1950s evolved into 1970s timesharing; the 1980s and subsequent decades saw cluster, grid and peer-to-peer models, followed by large commercial clouds. John Gage's network-as-computer formulation (1984), David Patterson's data-center-as-computer formulation (2008) and Rajkumar Buyya's cloud utility vision illustrate the changing abstraction. Computing can increasingly be obtained as a service, much as Fernando Corbató's 1965 Multics-era vision compared it to water or power utilities.
+
+Growth in storage, bandwidth and processor capacity enabled this transition. Historical trend estimates mentioned in the lecture are storage doubling in about 12 months, bandwidth in nine and compute capacity in 18; connectivity grew from kilobit-scale to terabit-scale backbones. These are historical trends, not laws guaranteeing current application speed. Gartner, IDC and Forrester forecasts quoted from 2009–2010 predicted rapid market growth; they should be read as historical expectations. AWS, Azure, Google, Salesforce, VMware, Oracle and other suppliers developed different compute, storage and application offerings. Private environments similarly pool internal resources. In the opening figure, three virtual machines share one physical server, each receiving a logical machine abstraction. This reduces the need for one physical box per application.
+
+The instructor stresses reported historical provisioning examples: minutes to acquire a temporary server or 64-node cluster compared with weeks or months of manual procurement. The specific dates and claimed 30% savings are illustrative reports, not universal results. Cloud builds on virtualization, self-service, dynamic resource discovery and service quality contracts.
+@@ edge-01-ch1-s2
+### Facility scale and operational cost
+The historical lecture examples include Facebook at roughly 180,000 servers in 2012, Microsoft Cosmos at 110,000 across four sites and Bing at 80,000, Yahoo around 100,000 machines in thousands of clusters in 2009, EC2 around 40,000 eight-core machines in 2009, eBay at 50,000 and HP around 380,000 across 180 sites. These represent different applications, years and definitions, not a current ranking. They illustrate why centralizing equipment can reduce unit cost while demanding enormous amounts of power, cooling and network capacity.
+
+Power usage effectiveness (PUE) divides total facility power/energy by IT equipment power/energy in matching units. The Google example of 1.11 means that for every 1 unit used by IT equipment about .11 additional units go to supporting facility loads. Water usage effectiveness divides annual water use by annual IT energy (commonly litres/kWh). Cooling and water availability are significant design constraints, not an afterthought.
+
+The lecture's historical outsourcing calculation uses 128 servers, 1,024 CPU cores and 524 TB of storage, with storage priced at $0.12/GB-month and CPU at $0.10/CPU-hour. Storage costs about $62,000/month and processor use around $74,000/month, about $136,000 combined. An internal storage investment of $349,000 breaks even with that monthly storage rental after about 5.6 months under the simplified assumptions. For the combined system, the example uses $1.555 million divided across M months plus $7,500 monthly administration: requiring this to be below $136,000 gives M > 12.1 months. It assumes a hardware/power/network cost split and three-year equipment lifetime. These are old instructional figures; modern decisions require actual costs, demand and operational constraints.
+@@ edge-01-ch1-s3
+### Cloud services and data engineering
+The lecture organizes cloud characteristics around massive scale, on-demand access, data-intensive computation and new parallel/distributed programming paradigms. IaaS offers flexible machine and storage infrastructure (EC2 for computation, S3 for object storage); HaaS can offer direct hardware; PaaS provides the development/runtime platform; SaaS provides a finished application (Gmail, virtual desktop and CRM examples). Public cloud serves paying customers, while private cloud permits an organization to pool capacity under its own controls. This affects whether an organization buys or rents equipment, but both still require networking, shared resource management and service-level commitments.
+
+Traditional HPC focuses on accelerating tightly coordinated computation, whereas indexing, social content, clickstreams and IoT measurements generate enormous data-management workloads. Google indexing involved a chain of 24 MapReduce jobs, with historical reports of 200,000 jobs and 50 PB/month in 2006. Yahoo adopted Hadoop and Pig, Facebook Hadoop and Hive, and distributed NoSQL systems such as Cassandra and MongoDB offer different access patterns from conventional relational databases. The lecture cites a workload-specific 2,400-fold Cassandra/MySQL result; it is not a general database comparison. Data movement and I/O can dominate the time taken by such applications, leading to locality-aware processing and eventually to the question of processing near devices.
+@@ edge-01-ch2-s1
+### Request paths, response time and network delay
+In the traditional service model, relatively centralized data centers contain machines, virtualized compute, storage, OS/application services and networking. In a client-server illustration the client sends data or a request over the network and the remote service does most of the “heavy lifting.” The output returns to the client. Virtualization and elastic storage do not change the distance packets travel.
+
+The instructor uses round-trip time (RTT) broadly for the complete device → remote service → device interaction, including processing in the cloud. In networking, RTT commonly means elapsed transport/probe round-trip communication time, excluding application work. For application response-time budgeting distinguish network RTT, upload/download transmission, queueing and computation to avoid double-counting processing. Industrial sensors repeatedly streaming measurements need an actionable result in time, not simply a fast server. Increasing CPU at a distant location cannot remove all propagation, access-network congestion and communication overhead. Latency constrains response times while bandwidth constrains how much data moves per unit time.
+@@ edge-01-ch2-s2
+### Three central-cloud limitations
+The lecture identifies latency, bandwidth and connectivity as separate constraints. A device may have a high-throughput connection yet still experience substantial round-trip delay; a device with low bandwidth can be close to a data center but unable to transmit video in time; an intermittently connected device may lose access altogether. Streaming terabytes or petabytes from distributed industrial or IoT installations requires expensive links, considerable backbone capacity and exposes data on external networks. The relevant costs include connecting every sensor, transmission capacity, time to deliver data and the risk of sending sensitive measurements beyond the site.
+
+A toll-gate camera on a highway is the lecture's concrete example of limited connectivity: a cloud-trained recognition model can be deployed near the camera and perform inference offline. Cloud training and local inference are different operations. Training learns model parameters from many examples; inference applies the trained parameters to new input. The model can be updated when connectivity returns. A self-contained edge system still needs local storage, authenticated updates, model validation, rollback and a policy for degraded operation.
+
+In a factory streaming raw records every moment, edge filtering may send only events, aggregates and selected evidence instead of the complete raw stream. This eases bandwidth demand and keeps sensitive raw information near its source. Data sovereignty concerns location and authority over data; local processing can support it but does not itself prove compliance or eliminate security risk.
+@@ edge-01-ch2-s3
+### IoT platforms, new use cases and placement
+The lecture traces waves of innovation from remote VMs to containerized IoT workloads, locally processed data, and cloud-trained or edge-deployed machine-learning models. An IoT PaaS typically provides device management, event ingestion, stream analytics, storage, functions and AI/ML facilities. Edge computing brings many of these capabilities to a distributed location instead of requiring every device to traverse the remote cloud for every request.
+
+An AI monitoring application requiring immediate reaction cannot rely on a distant inference request when delays are unpredictable. Industrial control, autonomous and connected devices, gaming and other interactive applications need different response guarantees. A data-intensive offline analysis that is insensitive to immediate response, by contrast, may be better served by elastic central resources. The decision is not IoT versus non-IoT; it is the balance between compute demand, data size, allowed communication, response deadline and reliability.
+
+The instructor describes underlying edge mechanisms such as Docker/container environments, Kubernetes, MQTT brokers, Kafka-like ingest, object stores, NoSQL/time-series databases, event-triggered functions, stream processing and machine-learning models. Their purpose is to provide useful cloud-like capabilities locally, though not every small device runs the full collection.
+@@ edge-01-ch2-s4
+### Edge data centers and access networks
+The lecture describes rising traffic from IP-connected phones, machine-to-machine and wireless devices, and the demand for faster application delivery. Its geographical illustration contrasts a traditional service hundreds of miles away (the example uses about 500 miles) with a small data center less than five miles from a cell tower or user. Shortening the physical and network path reduces backhaul and propagation, especially when radio access networks and edge infrastructure are coordinated. The numerical distances represent a conceptual example; they are not universal 5G coverage specifications or guaranteed latency.
+
+The hierarchy may include national and regional central data centers, metro or local facilities, small rack-based edge data centers, enterprise on-premises servers and the devices themselves. An edge data center is a smaller compute/storage/network installation positioned close to a user or data-producing equipment. It can be attached to the cellular network or located within the factory, office or other enterprise site. A 5G connection alone does not ensure low end-to-end delay; the service needs suitable placement, application capacity, radio scheduling and network paths.
+
+Unlike a single central site, many small facilities must operate with constrained space, power, physical security and maintenance access. They must remain coordinated when links or individual sites fail. This motivates both local autonomy and centralized orchestration.
+@@ edge-01-ch3-s1
+### The meaning of last-mile cloud
+The introduction defines edge computing as making previously centralized cloud service functions genuinely distributed. Commodity chips and affordable hardware make it practical to bring computation closer to the producer or consumer of data. The lecture's sketch depicts multiple edge nodes connecting nearby devices to a more distant cloud. Its illustrative distance/latency comparison uses approximately 1 metre–1 kilometre and about 1 ms for a nearby edge versus more than 10 km and more than 10 ms for central cloud. These approximate figures characterize the pictured deployment, not a universal mapping from distance to response time.
+
+An edge node provides local computation, storage and networking and can continue some processing even when connectivity to the central service is lost. Instead of relying on the remote site for every aggregation, collection and query, the local node can handle them. The local platform may mimic cloud device management, ingestion, stream processing, machine learning and serverless functions. The edge is a complementary layer, not necessarily a client device or a separate isolated system. It continues to benefit from central model training, long-term archives, centralized governance and provisioning.
+@@ edge-01-ch3-s2
+### Building blocks of an edge platform
+**Data ingestion** imports real-time, streaming or batch data for immediate analysis or storage. Kafka-like endpoints accept high-velocity records; some records flow to processing pipelines and others to durable storage (the lecture depicts Hadoop as a storage/processing ecosystem). In real-time ingestion each item is imported close to emission time, instead of waiting for a complete batch.
+
+**Machine-to-machine brokers:** MQTT (Message Queuing Telemetry Transport) is a lightweight publish/subscribe protocol. Producers publish messages to topics through a broker, and interested subscribers receive matching messages; publishers need not know each consumer. Examples include one stream going to an analytics subscriber, a database subscriber and a selected cloud-forwarding subscriber. Delivery quality, reconnect behaviour, authentication and retention must be chosen deliberately. The broker can run locally to connect IoT devices even if the cloud link is unavailable.
+
+**Data storage:** object storage is suitable for blobs such as images, video and audio; time-series databases support time-stamped numeric measurements and queries over intervals; NoSQL databases implement other record/key/document models. The lecture distinguishes qualitative (e.g. audio/video/text) and quantitative (numeric measures) data. Structured vs unstructured and qualitative vs quantitative are not exact synonyms: a numeric image can contain unstructured information, and textual categorical data may live in structured records. Select storage based on access pattern and data model.
+
+**Functions and stream processing:** event-triggered functions perform targeted operations after a new record arrives; containers supply isolated packaged code; orchestration deploys and manages containers. A stream processor can aggregate readings over rolling windows, detect exceptions, and emit events before a full batch is available. Machine-learning tools (including PyTorch-style models) can perform inference, anomaly detection and predictive maintenance. When permitted, training may occur locally; central training with edge inference is common where training needs more compute.
+@@ edge-01-ch3-s3
+### A logical three-tier edge architecture
+The lecture explicitly distinguishes its working three-tier architecture from the familiar web pattern of front end, application server and database. The tiers are **data sources**, **intelligence** and **actionable insights**. Data sources include sensors, cameras, databases, event sources, clickstreams, machine logs, social-media and gaming events; edge need not involve physical IoT sensors. The intelligence stage applies processing and machine learning in the appropriate edge or cloud location. Actionable insights present results through dashboards, visualizations, human-machine interactions or control signals useful to the application.
+
+An example: a machine emits vibration measurements; a local stream processor calculates statistics and a local inference model detects a fault; a warning is displayed or forwarded to an authorized operational system; selected records later support retraining in a central environment. The distinction matters because collecting a million records is not yet generating intelligence, and a model score is not yet a useful response. Each tier must implement the needed reliability, storage and data retention. Edge processing can save backhaul bandwidth and cloud capacity and improve autonomy and response time; the constrained environment also requires resource and lifecycle management.
+@@ edge-01-ch4-s1
+### Thick, thin and micro-edge distinctions used in the lectures
+The instructor distinguishes **edge intelligence** (delivering intelligence/AI close to the user or device) from an **intelligent edge** (using intelligence to decide which resources should serve the workload according to QoS and SLAs). Historical projections of tens of billions of connected devices and very large off-premises data generation motivate this: central data-center traffic is only a fraction of the data sensors, machines and users generate. The comparative figures cited are historical forecasts; they are not measurements for today. Edge and cloud extend each other through backbone-network alleviation, agile service response and powerful cloud backup. The obstacles for cloud-only intelligent services are bandwidth cost, latency, connection reliability and privacy.
+
+| Class in lecture | Typical platform | Illustrative distance | Illustrative latency |
+|---|---|---|---|
+| Central cloud | national/regional data centers | >10 km | >10 ms |
+| Thick edge | rack-based cell-tower or on-premises data center | 1–10 km | 1–10 ms |
+| Thin edge | industrial PCs, routers/switches, gateways, PLC/RTU/DCS controllers | 1 m–1 km | about 0.1–1 ms |
+| Micro edge | intelligent sensors/devices, small embedded computer | <1 m | <0.1 ms |
+
+These are the lecturer's conceptual ranges, not performance standards. Thick edge has relatively powerful rack-based storage and analytics; thin edge aggregates data using mid-tier processors (possibly GPUs), intelligent network equipment or industrial controllers. Micro-edge is the sensor or actuator's own hardware, where power, cost and processor capacity constrain computation; a Raspberry Pi connected directly to a sensor illustrates this tier. The location and capacity of resources, rather than the product label, determine placement.
+
+The diagrams compare an edge-only architecture (all processing onsite), thick edge plus cloud (local racks supplemented by central capacity), and thin/micro-edge plus cloud (no separate local rack, but intelligent equipment and central services). Select architecture according to maintenance downtime, throughput/process optimization, labor/control needs, offline operation and long-term analytics rather than assuming the thicker edge always wins.
+@@ edge-01-ch4-s2
+### Cloudlet, fog and access-network edge
+The terminology has overlapping origins and no single universal architecture or protocol. Cloudlets and micro data centers offer nearby computing to resource-constrained devices. A cloudlet can use Wi-Fi, improve response latency, provide situational awareness and offload CPU-intensive work to extend a mobile device's battery. It may exchange information with neighboring cloudlets without forwarding all data to an enterprise cloud. When central synchronization is required, local processing can send reduced data, lowering storage demands, bandwidth and jitter. A micro data center packages compute, storage and networking in a standalone enclosure suited to a particular site.
+
+Fog computing assumes a multi-tier, broadly distributed cloud-like architecture potentially spanning billions of devices. Fog nodes are often geographically targeted and especially oriented toward IoT real-time needs. The lecture compares central cloud (remote data center, very large capacity, higher delay), fog (distributed remote fog resources, limited capacity and lower delay), and edge (local servers near sources, ultralow-delay objective, constrained storage and processing). The numerical distance ranges are schematic. Fog and edge are not always disjoint in real designs.
+
+Mobile Edge Computing locates computing and service facilities at the edge of cellular networks, for lower latency, context/location awareness and high bandwidth. ETSI broadened MEC to **Multi-access Edge Computing** to account for access technologies other than only cellular, including Wi-Fi. A small data center at/near a base station may serve mobile users without sending every request through central backhaul. Collaborative edge–cloud uses available peer edge and cloud resources together. Mobility, resource discovery, trust and handoff complicate such scheduling.
+@@ edge-01-ch4-s3
+### The three-tier scheduling system
+The lecture presents a working architecture rather than a ratified universal standard: tier 1 users/devices; tier 2 edge nodes; tier 3 cloud. An **edge controller** coordinates offloading decisions. The application manager knows workload requirements such as data to be transferred, amount of CPU, delay constraint and application/users assigned to each node. The infrastructure manager tracks processors, networking, connected devices, active/inactive nodes and VM utilization. Monitoring observes computation/communication time, utilization and failures due to poor network links or insufficient resources. The planner proposes scheduling policy and placement of offloaded tasks, which the edge controller executes. Together they close a loop between measured conditions and resource allocation.
+
+In the lecture's vehicle example, critical tasks such as autonomous driving safety and road hazard response must run on the vehicle's computational resources; high-priority functions such as navigation/image-assisted parking and traffic support may be offloaded within tight latency bounds; lower-priority functions such as infotainment, multimedia and speech processing can tolerate more delay. These are conceptual workload categories, not recommendations to move real safety-critical control outside a validated safety architecture.
+
+Other domains include industrial automation, robot/process control, healthcare diagnosis/emergency response/remote surgery, immersive gaming, driver assistance and traffic management, and manufacturing motion control, remote control and AR/VR. Their requirements are not equal: some demand stringent timing and reliability, while others principally benefit from improved interactivity. Scheduling must consider both communication and compute costs in a heterogeneous loosely coupled wireless environment.
+@@ edge-01-ch4-s4
+### Three offloading latency models
+Write U_AB for the time to upload task inputs from node A to node B, D_BA for returning results, and C_B for computation (including waiting from arrival to completion where appropriate). I is the IoT device, E the local edge, F another edge, and K the remote cloud. The lecture's models depict sequential offloading paths and add their communication and processing terms.
+
+1. **Local edge or cloudlet:** L1 = U_IE + C_E + D_EI. A nearby coffee-shop, mall or airport micro data center avoids the central-network backhaul. Network delay is upload plus download; computation delay is arrival to completion.
+2. **Local edge plus cloud:** L2 = U_IE + C_E + U_EK + C_K + D_KE + D_EI, where only part of the task may be forwarded. The benefit is combining fast local access with cloud compute/storage capacity; extra communication must be justified.
+3. **Collaborative edge plus cloud:** a serial chain involving an additional edge has L3 = U_IE + C_E + U_EF + C_F + U_FK + C_K + D_KF + D_FE + D_EI. An actual deployment may forward from E rather than F; use the links present in the task graph. Additional edge nodes supply capacity at the price of extra communications. For concurrent branches, sum times along each dependent path and take the longest required path, rather than summing parallel work twice.
+
+For example, local U and D = 3 ms and 2 ms, C_E=35 ms, giving L1=40 ms. If local preprocessing takes 4 ms, upload and return to cloud 18 and 12 ms, and C_K=4 ms, L2=43 ms. A 40 ms deadline excludes the second option despite its faster central processor. If nearby collaborative computation replaces the 35 ms local operation with a 7 ms task and 4 ms communication each way, the response might fall to 24 ms including the 4 ms preprocessing and local I/O. Queueing, data size and available capacity can change every term. The goal is minimizing end-to-end service time while satisfying constraints and using resources effectively; an offloading policy must respond to changes in link quality or load.
+@@ algorithms-01-ch1-s1
+### How the original course teaches
+Professor Neeldhara Misra introduces this first group as ad-hoc methods: solving contest problems by finding the specific observation that makes the solution possible instead of forcing every question into a familiar algorithm. Each lecture starts from a problem and works through examples and the reasoning behind a solution before implementation. The course assumes knowledge of a programming language, ideally basic data structures and algorithms. Later topics rely on BFS, DFS, minimum spanning trees, shortest paths and network flow; the course explains why a particular algorithm models the problem rather than reteaching every underlying algorithm's proof.
+
+The original course discussed asking questions through a Discord community (introductions, general questions and weekly channels) and Google Groups. Historical support arrangements may have changed. The suggested learning process is to pause at the stage where the problem and constraints have been introduced, test your own conjecture on small examples, then attempt or trace the solution before watching the implementation. For this reader, use the embedded predictions and code-reading tasks in the same way: do not reveal the answer until you can explain the proposed invariant or complexity.
+@@ algorithms-01-ch1-s2
+### Course logistics and a reproducible setup
+The lectures use C++ and Python, usually offering examples in both when possible. The archived NPTEL programming assignments supported C, C++, Java and Python, and the instructor encouraged using the language you already know. Python is approachable and some judging platforms give it more execution time; C++ is a useful longer-term choice where speed and memory limitations matter. Always read the actual judge's limits. This is not an introductory syntax course.
+
+Vi/Emacs, VS Code, Sublime Text and Atom are among the historical editor examples. Syntax highlighting, compilation and easy access to stdin/stdout matter more than editor brand. The lecture uses local sample input and expected-output files, which can be compared by diff; remove fixed file redirects or debug printing before a submission unless the judge explicitly expects files.
+
+The course uses Code Jam, CodeChef, Codeforces, AtCoder and UVa. Learn where their problem statements, archives, submission pages and editorials live. In the archived edition weekly assignments included MCQs and sometimes programming exercises; exams used MCQs and short numerical answers, not requiring executable programming during the paper. Current enrollment requirements must be checked on the official course page. Use Mimir's exercises to practise tracing, reasoning and independent test design, not just matching a sample.
+@@ algorithms-01-ch2-s1
+### Trace the algorithm precisely
+The Code Jam Reversort problem gives a list of distinct integers and asks for the cost of sorting it by a prescribed algorithm, not the cheapest imaginable sorting procedure. The original statement uses one-based indexing; our Python traces use zero-based indices. For i=0 through N−2, find j where A[j] is the smallest entry among A[i],...,A[N−1], then reverse the entire inclusive segment A[i..j]. Although a reversal also changes the order of intermediate elements, positions before i remain untouched.
+
+| Step | Input state | Minimum index j | Reverse length | State afterward |
+|---|---|---|---|---|
+| i=0 | 4,2,1,3 | 2 | 3 | 1,2,4,3 |
+| i=1 | 1,2,4,3 | 1 | 1 | 1,2,4,3 |
+| i=2 | 1,2,4,3 | 3 | 2 | 1,2,3,4 |
+
+The cost is 3+1+2=6. One element is still a nonempty reversal of length 1 even though no value changes. The final position requires no iteration because once the smallest N−1 elements are in place the remaining element must be the largest. The correctness proof is induction: before iteration i, the prefix holds the i smallest items in sorted order; the minimum of the remaining suffix is exactly the next required item. Reversal puts it at i while leaving the prefix intact. This resembles selection sort, but selection sort usually exchanges two elements; Reversort's reversal is the defining operation.
+@@ algorithms-01-ch2-s2
+### Extremal examples and why sorted does not mean finished
+The statement defines cost as the length of the reversed segment, not actual elapsed time or number of swaps required by some implementation. For input length N, the cost intervals for successive operations are [1,N], [1,N−1], ..., [1,2]. So the minimum is N−1 and maximum is N+(N−1)+...+2=N(N+1)/2−1. A sorted array achieves the minimum. A descending input [7,6,5,4,3,2,1] pays 7 to reverse everything and then 1 for each of the five remaining iterations; cost 12, not the theoretical maximum. There is no early-exit rule when the array happens to become sorted.
+
+To realize the maximum, the unprocessed suffix must be arranged so its minimum is at the last available index at every iteration. Construct backwards from the sorted array: reverse the final length-2 suffix, then length-3, then length-4 and so on. For N=5 this gives [2,4,5,3,1]. Forward execution gives costs 5,4,3,2, adding to 14. Verify it manually: the first reversal produces [1,3,5,4,2], then [1,2,4,5,3], then [1,2,3,5,4], then sorted. Searching the suffix and reversing a suffix take at most linear time per pass, so total simulation takes O(N²) time. The cost and asymptotic runtime are different quantities even when both grow quadratically.
+@@ algorithms-01-ch2-s3
+### Implementation decisions and a standalone judge adapter
+The archived implementation is shown alongside sample input, output and expected-output files. Input starts with T test cases, then each case provides N and its list; output is the literal Code Jam prefix Case #x: followed by the integer cost. Local redirects simplify comparing files but can cause runtime errors when a judge has no matching files. The first case index is 1 even when array indices start at 0.
+
+```python
+def reversort(a):
+    total = 0
+    for i in range(len(a) - 1):
+        j = min(range(i, len(a)), key=a.__getitem__)
+        total += j - i + 1
+        a[i:j+1] = reversed(a[i:j+1])
+    return total
+
+def main():
+    import sys
+    tokens = iter(map(int, sys.stdin.buffer.read().split()))
+    for case in range(1, next(tokens) + 1):
+        n = next(tokens)
+        a = [next(tokens) for _ in range(n)]
+        print(f"Case #{case}: {reversort(a)}")
+```
+
+The helper mutates a, as does the specified sorting algorithm. C++'s min_element can search [begin+i,end), and reverse accepts [begin+i,minimum_iterator+1), since the end iterator is exclusive. An explicit loop can avoid building an index list or copying a range unnecessarily. In Python reversal creates a temporary slice, so worst-case auxiliary memory for this implementation is O(N), unlike an in-place two-pointer reversal. Passing the supplied samples is a sanity check only. Check that a sorted input costs N−1, the length-2 descending input costs 2, and every produced result is sorted and a permutation of input.
+@@ algorithms-01-ch3-s1
+### Constructive problems reverse the direction of reasoning
+Reversort Engineering gives integers N,C and asks for any permutation of 1,...,N whose prescribed Reversort cost is exactly C, or prints IMPOSSIBLE. Unlike the previous simulation problem this need not have a unique output. The bounds N−1 and N(N+1)/2−1 are necessary; the crucial extra argument is that every integer between those bounds is achievable.
+
+To see the maximum construction for small N, begin with [2] (no reversal), extend to [2,1] at cost 2, then work with values 2 and 3, arranging [3,2] as the state desired after fixing 1. To make the first reversal length 3, reverse [3,2] in advance and append 1, giving [2,3,1]. Its forward costs 3 and 2, total 5. This illustrates the lecturer's recursive approach: first ask what state you need to encounter after processing the minimum, then undo the transformation that would produce it. The same reasoning applies to arbitrary N and target cost.
+@@ algorithms-01-ch3-s2
+### Recursive construction from the source lecture
+Let solve(n,c,m) construct a permutation of n consecutive integers with minimum m and cost c. For n=1 the only array is [m] with cost zero. When n>1 choose a first-reversal length k in [1,n] so that the remaining cost c−k lies in [(n−2), n(n−1)/2−1], the attainable range for n−1 elements. An explicit feasible choice is k=max(1,c−maximum(n−1)); it is at most n and leaves a valid remaining cost.
+
+Recursively obtain B=solve(n−1,c−k,m+1). We want the list after the first reversal to be [m]+B. Reverse exactly its initial k entries to create the initial list. Equivalently reverse the first k−1 values of B, insert m next, then append the unused suffix. When Reversort searches the minimum it finds m at index k−1, so it reverses those k entries, restores [m]+B, and pays k. Subsequent operations cost c−k by induction. Because the valid remaining-cost intervals shift by one as k changes, their union gives every integer between the global bounds, including all endpoints.
+
+For N=4,C=7, k=max(1,7−5)=2; solve(3,5,2) produces [3,4,2]. Start [1,3,4,2] and reverse its first two: [3,1,4,2]. Reversort restores [1,3,4,2], then sorts the last three at cost five, total seven. The iterative backwards construction in this lesson is an equivalent way to allocate the extra cost.
+@@ algorithms-01-ch3-s3
+### Judge correctness versus sample comparison
+The instructor recommends using the forward-cost procedure from the preceding exercise as an independent checker. For a constructive solution, sample permutations are not canonical: an exact text comparison may reject another correct solution. A robust verifier checks whether output length is N, all entries are distinct and cover 1..N, and recomputed Reversort cost equals C. For impossible cases it checks the mathematical bounds.
+
+```python
+def valid(n, c, answer):
+    if answer is None:
+        return c < n-1 or c > n*(n+1)//2-1
+    return (sorted(answer) == list(range(1, n+1))
+            and reversort(answer[:]) == c)
+```
+
+Here reversort is the previous helper, called on a copy to preserve original output. For every N from 2 to 8, use the complete range of C, including one below and one above the boundaries. Small exhaustive permutations can independently prove that all costs are attainable for those N. The recursive list slicing implementation has O(N²) worst-case work and memory allocations; an iterative approach has O(N²) worst-case reversal time and O(N) storage. The official format is Case #x: IMPOSSIBLE or Case #x: followed by N space-separated integers. Do not print debugging lists, commas or brackets.
+@@ algorithms-01-ch4-s1
+### Game theory vocabulary and the lecture's example
+Arya and Bran alternate moves with Arya starting. Each move selects one of two positive integers A,B and replaces it by subtracting a positive integer multiple of the other. Making an entry zero or negative loses immediately; players cannot pass. Hence the only moves worth considering preserve positivity. Sum A+B strictly decreases on every safe move, so the game cannot cycle. It is a finite, perfect-information game (both players see the full state). By backwards induction on a game tree, a state is winning exactly when there is a safe move to a losing state; a state with no safe continuation is losing. The word winning describes a guaranteed strategy against any opponent response, not the ability to win if the opponent makes a mistake.
+
+The lecture traces (51,12). Arya removes three copies of 12, leaving (15,12). Bran has only one safe move, subtracting 12, leaving (3,12). Arya removes three copies of 3 from 12, leaving (3,3); Bran must make an illegal/nonpositive result and loses. Other illustrative cases include (1,42): subtract 41 copies of 1 to give (1,1), and equal integers (a,a), which are immediately losing. Try the same initial position with a different first move and see why it is important to evaluate the opponent's possible replies.
+@@ algorithms-01-ch4-s2
+### Why a ratio of at least two is sufficient to win
+Normalize (a,b) so a≥b. If a=b, no safe move exists. If a=qb for integer q≥2, remove q−1 copies of b to leave (b,b) for the next player. If a=qb+r with 0<r<b and q≥2, the first player can choose between two safe moves:
+- remove q copies to give the opponent (b,r);
+- remove q−1 copies to give the opponent (b+r,b).
+
+The second option is a forced state: because b<b+r<2b, the opponent must remove one copy of b, returning (b,r) to the first player. If (b,r) is losing, choose the first option; if it is winning, choose the second. Therefore a≥2b is always a win independent of the remainder's outcome. For b<a<2b, exactly one safe move exists, from (a,b) to (b,a−b). The original state is winning if and only if this forced successor is losing.
+
+The procedure is reminiscent of Euclid's algorithm; swapping and subtracting preserve the gcd, but the critical information is whose turn it is. Repeating the forced case reduces the larger value by at least a factor of two every two iterations, giving logarithmic runtime. Avoid blindly removing the maximal multiple: if it leaves a winning state for the next player, it is the wrong strategy.
+@@ algorithms-01-ch4-s3
+### From the forced recurrence to the golden ratio
+The real problem gives inclusive intervals A1..A2, B1..B2 and asks for the number of ordered winning pairs; testing every pair would multiply the lengths and may be too slow. Fix b and assume a≥b temporarily. We know a=b loses and a≥2b wins. In the unresolved interval, the forced successor is (b,a−b). If b≥2(a−b), equivalent to a≤3b/2, the successor is winning, so the original loses. Recurse again in the remaining interval: the new pair is (a−b,2b−a). If a−b≥2(2b−a), that is a≥5b/3, the original wins. Further unfolding yields alternating lower and upper ratios 8/5, 13/8, 21/13, etc. These consecutive Fibonacci ratios approach φ=(1+sqrt(5))/2≈1.618.
+
+A direct proof uses the ratio transformation f(x)=1/(x−1) for 1<x<2. φ is its fixed point because φ²−φ−1=0. f(x)>φ when x<φ, and f(x)<φ when x>φ. The forced move also switches the player, so the condition “winning iff ratio exceeds φ” is preserved by induction as the integer pair decreases. The base cases equal and ≥2 agree. A positive integer ratio cannot equal irrational φ exactly. Consequently max(a,b)>φ min(a,b) is the test for arbitrary ordered pairs.
+
+The lecture also suggests finding the threshold by binary searching a fixed b, using the recursive win test, if you have not identified φ. Recognizing structure makes counting much faster; it is the main learning goal of this problem.
+@@ algorithms-01-ch4-s4
+### Count both symmetric bands with exact arithmetic
+For fixed b, a large value wins when a≥ceil(φb); a small value wins when a≤floor(b/φ). Since φ−1=1/φ, floor(b/φ)=floor(φb)−b. The intervals do not overlap. All a in the central band lose, including a=b. The lecture's implementation first counts the large-a band and then corrects the oversight that inputs represent ordered pairs and a can be smaller than b. It also warns against using a decimal φ with too few digits.
+
+```python
+from math import isqrt
+
+def count_winning(a1,a2,b1,b2):
+    def count(lo, hi):
+        return max(0, min(a2,hi)-max(a1,lo)+1)
+    result = 0
+    for b in range(b1,b2+1):
+        p = (b + isqrt(5*b*b)) // 2 # exact floor(phi*b)
+        result += count(a1, p-b)
+        result += count(p+1, a2)
+    return result
+```
+
+The isqrt approach is an independent robust expression of the lecture's threshold, rather than its historical floating-point implementation. The identity follows from φb=(b+sqrt(5b²))/2; dropping the fractional part of sqrt before dividing and flooring does not change the final integer. Iterate over the shorter interval by swapping the axes if useful, since win(a,b)=win(b,a). Complexity O(length of shorter interval × integer-square-root cost); it avoids the Cartesian product. In C++ large squares may exceed a 64-bit signed integer, so use wider intermediates or a safe exact boundary method. The total count may itself need 64-bit storage. Input is T cases with four bounds, output Case #x: count. For b=5, p=8, small a≤3 or large a≥9 are winners: verify (8,5) loses and (5,3) wins.
+@@ algorithms-01-ch5-s1
+### Experiment before trying to prove
+The SPOJ problem Will It Stop? presents a loop that repeatedly transforms a positive integer n until n becomes 1. If n is even it is halved; if odd and greater than one it becomes 3n+3. Simulation seems plausible, but with very large inputs it may overflow or never finish. A fixed iteration cap can show failure to terminate within that cap, not failure to terminate forever.
+
+The original lecture experiments with n=2,...,10:
+- 2→1; 4→2→1; 8→4→2→1.
+- 3→12→6→3 cycles, and 5→18→9→30→15→48→24→12 enters the same cycle.
+- 6→3, 7→24, 9→30, 10→5 all fail to reach 1.
+
+Observing only 2,3,4,5 may suggest even inputs stop and odd inputs do not. Trying 6 disproves this. The correct pattern is powers of two. Using examples to make and falsify conjectures is a transferable habit; then use an invariant to settle the full domain.
+@@ algorithms-01-ch5-s2
+### Why the 3n+3 loop has a simple answer
+Write n=2^k m with m odd, by removing every factor of two. If m=1, k divisions by two reach 1. Otherwise halving eventually reaches odd m>1; the next value 3m+3=3(m+1) is a positive multiple of three. All future values remain positive multiples of three: an even multiple of 3 is divisible by 6, so halving retains a factor of 3; an odd update multiplies by 3 after adding one. The invariant excludes 1 forever. Thus termination holds iff the original number is a power of two; we did not need to prove that all nonterminating trajectories enter the small cycle.
+
+The story describes Byteasar seeing a program inscription at the University of Warsaw library and copying it incorrectly. The nearby famous Collatz problem uses 3n+1 for odd n, not 3n+3. It is an unsolved general conjecture that every positive integer reaches 1 under that rule. The divisibility-by-three argument fails for 3n+1. An example, equality pattern or enormous finite computation is not a proof of a universal Collatz assertion.
+@@ algorithms-01-ch5-s3
+### Two equivalent bit tests
+For n>0, a power of two has precisely one set bit. Its predecessor has that bit cleared and all less significant positions set. Their bitwise AND is zero. If n has another set bit higher than the least significant set bit, subtracting one preserves that higher bit and the AND is nonzero. Therefore n>0 and (n & (n−1))==0 is necessary and sufficient. For n=12 (1100₂), n−1=11 (1011₂); AND=1000₂, not zero. For n=8 (1000₂), 7 is 0111₂ and AND=0000₂.
+
+The lecture also discusses the equivalent identity (n & −n)==n for positive integers in two's-complement arithmetic. The AND isolates the least significant set bit, which equals n exactly when n is a power of two. One-line judge solution: read the positive integer and return TAK for termination, NIE otherwise (follow the original SPOJ statement's exact tokens). A large positive input needs a suitable integer type. Python integers avoid fixed-width overflow; in C++ keep the signed minimum/negative and zero cases out of the test. The coding segment introduces the SPOJ account, language selection, submission and pending/accepted status workflow. Judge acceptance confirms the judge tests; include your own boundary cases.
+@@ algorithms-01-bridge-1-s1
+### Literal Trouble Sort trace
+The archived next-group bridge uses Code Jam Trouble Sort, a variation on bubble sort. It repeatedly sets done=true, scans i=0,...,N−3, and if L[i]>L[i+2] sets done=false then reverses the length-three segment L[i..i+2]. Reversing a triple exchanges only its endpoints; the middle value never moves in that operation. The loop terminates after a pass with no exchanges. This can fail to sort the whole array because two adjacent positions have opposite parity and are never exchanged directly.
+
+For the lecture's example [5,6,6,4,3], pass 1 compares 5 with 6 (no swap), 6 with 4 (swap), and 6 with 3 (swap), ending [5,4,3,6,6]. Pass 2 compares 5 with 3 (swap), 4 with 6 (no swap), and 5 with 6 (no swap), resulting [3,4,5,6,6]. Pass 3 has no exchanges and terminates. Conversely [8,9,7] becomes [7,9,8] and has no available exchange that repairs 9>8. This reveals that the code implements bubble sort separately on two interleaved sequences.
+@@ algorithms-01-bridge-1-s2
+### Efficient verification using built-in sort
+Direct simulation is worst-case O(N²): each pass makes O(N) comparisons and reverse-ordered parity subsequences require O(N) passes. Considering original problem-scale arrays, use ordinary sorting on the two parity subsequences. An element at index 2k remains in the even subsequence, because each swap moves it by two positions; similarly for odd indices. The final no-change pass implies each of these subsequences is sorted in nondecreasing order, so the efficient construction matches the exact final result even with duplicates.
+
+```python
+def trouble_result(a):
+    e = sorted(a[::2])
+    o = sorted(a[1::2])
+    b = a[:]
+    b[::2], b[1::2] = e, o
+    return next((i for i in range(len(b)-1) if b[i]>b[i+1]), "OK")
+```
+
+After merging, return the smallest zero-based i where b[i]>b[i+1], not the location of the first value differing from a globally sorted array. For [1,3,2] there is no swap because 1≤2, so violation is at index 1 (the transcript's passing example appears to misstate it). The sentinel −1 in a loop implementation avoids confusing index zero with success; output OK only if no violation exists. Input uses T cases, each N then N integers; print Case #x: followed by index or OK. Complexity O(N log N) time and O(N) extra storage; compare this output to the literal simulation on randomized small arrays.
+@@ algorithms-01-bridge-2-s1
+### Turn a continuous problem into an interval decision
+The Meeting Place Cannot Be Changed (Codeforces) describes n friends along a west–east straight road, each at coordinate x_i with maximum speed v_i. Friends may move in either direction, change direction or wait, so during T seconds each can reach every point in [x_i−v_i T, x_i+v_i T]. A meeting point exists iff all these closed intervals have a common intersection. For intervals on a line, the complete intersection is [max_i(x_i−v_i T), min_i(x_i+v_i T)] whenever the left endpoint ≤ right endpoint. Checking only neighboring friends is not sufficient unless the global intersection condition follows.
+
+Consider starts 0, 9, 12 and speeds 2,1,1. At T=3, the first reachable interval [-6,6] and the last [9,15] do not intersect. At T=4, all intervals intersect exactly at 8 ([-8,8], [5,13], [8,16]). At T=5 a larger range is feasible. Equality of endpoints is feasible because the intervals include their boundaries. The minimal time is 4. The earliest meeting can occur at a noninteger coordinate or noninteger time; restricting search to integer seconds would give incorrect results on some inputs.
+@@ algorithms-01-bridge-2-s2
+### Binary search's invariant and precision
+The feasible predicate changes monotonically: increasing T only expands every interval, so if a meeting is possible at a time it remains possible later. The lecture chooses a large upper endpoint (about 10^9 for its positive-speed position bounds), then repeatedly decides whether the midpoint is feasible. If yes set hi=mid; otherwise set lo=mid. When an upper limit is chosen from constraints it must be proved feasible; for arbitrary variants with zero speeds or impossible inputs, check this explicitly. If everyone has the same position the exact answer is zero.
+
+```python
+def minimum_time(x,v):
+    lo, hi = 0.0, 1e9
+    for _ in range(100):
+        mid = (lo+hi)/2
+        left = max(p-w*mid for p,w in zip(x,v))
+        right = min(p+w*mid for p,w in zip(x,v))
+        if left <= right:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+```
+
+Assuming positive speeds and original constraints, initialization brackets the answer. Every bisection halves the mathematical interval width; a fixed 100 iterations is sufficient for common tolerances, with floating point eventually limiting precision. The input has n, the coordinates and speeds on three lines. Use a floating-point type such as double/long double in C++ and print sufficient decimal digits. Complexity O(n log(initial range/tolerance)) time and O(1) additional state, apart from inputs. The method of answering a yes/no feasibility question is often easier than deriving a closed-form optimum.
+@@ algorithms-01-bridge-3-s1
+### Magic Ship: winds and the captain
+The Codeforces problem starts from integer coordinates (x1,y1), asks for the first day on which (x2,y2) can be reached, and supplies a periodic weather string of length n. Each day has a wind instruction U/D/L/R giving a unit shift. The captain can add one unit-cardinal direction of their choice or remain still. The net displacement is the vector sum of wind and control, and the captain can cancel the wind, advance up to two units in one direction if aligned, or steer diagonally by combining perpendicular directions. The order of adding two vectors on that day does not change the endpoint.
+
+For a repeating upward wind, if the target lies strictly below the initial position, the captain can cancel upward movement at best and cannot make net southward progress; some inputs are impossible. If the wind is R,L in alternating days, its net effect over each two-day cycle is zero, so the captain can eventually advance in any direction. Do not simulate one day at a time: a short weather string can lead to a huge answer. Treat periodic wind as an analytically computable displacement and use reachability of the captain's own steps.
+@@ algorithms-01-bridge-3-s2
+### Feasibility, monotonicity and a rigorous cap
+For d elapsed days, decompose d=q n+r, where q counts complete weather cycles and r the prefix of the next cycle. Let W=(wx,wy) be the net wind over one cycle and P[r] its prefix displacement. If the captain never intervened, the ship would reach S=(x1,y1)+qW+P[r]. Independently, across d days the captain can supply any integer displacement with Manhattan norm at most d (cardinal steps plus waits). Thus d is feasible iff |x2−Sx|+|y2−Sy|≤d. This includes waiting or cancellation, and any feasible arrival can be maintained on all subsequent days by choosing the command opposite that day's wind. Therefore checking existence after d days is monotone.
+
+The lecture derives a finite bound using the initial Manhattan distance D and weather-cycle length n. If a destination is attainable, some cycle must make progress in Manhattan distance; at least one unit of improvement per complete cycle can be selected while total distance remains positive, or the target can be reached within a final cycle. An equivalent bound uses the wind displacement W: if |W|₁<n, each full cycle gives at least n−|W|₁≥1 units of freedom beyond the wind, so D complete cycles suffice. If |W|₁=n, all wind steps are along compatible signs with no cancellations. A destination reachable under that wind must lie within the growing reachable diamond. By q=D full cycles, each component qW whose wind component is nonzero has magnitude at least D, so its sign relative to the target has stabilized. At subsequent cycle boundaries the left side |target−start−qW|₁ has slope |W|₁=n, exactly matching the available qn control budget. Because feasibility is monotone, if it ever holds then it already holds at q=D. D=0 is immediate. The lecture's coordinate bound gives D≤2×10^9 and n≤10^5, so D n≤2×10^14; it uses 10^15 as a convenient generous bound. For generalized constraints recompute the upper bound and check feasibility before binary search.
+@@ algorithms-01-bridge-3-s3
+### Prefix-sum implementation and overflow
+```python
+def magic_ship(x1,y1,x2,y2,s):
+    vectors = {'U':(0,1),'D':(0,-1),'L':(-1,0),'R':(1,0)}
+    p = [(0,0)]
+    for ch in s:
+        dx,dy = vectors[ch]
+        p.append((p[-1][0]+dx,p[-1][1]+dy))
+    n = len(s)
+    wx,wy = p[-1]
+    def feasible(d):
+        q,r = divmod(d,n)
+        x = x1 + q*wx + p[r][0]
+        y = y1 + q*wy + p[r][1]
+        return abs(x2-x)+abs(y2-y) <= d
+    lo, hi = 0, 10**15
+    if not feasible(hi):
+        return -1
+    while lo < hi:
+        m = lo+(hi-lo)//2
+        if feasible(m): hi=m
+        else: lo=m+1
+    return lo
+```
+
+Prefix sums take O(n) time and memory; each feasibility probe takes O(1) and the binary search requires O(log 10^15) probes. C++ needs 64-bit coordinates, offsets, products and distances (promote before multiplying); compute midpoint as lo+(hi−lo)/2. Input is source coordinates, target coordinates, n and the weather string; output the first day or −1. Validate zero-distance start (answer 0), favorable one-direction wind, impossible opposite wind, cycles with zero net motion, and a target attainable only partway through a cycle. A small exhaustive reachable-set simulator can compare the first few days to the formula without implementing the full contest code from scratch.
