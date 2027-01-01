@@ -446,7 +446,7 @@ Placement seeks a feasible destination with headroom, perhaps swapping or moving
 
 ?? A VM migrates for 30 seconds, pauses for 200 ms and its client retries one request. What should be validated besides downtime?
 !! Migration-time latency, error and retry behavior; no duplicate side effects, lost writes or split-brain; correct networking and destination state; source cleanup and resource accounting.
-@@ edge-01-ch1|-|Cloud as a centralized service model and its evolution
+@@ edge-01-ch1|1-1|Cloud as a centralized service model and its evolution
 Cloud data centers aggregate computation, storage and networking into large pools, with automation and service interfaces exposing resources to users. Earlier computing models include central mainframes, client/server systems, networked PCs, clusters, grids and utility services. Cloud adds the ability to provision, share, measure and release resources at scale. NIST's definition emphasizes on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.
 
 These characteristics explain cloud computing's usefulness for distributed applications, but they do not dictate where every calculation takes place. A network-delivered service can be implemented in a large regional data center, in several regions or close to the user. Centralization offers excellent opportunity for shared capacity and operations, while geographical distribution creates decisions around latency, bandwidth, replication, privacy and fault isolation.
@@ -460,9 +460,11 @@ sensor -> site gateway -> network/WAN -> regional data center
 
 An edge/cloud split retains centralized capacity for work that benefits from it and places time-sensitive or locality-sensitive processing nearer to the user or source. The goal is appropriate placement, not declaring one model universally superior.
 
+**Lecture-specific context (00:00–06:00).** The introduction describes the transition from older distributed systems through scalable Internet computing, emphasizes variable workloads and large datasets, and connects virtualization to service delivery. Examples of cloud providers and services include EC2 compute, S3 object storage and EBS block storage. The point is not to memorize old market-share forecasts; understand why standardized network access, cheaper technology and variable demand made on-demand infrastructure practical. The historical forecasts in the recording are examples from that period, not current market values.
+
 ?? Is edge computing an alternative that makes centralized cloud obsolete?
 !! No. Edge and cloud are complementary. Place work by latency, bandwidth, data locality, reliability, compute capacity and operations. Global aggregation, training and large shared services often remain centralized.
-@@ edge-01-ch1|-|Data center infrastructure, PUE and economies of scale
+@@ edge-01-ch1|2-2|Data center infrastructure, PUE and economies of scale
 A data center's capacity comprises servers, memory, local and remote storage, interconnects, networking, power distribution, cooling and management systems. Racks and network switches enable many machines to cooperate. Data-center architects plan utilization, redundancy and safety margins. Resource pooling smooths some workload variability because independent customers do not necessarily peak simultaneously; correlated bursts still matter.
 
 A facility consumes energy for IT hardware and overhead such as cooling and electrical conversion. **Power usage effectiveness (PUE)** is total facility energy divided by IT equipment energy over a comparable time interval. A PUE of 1.4 means 1.4 units of facility energy per unit consumed by IT hardware. The theoretical minimum is 1. This is a facility metric, not a workload-specific energy-per-result metric. Distributed devices may have small facilities but weaker utilization, less efficient cooling or large idle energy.
@@ -471,9 +473,11 @@ Suppose a centralized pool consumes 100 kWh of IT energy and 140 kWh facility en
 
 **Resource exercise:** a central pool handles demand arriving in bursts because unused capacity can be assigned to other services. An edge node at a remote factory may have to remain powered all day even if its critical workload occurs twice. This is where meeting deadlines can outweigh simple utilization economics.
 
+**Lecture-specific context (06:00–27:40).** Virtualization inserts a virtual-machine monitor or hypervisor between physical resources and guest execution. A VM includes its own guest OS and applications; each VM sees an abstraction of CPU, memory, storage and devices. Examples of the benefits are creating clean OS instances for software testing, backup/suspend/resume, consolidating underutilized systems, debugging and retaining legacy software. Distinguish a single-site data center's rack/network/storage/front-end components from a geographically distributed cloud's interconnections and site-level scheduling. The lecture also contrasts distributed computing (autonomous computers cooperating over networks), utility computing (a metered service/business model) and cloud computing (a large-scale resource/service model). Water usage effectiveness (WUE) is water consumption divided by relevant IT energy, usually expressed in litres per kWh; like PUE, system boundary and measurement window matter. The recording's examples of provider server counts and facility designs are historical illustrations.
+
 ?? Facility uses 240 kWh and servers use 160 kWh. Calculate PUE and interpret the result.
 !! 240/160=1.5. For every unit of IT energy, the facility uses 0.5 extra units on average. It is not necessarily the most energy-efficient location per completed task.
-@@ edge-01-ch1|-|Data-intensive computing, data movement and service foundations
+@@ edge-01-ch1|3-3|Data-intensive computing, data movement and service foundations
 Cloud abstracts infrastructure and runtime services. IaaS provides virtual machines, storage and networking; PaaS provides application environments; SaaS delivers applications. Service abstraction is independent of deployment location. A small edge cluster might expose virtualized resources similarly while running a limited subset of central cloud services.
 
 Large applications differ in compute intensity and data intensity. Compute-intensive workloads execute many CPU/GPU operations per unit of input. Data-intensive workloads must store, scan, transfer, partition and aggregate substantial data. A workload can be both. The key question is whether moving data to the compute platform is more expensive than moving processing to the data source.
@@ -482,9 +486,11 @@ Large applications differ in compute intensity and data intensity. Compute-inten
 
 The centralized side still matters: consistent cross-site aggregation, global model training, fleet management, longer retention, authenticated dashboards and coordinated incident review. Local events should have stable identifiers and timestamps, so delayed data can be reconciled without accidentally counting duplicates.
 
+**Lecture-specific context (27:40–38:48).** Hardware as a service can expose physical machines; IaaS exposes flexible compute and storage infrastructure; PaaS supplies a platform with environments and tools; SaaS presents the completed application. Data-intensive cloud work differs from computation-intensive high-performance computing: a parallel CPU algorithm does not automatically overcome disk/network bottlenecks. MapReduce is a large-scale processing model, Hadoop an implementation ecosystem, and Pig/Hive higher-level processing interfaces; NoSQL covers multiple distinct data models. The recording contrasts public and private clouds with an illustrative storage and compute break-even calculation: if monthly rent is R and the cost of buying is K plus monthly overhead O, renting is cheaper for durations M where M×R is less than K+M×O. If R is greater than O, the crossover is K/(R−O); otherwise this simplified model has no positive crossover. The lecturer's illustrative values imply about 5.55 months for storage and about 12 months for the combined scenario; don't treat those old prices as modern estimates.
+
 ?? If bandwidth is plentiful, is moving every camera frame to a cloud always sensible?
 !! Not necessarily. Deadline, propagation latency, cost, privacy, connectivity, centralized processing capacity and retention requirements can still favor local filtering.
-@@ edge-01-ch2|-|Latency components, throughput and round-trip time
+@@ edge-01-ch2|1-1|Latency components, throughput and round-trip time
 Latency is elapsed time for an operation. Throughput is work or data completed per unit time. RTT is round-trip time for request/probe and response; one-way delays may differ. A user-observed interaction comprises sensing/capture, serialization, transport, protocol setup, queue waiting, processing and response delivery or actuation. High bandwidth does not eliminate propagation time or round trips.
 
 A useful approximate budget is `T = Tcapture + Tencode + Tnetwork + Tqueue + Tcompute + Tactuate`. Do not double count transport: if Tnetwork is a measured full RTT, separate one-way propagation should not be added unless it is a distinct portion of the path. Latency budgets depend on whether the system must receive a return response. For communication over fiber, signal propagation is finite (roughly 200,000 km/s as an order-of-magnitude estimate), so 2,000 km of path yields about 10 ms one-way minimum before routing, queue and protocol delays.
@@ -493,9 +499,11 @@ A 40 ms deadline and a 75 ms measured WAN RTT cannot be met by a synchronous clo
 
 **Example:** local path capture 3 ms, network 6 ms, queue 2 ms, compute 15 ms, actuation 5 ms → 31 ms. Cloud path same capture/actuation, network 70 ms, queue 3 ms, compute 5 ms → 86 ms. Both have possible variance. Evaluate p95/p99 and deadline miss fraction.
 
+**Lecture-specific context (00:00–07:36).** The instructor begins with a picture of the modern centralized cloud. Key characteristics include moving beyond a virtual-machine-only model, adding content delivery networks to object storage, making network configuration programmable and increasing availability. These developments do not remove the physical round-trip delay imposed by a remote service. The subsequent sections trace the evolution beyond infrastructure-as-a-service: the cloud provides inexpensive compute, storage and application platforms over a network, but proximity-sensitive applications require a different placement decision.
+
 ?? Which metric better answers whether a system reliably meets a 40 ms deadline: mean response time 25 ms or p99 response time 65 ms?
 !! p99 and the actual deadline miss fraction matter. A 25 ms mean can conceal a long tail, while p99=65 ms shows some requests exceed 40 ms.
-@@ edge-01-ch2|-|Centralized cloud limitations: access, bandwidth and disruption
+@@ edge-01-ch2|2-2|Centralized cloud limitations: access, bandwidth and disruption
 Cloud's network dependency has multiple forms: distance and propagation, queueing and congested links, last-mile variability, DNS/connection establishment, unreliable connectivity, and capacity or failure at a remote service. A remote cloud may be highly available while a particular site is unable to reach it. A local edge system can preserve some service when WAN fails, but its own hardware and local network may still fail.
 
 Bandwidth is a maximum rate; actual goodput is useful delivered payload per unit time after overhead, contention, retransmissions and other flows. A data source generating more than link capacity produces growing backlog. Suppose a gateway creates 10 MB/s but uploads 6 MB/s. Backlog increases 4 MB/s, so a 2,000 MB spool fills in 500 seconds from empty. A bounded buffer requires explicit priority/retention/compaction or dropping policy.
@@ -504,9 +512,11 @@ One-size-fits-all placement also fails for privacy or legal requirements; transm
 
 **Failure thought experiment:** a gateway loses WAN for 45 minutes. It must continue crucial local processing and store selected events. On reconnection, backlog must not saturate the WAN or cause duplicate events. Use stable event identity, durable queues, bounded backoff and freshness indicators, and define which operations can proceed offline.
 
+**Lecture-specific context (07:36–23:15).** Virtual machines originally resembled remote servers in client/server architecture. Containers package processes and dependencies rather than recreating an entire guest OS per workload; container orchestration can allocate and recover workloads. CDNs cache/replicate content at points of presence; a CDN cache serves frequently accessed static data but does not necessarily run arbitrary near-source analytics. Programmable networks use software-defined networking to separate policy/control from forwarding. A service mesh applies traffic management and security to communication among services; it is not the same as SDN. The lecture traces waves of cloud innovation into IoT PaaS: inexpensive sensors generate continuous data, and cloud ingestion, storage and analytics make it actionable.
+
 ?? A device receives 1 MB/min and has 30 MB of free durable space. Upload stops for 40 minutes. What is the central design problem?
 !! 40 MB arrives, exceeding capacity by 10 MB. Define a bounded policy (compaction, priority, drop with counters, or local safe behavior) and notify operators. Do not silently assume infinite storage.
-@@ edge-01-ch2|-|Latency-sensitive applications and selecting appropriate deployment
+@@ edge-01-ch2|3-3|Latency-sensitive applications and selecting appropriate deployment
 Applications have different deadline and correctness requirements. Video streaming, gaming or interactive interfaces care about responsiveness and jitter. Industrial monitoring may alert within a defined time window. Augmented reality often needs processing close enough to reduce perceived response delays. Vehicle and safety-critical systems have additional physical safety requirements, verification and fail-safe local mechanisms; cloud/edge architecture alone does not establish that a safety system is safe.
 
 A best-effort analytics report can tolerate delay and often fits centralized storage and processing. A critical local control loop should not depend on remote connectivity when it cannot tolerate outage. The design may combine local inference/alert routines, nearby aggregation, central training and a human-facing dashboard. Separate control-plane model rollout and management from local data-plane execution.
@@ -515,9 +525,11 @@ A best-effort analytics report can tolerate delay and often fits centralized sto
 
 Example: alert computation takes 12 ms at edge, 4 ms centrally. If local network+overhead is 6 ms and cloud RTT+overhead 90 ms, edge nominal time 18 ms vs cloud 94 ms. If the edge node becomes saturated and waits 100 ms, it also misses a 40 ms deadline. Add headroom, priority, admission control or a fallback—not only faster network.
 
+**Lecture-specific context (23:15–40:00).** IoT platforms can collect and analyze data centrally, but per-event WAN exchange is unsuitable for some deadlines. Edge enables data processing near sensors with locally available hardware, and the subsequent wave is edge intelligence: training can remain in a central GPU cluster while inference executes close to where observations occur. The lecturer illustrates roadside vehicle identification and toll processing in places with weak connectivity, as well as high-volume sensor/device data. Data that cannot be transferred, stored or analyzed within its useful lifetime is not made valuable merely by collecting more of it. Edge-specific requirements include bandwidth cost, network continuity, privacy/security and processing time. Keep inference, training and data retention as separate engineering choices.
+
 ?? A cloud model is more accurate and four times faster computationally, but its WAN latency exceeds a critical deadline. Should it always be used?
 !! No. Assess accuracy versus end-to-end deadline and safety requirements. Central model training or a fallback can complement a smaller local model; verifiable safety and reliability constraints dominate.
-@@ edge-01-ch2|-|Edge data centers and the location hierarchy
+@@ edge-01-ch2|4-4|Edge data centers and the location hierarchy
 An edge data center is a comparatively proximate facility offering compute, networking and storage near end users, sites or access networks. It can be a small regional point of presence, on-premises cluster or application-specific gateway. It is not defined solely by physical size; logical proximity, connectivity and the services exposed matter. A node on a local network may be closer in RTT than a physically nearby but poorly routed regional endpoint.
 
 ```text
@@ -532,9 +544,11 @@ A hierarchy can reduce WAN volume, enable fast response and pool capacity across
 
 **Engineering task:** a retail site must continue transaction capture if disconnected, but centralized inventory may become stale. Design an offline record, reconciliation, global uniqueness, consistency resolution and visibility of stale information. Define what actions requiring authoritative central state should be blocked or deferred when disconnected.
 
+**Lecture-specific context (40:00–54:37).** The recording discusses a transition from traditional centralized IP networks to smaller facilities across the access network, retaining connections to a centralized core. Four recurring benefits are quicker response, reduced backbone bandwidth use, lower data-transport cost and reduced exposure of sensitive information. The example latency ladder distinguishes nearby access/base-station processing, regional data centers and faraway cloud data centers; numerical delays are illustrative only, not universal guarantees. An edge data center offers selected compute, storage and networking close to demand; processing data there avoids repeatedly traversing the long path to a core. A CDN is a related infrastructure pattern but chiefly caches content; general-purpose edge computing includes executable workloads.
+
 ?? Is an edge site automatically more available than cloud for every user?
 !! No. Its local path may survive WAN loss, but the site's own power, network and compute may be less redundant. Availability depends on failure domains, workload and fallback behavior.
-@@ edge-01-ch3|-|What edge computing means and where computation occurs
+@@ edge-01-ch3|1-1|What edge computing means and where computation occurs
 Edge computing places selected computation or storage nearer the data source or consumer than a centralized cloud. It includes processing on a capable device, near a cluster of devices on a gateway, or a nearby infrastructure node. Proximity reduces transfer time and may reduce raw-data movement. Edge does not imply that all processing occurs directly on a sensor, nor that cloud is absent.
 
 IoT describes connected physical devices and their data/services; edge describes computation placement. IoT can upload everything to a cloud, while an edge service can cache web content or run application logic for ordinary clients. Fog computing often emphasizes a distributed intermediate layer between endpoints and central facilities; cloudlet and network-access edge are more specific examples of proximate compute. Definitions overlap in literature, so be explicit about the physical and administrative topology.
@@ -551,9 +565,11 @@ Camera / sensor or mobile client
 
 Work split is driven by deadlines, privacy, power, compute intensity, availability, and operational cost. Model versions can be produced centrally and executed locally. Logs and monitoring must cross the same failure boundaries as the service, or operators may not know whether a disconnected device is healthy.
 
+**Lecture-specific context (00:00–19:00).** The lecture describes cloud → IoT → edge → edge ML and emphasizes that moving infrastructure closer turns a formerly centralized service into a genuinely distributed platform. The edge may mimic the public cloud's local data ingestion, compute, storage, networking, IoT device management and inference capabilities; functionality need not be identical in scale. The healthcare example concerns a hospital keeping identifying data within its premises while selectively sending permissible de-identified or aggregated records to remote services. Data sovereignty is about where and under which jurisdiction data is governed and processed, not just an IP network boundary. Distance examples in the lecture are illustrative.
+
 ?? Is a sensor that transmits every raw sample to a central cloud necessarily doing edge computing?
 !! No. It is an IoT source; the question is whether meaningful processing/storage is performed locally or in nearby infrastructure rather than exclusively centrally.
-@@ edge-01-ch3|-|Ingest, local processing, communication and data reduction
+@@ edge-01-ch3|2-2|Ingest, local processing, communication and data reduction
 An edge application pipeline begins with acquisition and validation: read sensor values, attach stable identifiers/timestamps, check bounds, detect missing/duplicate samples, and normalize units. Local processing may filter noise, aggregate a window, detect anomalies or perform inference. The resulting event is transmitted to another tier; central services enrich, retain or compare results across devices.
 
 Data reduction can aggregate, compress, downsample or transmit selectively. It reduces traffic and exposure but can discard information needed for future analysis. A useful design defines what raw data is retained locally, for how long, who can retrieve it, which conditions trigger clip/raw upload, and what counts as an event. Distinguish lossless compression from semantic filtering.
@@ -562,9 +578,11 @@ Data reduction can aggregate, compress, downsample or transmit selectively. It r
 
 Reliability requires persistent event IDs and delivery semantics. If a queue retries after timeout, the central consumer may receive duplicates. A receiver can deduplicate by event ID and retain an appropriate deduplication window; failure handling must also address out-of-order arrival and corrupt payloads.
 
+**Lecture-specific context (19:00–29:40): edge building blocks.** A representative stack contains a high-throughput ingestion endpoint such as Kafka; an M2M message broker like MQTT; object storage for unstructured images/audio; NoSQL or time-series storage for structured event values; stream processing for continuous transforms/complex-event detection; event-driven functions for lightweight business logic; and deployed ML models for classification or predictions. Containers provide an execution environment, and distributed compute can be necessary at higher edge tiers. These capabilities are complementary: MQTT is a messaging protocol, Kafka an event-stream platform, and a stream processor consumes and transforms data; none replaces storage or inference. For example, sensor measurements can be received, unit-converted, windowed into summaries and checked against anomaly thresholds, then persisted and forwarded according to retention policy.
+
 ?? Why can transmitting only averages conceal important anomalies?
 !! High and low transient values can cancel in averages. Include relevant distribution, extremes, threshold events or selected raw data according to the detection requirement.
-@@ edge-01-ch3|-|Resource constraints, placement and local reliability
+@@ edge-01-ch3|3-3|Resource constraints, placement and local reliability
 Edge resources are often constrained by memory, CPU/GPU, power, battery, thermal conditions, disk and network. A large model that works efficiently on a data-center accelerator may overwhelm a local device. Optimize work using bounded queues and memory, batching where deadlines permit, efficient runtime, model compression or selective offload. Performance must be measured under real conditions (thermal throttling, concurrent workloads and link variation).
 
 Work may be split: a local lightweight algorithm decides whether an event is time-sensitive, while the central service performs deeper analysis. A local subsystem needs defined behavior when the cloud is unavailable. Cache validated configuration with an expiry policy; maintain authenticated local operations as permitted; cap persistent spool size; recover safely after restarts.
@@ -573,9 +591,11 @@ Work may be split: a local lightweight algorithm decides whether an event is tim
 
 Security includes boot integrity, physical device access, patching, signed updates, certificates, secret storage and authorization. Each edge node processes local data and is part of a distributed trust boundary; location alone does not make it secure.
 
+**Lecture-specific context (29:40–36:12): logical three-tier architecture.** The recorded diagram is not the traditional web/presentation–application–database architecture. Its first tier is the data origin (IoT and non-IoT sources, including cameras and client interactions). The intelligence tier spans cloud and edge: it trains and improves models, and runs inference where needed. The actionable-insight tier makes predictions useful by generating alerts, presenting dashboards or initiating local decisions. These are logical responsibilities, not rigid physical placements. For example, training centrally and interpreting an industrial vibration model near the factory preserves local responsiveness while a dashboard and model lifecycle are managed elsewhere.
+
 ?? A device has no spare disk; outage buffering fills available space. Why is unlimited retry dangerous?
 !! It can exhaust storage, memory or CPU and interfere with critical local work. Cap buffers, define priority and backoff, expose loss/freshness, and test recovery.
-@@ edge-01-ch4|-|Thick, thin and micro-edge: degrees of local computation
+@@ edge-01-ch4|1-1|Thick, thin and micro-edge: degrees of local computation
 Thick-edge architectures execute substantial computation, storage and decision-making locally or in a nearby edge platform. Thin-edge architectures delegate more work to remote infrastructure; the local device performs minimal collection, presentation or gateway functions. A micro-edge refers to small, highly proximate resource constraints; terminology may vary across authors and deployments. Treat these as design patterns rather than a universal fixed classification.
 
 Thick edge can operate through WAN interruptions, reduce traffic and make local responses faster, but requires more capable hardware, distributed updates, security and monitoring. Thin edge can use shared central resources efficiently and simplify some local management but increases network dependence. A hybrid solution can shift work according to capacity, connectivity and workload.
@@ -584,18 +604,22 @@ Thick edge can operate through WAN interruptions, reduce traffic and make local 
 
 A useful comparison is not merely local versus remote; ask who owns and operates the node, what availability guarantees it offers, how data is retained, and how software/configuration reach it.
 
+**Lecture-specific context (00:00–32:00).** The instructor motivates edge paradigms via latency-sensitive applications, massive generated data, privacy, connectivity, compute constraints and service quality. Edge intelligence selects resources based on workload constraints and SLAs. Thick edge is a proximate data-center-like resource with more substantial compute and storage; thin edge may use intermediate gateways or small nodes; micro-edge is the device or embedded board nearest the sensor/actuator. The distance and millisecond ranges presented in the lecture are pedagogical ranges, rather than fixed industry definitions. Architecture variants include edge-only operation, a nearby edge combined with cloud, and collaboration among several edge sites. Compare moving a job to a nearby resource with splitting jobs between local and cloud environments: placement decisions require knowing the end-to-end workload, not just the device type.
+
 ?? A gateway performs local anomaly detection and produces alerts without WAN, while cloud trains updated analytics models. Is this compatible with a thick-edge pattern?
 !! Yes. Substantial local processing and offline behavior are thick-edge characteristics; central training/management can still be used.
-@@ edge-01-ch4|-|Cloudlets, fog, mobile/multi-access edge and related paradigms
+@@ edge-01-ch4|2-2|Cloudlets, fog, mobile/multi-access edge and related paradigms
 A cloudlet is a resource-rich small computing facility near mobile clients; it can enable offload of computationally expensive work while reducing access delay. Multi-access edge computing (MEC) places service capabilities near network access infrastructure and may exploit proximity to radio/network services. Fog computing emphasizes a hierarchy of distributed computation, storage and networking between endpoints and cloud. The patterns overlap in placement, but differ in assumptions about operator integration, physical locations and service management.
 
 A CDN caches content at distributed points to reduce retrieval distance and central load; this is a common example of bringing data closer to consumers. Edge applications go beyond caching by executing computation. Peer-to-peer data exchange, distributed cache, gateways, and local clusters can support separate roles. Network functions can be virtualized at the edge, but network-function virtualization and edge application placement are distinct decisions.
 
 **Placement sketch:** mobile phone requests AR inference; a nearby access edge computes features; region-wide cloud stores model and analytics. If the phone roams to a different cell/site, session state may need to move or be available at the new site. Test handoff, identity, session continuity, latency and stale state; proximity changes as the user moves.
 
+**Lecture-specific context (32:00–43:20).** Cloudlets are small proximity-oriented cloud infrastructure, sometimes connected to enterprise-cloud facilities, providing resources to nearby mobile clients. A cloudlet can process data locally and reduce the traffic forwarded to a central service. Fog computing extends computation/storage/connectivity across a distributed intermediate hierarchy; mobile edge computing, now commonly expanded as multi-access edge computing (MEC), places services near access networks. The lecture notes overlap between terms and lack of a single standard definition. Compare cloud, fog and edge along distance/topology, resources, service delivery, energy, latency, geographical distribution and support for mobility. Do not assume fog and edge are mutually exclusive or that physical distance alone decides service quality.
+
 ?? Why is a cloudlet not necessarily identical to MEC?
 !! They overlap as nearby compute; MEC emphasizes service deployment near network access/operator infrastructure, while a cloudlet describes proximate resource-rich compute without requiring the same network/operator role.
-@@ edge-01-ch4|-|Control plane, data plane, orchestration and fleet management
+@@ edge-01-ch4|3-3|Control plane, data plane, orchestration and fleet management
 The data plane carries workload data and executes service requests; the control plane determines placement, versions, policy, access and configuration. For a sensor fleet, data-plane operations process live measurements and create events. The control plane deploys application/model versions, manages registration, identity, telemetry, scheduler policies and updates. Control-plane outage should not automatically stop a safely configured local workload; define which functions can continue, expiry and safe state.
 
 Edge orchestration faces heterogeneous hardware, geographic distribution, intermittent connectivity, constraints and version skew. A production deployment uses capability inventories, desired state, staged rollout, health checks and rollback. A disconnected device may miss updates; on reconnection it should reconcile rather than blindly replay every prior command. Track actual versions and state per device.
@@ -604,9 +628,11 @@ Edge orchestration faces heterogeneous hardware, geographic distribution, interm
 
 Security policy and identity are part of control-plane design. A compromise of a deployment service can influence many nodes. Use least privilege, signed updates, logs and tested recovery. Centralized fleet control may be an operational single point of failure; local data-plane operation should have deliberate behavior under control plane loss.
 
+**Lecture-specific context (43:20–60:00): collaborative offloading and architecture.** Standalone local execution is constrained by CPU, battery, cost and thermal limits; remote cloud can supply more capacity but WAN transfer and load affect deadlines. The lecture's edge/cloud scheduler considers local edge, cooperating edge nodes and cloud when assigning incoming applications. A controller/orchestrator collects application requirements and infrastructure measurements, monitors state, plans placements and can synchronize with central management. Typical components are an application manager, infrastructure manager, monitoring and a planner. Examples of latency-sensitive domains include industrial automation, connected vehicles, healthcare and AR/VR. Distinguish a service-level priority from a hard deadline: prioritization improves resource sharing but does not prove deadline satisfaction.
+
 ?? Why does a dashboard that says "deployment requested" not prove all edge nodes run version v2?
 !! Request acceptance is desired state, not observed state. Devices may be disconnected or failed; validate reported version, health, integrity and reconciliation after reconnect.
-@@ edge-01-ch4|-|Quantitative placement, deadline budgets and evaluation
+@@ edge-01-ch4|4-4|Quantitative placement, deadline budgets and evaluation
 Placement compares end-to-end service performance and cost. For alternatives compute nominal totals, identify hard constraints, then measure distributions and failure modes. Define an objective such as minimizing cost or energy subject to deadline miss rate, privacy, offline requirements and capacity. Avoid treating all objectives as interchangeable; a hard deadline cannot be traded for small cost savings without changing requirements.
 
 | Component | Local edge | Central cloud |
@@ -621,6 +647,8 @@ For a 50 ms deadline local meets the nominal budget, cloud does not. With local 
 **Engineering experiment:** compare p50, p95, p99, deadline misses, throughput, CPU/memory and data transferred for local versus remote processing. Test under steady workload, correlated burst, WAN disruption, saturated local node and recovery. Use safe synthetic workloads. Document local operation during loss and how central data reconcile later.
 
 Placement may change over time. For low-priority batch inference offload when network is healthy; for deadline-critical behavior preserve a local path. If the local path cannot meet required safety constraints, switch to a defined safe response rather than assuming remote assistance will always be available.
+
+**Lecture-specific context (60:00–1:14:05): latency models.** For local edge execution, the end-to-end service time can be expressed as upload time from device to edge + compute/queue time at the edge + result download time. If a nearby edge executes the task, add transfer from local to neighboring edge, its queue/compute time, and return transfer. For central cloud execution, add the device-to-edge and edge-to-cloud transfers, cloud execution and both return legs. For mixed placements, calculate the actual dependency graph rather than summing parallel computations twice; a serial chain accumulates all communication and execution stages, while independent branches can overlap. Communication latency differs with input size, result size, bandwidth, congestion and propagation. Select the eligible placement with acceptable latency and resource utilization, subject to precedence, reliability and privacy constraints. The recording contains the lecturer's mathematical notation; use the video for exact formula symbols as automatic captions can mis-transcribe variables.
 
 ?? Edge compute 25 ms, network 7 ms, queue 8 ms, other 6 ms, deadline 45 ms. Is the nominal budget met? What next?
 !! Total=46 ms, misses by 1 ms before variability. Reevaluate processing/queue, reserve margin, measure tail latency and ensure any fallback respects the actual requirements.

@@ -1,0 +1,1099 @@
+YouTube transcript
+Video ID: Ph3j_dNvAlA
+Language: en
+Captions: auto-generated
+
+[0:10] [Music]
+[0:13] cloud computing and its limitations to
+[0:16] support low latency and roundtrip time
+[0:19] RT I am Dr Raji Mishra working as
+[0:22] professor at the department of computer
+[0:24] science engineering Indian Institute of
+[0:26] Technology
+[0:28] Patna
+[0:33] contents on this completion of the
+[0:37] session you will get to know the
+[0:39] following
+[0:41] details that is you will be introduced
+[0:44] to the understanding of today's Cloud
+[0:48] scenario
+[0:50] then we will talk about different
+[0:53] objectives of cloud then current
+[0:56] limitations of traditional cloud
+[1:00] then why there is a need of edge
+[1:03] Computing we are going to reveal in this
+[1:06] part of the
+[1:11] lecture let us start
+[1:14] about talking or understanding the
+[1:17] current state of today's
+[1:19] Cloud so current state of today's Cloud
+[1:23] you can understand it as highly
+[1:26] centralized set of
+[1:28] resources what mean by this is
+[1:34] that the VMS of virtual
+[1:38] machines which is being offered by the
+[1:41] cloud is often being provided from the
+[1:45] remote data
+[1:46] centers which comprises of several
+[1:50] servers so the servers are at the remote
+[1:54] location often the centralized set of
+[1:58] servers are at one place and that is
+[2:00] called the data center and this
+[2:03] comprises of Highly centralized set of
+[2:05] resources such as the compute the
+[2:09] storage and so
+[2:12] on now this particular way of using or
+[2:19] using the compute with the help of
+[2:21] virtual
+[2:22] machines
+[2:24] was in emphasized
+[2:27] earlier about the cloud
+[2:30] Usage Now this particular way is now
+[2:35] moving away from virtual machines to the
+[2:38] today's world that is called container
+[2:41] so applications are now preferring
+[2:44] container rather than virtual
+[2:48] machines due to the modern way of
+[2:51] development of the
+[2:53] software another
+[2:55] important current state of cloud is that
+[2:58] storage is now complemented with content
+[3:02] delivery networks so what you mean by
+[3:05] content delivery network is that storage
+[3:07] that means when the storage is used from
+[3:10] the cloud as a
+[3:13] service then it is complemented with the
+[3:17] content delivery Network so that the
+[3:20] accessing or
+[3:22] retrieval system becomes quite fast
+[3:25] because it is complemented by content
+[3:27] delivery Networks
+[3:31] another thing which is very very
+[3:33] important to understand in today's cloud
+[3:35] is that network is often programmable so
+[3:40] the entire network stack is now
+[3:42] programmable what you mean by this is
+[3:45] that it can be used depending upon the
+[3:49] application how that application is
+[3:51] going to use the network that is called
+[3:54] intent can be given to the network and
+[3:58] network will serve in that way that is
+[4:01] called programmable that we will see in
+[4:04] today's Cloud the web and software as a
+[4:07] service is another important way of
+[4:11] development like you might have seen
+[4:14] that software as a service is is
+[4:17] a is the way by which you can or many
+[4:22] applications can run in this particular
+[4:26] way as a service from the cloud
+[4:28] providers so today's cloud is now moving
+[4:31] towards providing the service such as
+[4:34] software as a service and often through
+[4:36] the
+[4:38] web then
+[4:40] finally infrastructure as a service was
+[4:43] quite prevalent and still it is being
+[4:46] used because of the efficiency or
+[4:50] performance purposes of building the
+[4:53] applications using infrastructure as a
+[4:56] service another important state of
+[4:59] today's cloud is that it provides you
+[5:02] high availability of the
+[5:04] cloud and this is continuously improving
+[5:08] from the previous generations of the
+[5:10] cloud let us understand this in the
+[5:15] following
+[5:16] manner so the current what do you mean
+[5:19] by the highly
+[5:22] centralized set of resources in today's
+[5:25] cloud and how this set of resources are
+[5:27] to be brought to the client or the
+[5:31] customers from the cloud
+[5:33] providers so that uses the client server
+[5:36] architecture let us understand the
+[5:38] entire scenario and this will explain
+[5:42] you about what we mean by the highly
+[5:45] centralized set of resources in today's
+[5:48] Cloud so cloud computing started as all
+[5:52] about the virtual machines they were
+[5:54] running in the remote data
+[5:56] centers so take this kind of
+[6:00] example here so this is the cloud data
+[6:04] center let us
+[6:15] say and this cloud data center often
+[6:19] provides the virtual
+[6:25] machines to the clients
+[6:32] now to access this particular virtual
+[6:35] machine is meaning to say that this
+[6:38] particular data center or a highly
+[6:40] centralized set of resources is being
+[6:43] provided as a
+[6:46] service to the
+[6:49] clients or the
+[6:51] customers so this particular
+[6:53] model that customer becomes the
+[6:58] client
+[7:01] and the data center often becomes the
+[7:06] server in providing this highly
+[7:09] centralized set of resources to the
+[7:11] client this particular model is called a
+[7:14] client server
+[7:16] architecture so the cloud
+[7:20] computing is or how or the highly
+[7:23] centralized set of
+[7:25] resources is being provided in the form
+[7:27] of client server architecture that we
+[7:30] have explained through this particular
+[7:32] figure now let us start understanding
+[7:36] that the cloud computing is all about
+[7:39] the virtual machines in this particular
+[7:41] scenario that were running in a remote
+[7:43] data center or the storage also that we
+[7:46] have already seen in this particular way
+[7:49] this is the data center and inside this
+[7:53] uh it provides the virtual machines and
+[7:56] this virtual machine is mimics the
+[8:00] physical machine when you say physical
+[8:02] machine it means that virtual machine
+[8:05] has the CPU storage operating system
+[8:08] storage and everything and that is being
+[8:12] accessible by the client using client
+[8:14] server
+[8:16] architecture now this highly
+[8:19] centralized architecture
+[8:22] resembles a specific Paradigm of
+[8:25] computing that is called client server
+[8:27] Computing for example the remote data
+[8:30] center here becomes the server and this
+[8:33] particular server is often exposed by
+[8:37] the Amazon Microsoft Google IBM and many
+[8:41] other vendors often is the server in
+[8:45] client server architecture and the
+[8:47] machines from which you are connecting
+[8:50] to it that is the client machines they
+[8:53] are consuming the cloud resources
+[8:57] becomes the client
+[8:59] so here in this particular slide we have
+[9:04] explained you what we mean by the highly
+[9:07] centralized set of resources often
+[9:10] exposed by the companies like Amazon AWS
+[9:14] Microsoft aszure Google compute engine
+[9:17] by Google and IBM and many
+[9:20] others as the servers and the machines
+[9:25] from which the clients are or the
+[9:28] customers are connecting and consuming
+[9:30] these set of resources they become the
+[9:33] client in the client server architecture
+[9:36] of a highly centralized set of
+[9:41] resources now what do you mean by saying
+[9:43] that compute is going Beyond virtual
+[9:46] machines like in the previous slide we
+[9:48] have seen that the highly centralized
+[9:51] set of resources in the form of CPU
+[9:55] memory and so on is available
+[10:00] from the data center of the cloud
+[10:04] provider in the form of virtual machines
+[10:07] client can access using client server
+[10:11] architecture now this virtual machines
+[10:16] was introduced in the first generation
+[10:19] Cloud now this
+[10:21] particular using virtual machines
+[10:24] providing the resources or accessing the
+[10:26] highly centralized set of resources of
+[10:29] the cloud is now shifting in another way
+[10:34] that is called the
+[10:39] containers so uh the computer is going
+[10:42] beyond the virtual
+[10:43] machines and that you can see that where
+[10:46] you can programmatically launch a
+[10:49] virtual machine or you could SSH it to
+[10:52] take control of the virtual machines
+[10:54] install the software that means if you
+[10:56] are using the virtual machines in this
+[10:58] way
+[10:59] now there is a dramatic shift in
+[11:01] Computing compute where virtual machines
+[11:03] are slowly getting replaced by the
+[11:06] containers that is what I have explained
+[11:09] that in
+[11:12] the this virtual machines are being
+[11:15] replaced by the containers now
+[11:17] containers are being provided by the
+[11:20] cloud providers to the clients who are
+[11:23] writing new kind of applications using
+[11:26] container are more convenient that is
+[11:28] why the technology is changing from
+[11:30] virtual machines to the container and
+[11:32] that that's how this particular current
+[11:35] state of today's cloud is having the
+[11:37] compute going beyond the virtual
+[11:39] machines towards the
+[11:41] container now therefore today more and
+[11:44] more workloads are moving towards
+[11:46] container and not the virtual machines
+[11:50] now when we say that the storage is
+[11:51] complemented by content delivery
+[11:54] networks meaning to say that this is an
+[11:57] important Trend that almost most all the
+[11:59] public Cloud are giving the storage
+[12:04] offering now object storage is
+[12:07] complemented by content delivery Network
+[12:10] today so meaning to say that whenever
+[12:12] you put an object in a bucket or in a
+[12:15] container in a public cloud
+[12:17] storage and you can click a check box to
+[12:21] basically replicate and cast the data
+[12:23] across multiple Edge location but this
+[12:27] Edge is not the edge we are talking
+[12:28] about this is called content delivery
+[12:30] Network when it caches
+[12:33] frequently it caches the frequently
+[12:36] access content in a setup of pop or the
+[12:40] edge locations so meaning to say that
+[12:43] let us summarize this so when we say
+[12:46] that the storage is complemented by
+[12:50] content delivery Network meaning to say
+[12:52] that the Cloud public Cloud which are
+[12:55] offering the
+[12:57] storage as as a service so that means
+[13:01] the object storage now is being provided
+[13:05] or is complemented by content delivery
+[13:07] Network what do you mean by that is that
+[13:09] when you put an object in a bucket or in
+[13:12] a container of a public cloud
+[13:15] storage then what you will what you will
+[13:18] do that if you are using this content
+[13:22] delivery Network for retrieval then it
+[13:24] will replicate that object which is
+[13:29] being stored at several places and they
+[13:31] are called caching the data across
+[13:34] multiple locations and they are called
+[13:36] Edge
+[13:38] locations so this is quite different
+[13:41] than the edge Computing that is what it
+[13:43] says but replicating that object storage
+[13:48] at multiple
+[13:50] locations the content
+[13:52] delivery is cast and frequently accessed
+[13:56] content is pop at different location
+[14:00] they are called Edge locations and
+[14:01] therefore the retrieval becomes
+[14:17] faster
+[14:19] using the
+[14:22] caching add the edge
+[14:27] locations
+[14:36] now when we say that the network is
+[14:38] stack network is
+[14:40] programmable so let us understand this
+[14:43] notion finally the network has become
+[14:45] extremely programmable today if you look
+[14:47] at the Hybrid Cloud
+[14:49] multicloud how the network traffic is
+[14:53] getting routed how the load balancers
+[14:55] firewalls are working together to
+[14:57] realize this client server architecture
+[15:01] in a hybrid cloud multic cloud scenarios
+[15:03] so networking becomes important
+[15:07] but the network has to be Now intent
+[15:10] based based on what application
+[15:13] wants and a variety of network
+[15:15] components are therefore
+[15:18] configured and it is accessible through
+[15:20] apis and
+[15:22] programmability so the same capabilities
+[15:25] of software defined network is enabling
+[15:28] hybrid scenarios particularly when we
+[15:30] look at the combination of software
+[15:32] defined network with some of the
+[15:33] emerging Network
+[15:35] Technologies now this
+[15:37] mesh they are opening up additional
+[15:40] Avenues some of the very recent trends
+[15:43] like Google anthos IBM Cloud private and
+[15:47] some other container based hybrid Cloud
+[15:50] platforms are heavily relying on
+[15:52] programmable network is stack
+[15:54] combination of so programmable network
+[15:58] is stack tag is is
+[16:00] often a combination of software defined
+[16:03] Network and a service
+[16:07] mesh so this is the current state of the
+[16:09] cloud and these
+[16:11] Trends represents how the cloud is
+[16:14] currently being consumed and how it is
+[16:16] being delivered to the customer but the
+[16:18] cloud is going through a huge
+[16:20] transformation because of these kind of
+[16:23] Technologies called software defined
+[16:25] networks and the service mesh
+[16:32] now let us Trace
+[16:35] back that multiple waves of innovation
+[16:38] is happening in the cloud so today's
+[16:41] cloud is changing why so it's because of
+[16:47] this multiple waves of innovation in the
+[16:50] cloud and we are called as a iot
+[16:54] pass so let us understand this concept
+[16:57] of
+[16:59] multiple waves of innovation in the
+[17:01] cloud initially the cloud was all about
+[17:06] compute storage and network resources
+[17:09] globally available in the form of Highly
+[17:12] centralized set of
+[17:15] resources because the cloud made compute
+[17:18] and storage extremely cheap and
+[17:24] affordable a lot of industrial customers
+[17:26] and Enterprises they start
+[17:29] connecting the devices to the cloud so
+[17:32] therefore data that was not parished or
+[17:35] aggregated or acquired is now streamed
+[17:37] to the cloud because it is extremely
+[17:39] cheap to store the data in the
+[17:42] cloud so lots of companies and lots of
+[17:45] industrial environment started to take
+[17:48] advantage of the cloud by streaming the
+[17:50] data coming from the variety of sensors
+[17:52] and and the devices also use the cheaper
+[17:57] compute power to proc process those data
+[17:59] streams and make sense out of the raw
+[18:02] data
+[18:04] generated these sensors and devices that
+[18:07] were the next big shift in the cloud and
+[18:10] this
+[18:11] was
+[18:13] uh that was the next big
+[18:18] shift so let us see this
+[18:22] entire
+[18:26] discussion he uh with the help of so let
+[18:30] us say that these are the
+[18:34] sensors
+[18:35] and these
+[18:40] sensors they are deployed let us say
+[18:42] that in a smart City
+[18:51] environment so many sensors are sending
+[18:54] the
+[18:55] data and this particular data is
+[18:59] now pushed to the
+[19:07] cloud and lot of sensors are sending the
+[19:11] data why because Cloud provides a
+[19:15] cheap way to store the data in the cloud
+[19:19] therefore the
+[19:25] companies who are using the sensor
+[19:29] or an iot iot
+[19:36] sensors often use the cloud so cloud is
+[19:39] growing because of this particular iot
+[19:43] based applications so lots of companies
+[19:46] and lots of industrial environment they
+[19:50] are started taking the advantage of the
+[19:52] cloud by streaming the data coming out
+[19:55] from so this is called
+[19:57] streaming
+[19:59] streaming the
+[20:01] data coming out of these particular
+[20:03] sensors now what the cloud will do out
+[20:05] of this particular data not only it
+[20:08] provides the
+[20:09] cheaper way of storing but also when the
+[20:13] data comes to the cloud so it now has
+[20:18] the cheap computing power to process
+[20:20] these streams of data and this is called
+[20:24] data and Analysis which will make the
+[20:27] sense out of this particular data coming
+[20:29] out from
+[20:30] sensors and this is called an iot
+[20:40] pass so this iot pass led to the
+[20:49] growth and this is called one such wave
+[20:53] of
+[20:55] innovation in the in the cloud
+[21:00] and this is called iot
+[21:10] pass now let us see what are the
+[21:12] challenges are there for an iot
+[21:18] pass so if you look at different service
+[21:22] Cloud providers which provides this kind
+[21:26] of innovation of an i iot pass it is
+[21:29] called aure iot similarly Google also
+[21:32] joins this iot pass innovation in the
+[21:35] cloud and that is called Google cloud
+[21:37] iot and AWS
+[21:39] iot so these
+[21:42] all have essential the mechanism or the
+[21:47] platform to connect the devices and
+[21:49] store the data and process it in the in
+[21:51] the
+[21:52] cloud so that is what we have seen it's
+[21:54] called an iot pass so all the cloud
+[21:56] service provided the they have joined
+[21:59] this Innovation wave of
+[22:02] innovation but it was not sufficient or
+[22:05] it was not enough to address lot of
+[22:07] scenarios while the cloud enabled
+[22:10] capabilities like big data and the
+[22:14] iot now lots of customers were not ready
+[22:17] to move the data to the cloud that was
+[22:19] one challenge so we are talking about
+[22:22] the challenges in an iot pass so they
+[22:26] were not ready to move the data to the
+[22:28] to the cloud that was one of the
+[22:33] challenges this is the first challenge
+[22:35] the second one is that roundtrip time
+[22:37] from device to the cloud and back to the
+[22:39] device was too long and was increasing
+[22:41] that latency in a lot of mission
+[22:44] critical industrial applications take
+[22:47] this
+[22:47] example that if let us say you have the
+[22:50] industrial
+[22:52] sensors or an iot sensus
+[22:56] deployed in an let us say that
+[22:59] industrial
+[23:07] environment industry iot let us see that
+[23:11] so all of them would be sending the data
+[23:15] or streaming the data to the
+[23:23] cloud so they are sending the
+[23:26] data
+[23:28] and often This Cloud will do the
+[23:31] Computing and Returns the data
+[23:34] back this Andre sending the data doing
+[23:38] the computation or analysis in the cloud
+[23:40] and returning back the result is called
+[23:44] round trp time it requires the delay in
+[23:49] sending the data to the cloud doing the
+[23:52] computation and getting the results back
+[23:55] so this total time is called round trip
+[23:58] time and it becomes quite
+[24:01] substantial for iot
+[24:05] applications and this particular
+[24:08] substantial delay or latency is not
+[24:11] acceptable in some of the mission
+[24:12] crtical
+[24:15] applications so sending the data to the
+[24:17] cloud and waiting for the cloud to
+[24:19] process it and send the result back was
+[24:21] not feasible so
+[24:24] there had to be a mechanism where data
+[24:27] could be processed locally so without
+[24:29] sending to the cloud how the data can be
+[24:32] processed so whatever was processing
+[24:34] earlier in the cloud how that all can be
+[24:37] done without sending to the
+[24:39] cloud this entire processing can be done
+[24:42] close by locations not to the cloud that
+[24:46] is one such
+[24:48] requirement so how the
+[24:51] iot so that's how this iot pass led to
+[24:54] the edge
+[24:56] Computing and
+[24:58] today's every mainstream Enterprise iot
+[25:01] platform has a complimentary Edge
+[25:04] offering and Associated Edge offering
+[25:07] and more recently has been lot of focus
+[25:09] on the artificial
+[25:11] intelligence so if you understand that
+[25:14] the data which which these sensors are
+[25:17] sending to the cloud normally the cloud
+[25:19] is using AI or Artificial Intelligence
+[25:23] on this particular data and then sending
+[25:25] the results of an AI
+[25:28] back to the to the sensors or actuator
+[25:31] to the industrial
+[25:33] scenario so if you want to avoid sending
+[25:36] the data to the cloud that all
+[25:38] the all the functionality has to be
+[25:41] mimicked to a close by and this is
+[25:44] called an edge
+[25:49] Computing now there is a choice whether
+[25:52] to whether to go for the cloud computing
+[25:54] or the edge Computing if the
+[25:56] latency
+[26:01] sensitive
+[26:04] application where this round trip time
+[26:07] becomes very very important to reduce
+[26:11] and they are called latency sensitive
+[26:12] application there Comes The Edge
+[26:18] Computing now why this Edge Computing is
+[26:21] because earlier the cloud was used for
+[26:25] performing the artificial AI
+[26:28] ml that is why the iots or the data is
+[26:32] being sent to the cloud to perform the
+[26:34] AI and machine learning on the data so
+[26:37] today's cloud has become The Logical
+[26:41] destination for training and running the
+[26:44] AI model and machine learning model that
+[26:46] is why this particular
+[26:50] cloud is performing
+[26:54] Ai and ml
+[26:59] so data once the data is available then
+[27:02] it can use the data and perform the AI
+[27:04] nml
+[27:06] because the accelerators like GPU fpgs
+[27:10] have become quite cheaper and Powerful
+[27:13] to train very complex and sophisticated
+[27:16] machine learning and AI models so there
+[27:19] is another development that
+[27:21] now instead of sending it to the cloud
+[27:24] can instead use uh ACC generators called
+[27:28] gpus and
+[27:30] fpgs and there you can perform the
+[27:33] sophisticated Ai and machine learning
+[27:36] models like Cloud so that technology has
+[27:40] emerged and which has challenged for
+[27:43] doing machine learning or AI at the
+[27:47] cloud so in most of the scenarios a
+[27:50] model that is restrained in the
+[27:53] cloud is going to run in an offline
+[27:56] environment like like with the Advent of
+[27:58] gpus this thing is a possibility that
+[28:03] instead of cloud if you have the
+[28:05] GPU you could also perform AI ml model
+[28:10] training and
+[28:12] inferencing without sending to the
+[28:14] without depending upon the cloud for
+[28:17] example if you have a trained AI machine
+[28:21] AI model that you could identify the
+[28:24] make and model of a car and automat Al
+[28:27] charge the toll fee for the vehicle that
+[28:32] it passes through the toll gate now
+[28:35] since the tollgates are on the highway
+[28:36] and freeway with a very little
+[28:38] connectivity almost no network
+[28:40] connectivity you need to do this kind of
+[28:43] inferencing or a model training in an
+[28:46] offline
+[28:47] mode so this particular another scenario
+[28:51] where connectivity is
+[28:54] quite little or intermittent connect
+[28:57] activity is there then also the cloud
+[29:01] cannot be used for performing a in ml in
+[29:05] that case the edge
+[29:07] Computing became the boundary for
+[29:09] running these Cloud trained AI models
+[29:13] but running it in offline mode with the
+[29:16] edge so that is how we are basically
+[29:19] looking for the evolution of the cloud
+[29:21] and the waves of innovation so this wave
+[29:23] of innovation is bringing the AI and
+[29:26] model
+[29:28] Ai and machine learning to be performed
+[29:31] away from the cloud at the source itself
+[29:34] that is called The Edge
+[29:36] Computing so this wave of
+[29:39] innovation that is lead LED from Ai and
+[29:43] ml not to be done at the cloud due to
+[29:46] the latency sensitivity it can be
+[29:49] performed
+[29:50] at the sours locations so that round
+[29:55] trip time can be avoided so the cloud
+[29:59] are distributed or rather decentralized
+[30:02] platform for aggregating storing and
+[30:04] processing data with high performance
+[30:06] iot devices to the cloud with an iot
+[30:10] data at the edge made the cloud
+[30:13] decentralized by bringing compute closer
+[30:16] to the data source and now it is AI that
+[30:19] is actually driving the next wave where
+[30:22] cloud is becoming a defacto standard for
+[30:24] training the model and Edge becoming the
+[30:26] defacto for running the model so one is
+[30:29] called training the other is called
+[30:31] inferencing so therefore machine
+[30:33] learning if you see this wave of
+[30:41] innovation has being using the The Edge
+[30:47] this is called The
+[30:50] Edge and this is called the
+[30:53] cloud so the cloud is used for the
+[30:56] training
+[30:58] the
+[30:59] AI or machine learning
+[31:03] model and the models and then this Edge
+[31:08] which is close to the sensors or Source
+[31:11] this Edge is used for
+[31:14] inferencing so inference training plus
+[31:17] inferencing was nothing but earlier
+[31:20] performed at the cloud now both are
+[31:23] decentralized with the help of the edge
+[31:26] computing
+[31:27] so let us Trace back the limitations of
+[31:30] current cloud system so AI use cases
+[31:34] need realtime responses from the device
+[31:37] they are monitoring cloud-based
+[31:39] inference cannot provide this real time
+[31:43] response due to the
+[31:46] inherent issues with the
+[31:49] latency if the edge devices have
+[31:52] connectivity issues and no internet
+[31:54] connective then it cannot perform
+[31:57] sufficient bandwidth is required to
+[31:59] transfer the
+[32:00] relevant relevant amount of data in a
+[32:03] proper time frame so it can be an issue
+[32:05] so these are some of the limitation of
+[32:07] the current cloud computing scenarios
+[32:12] therefore we are summarizing all the
+[32:15] Innovations or multiple waves of
+[32:17] Innovations in one specific slides that
+[32:21] we are moving from Cloud to the due to
+[32:26] the
+[32:27] iot it is moving from Cloud to the edge
+[32:31] Computing to perform machine
+[32:33] learning so here you can see what we
+[32:36] have so far discussed is the current
+[32:38] state of the cloud means that it is
+[32:40] highly centralized set of resources
+[32:42] resembles client server Computing
+[32:45] computer is going Beyond virtual
+[32:46] machines story is complemented by
+[32:49] content delivery network network stack
+[32:51] is programmable so this
+[32:53] becomes the current state of the cloud
+[32:57] so that was the current estate of the
+[32:59] cloud now because of this iot
+[33:02] requirements so all the data coming out
+[33:06] from the sensors in an inter of things
+[33:09] and
+[33:10] devices
+[33:12] earlier this cloud has grown and was
+[33:15] supporting this iot applications by way
+[33:18] of providing a cheap storage and cheap
+[33:23] compute now but it has the
+[33:25] disadvantage
+[33:27] of
+[33:30] latency and the
+[33:36] bandwidth or the
+[33:38] connectivity these are some of the
+[33:41] limitations of an iot
+[33:46] pass in the cloud computing using the
+[33:53] cloud so
+[33:54] therefore it was understood that that
+[33:57] why the data is sent to the cloud to to
+[33:59] perform the AI and machine learning so
+[34:01] Ai and machine learning
+[34:04] rise are now being exploited to
+[34:08] understand how the machine learning and
+[34:09] AI is being used is having two different
+[34:13] phases one is called
+[34:15] training and the other is called
+[34:17] inferencing Everything was done earlier
+[34:20] in the current state of the cloud in an
+[34:22] iot
+[34:24] pass now because of this issues of
+[34:27] latency bandwidth and connectivity three
+[34:32] important
+[34:34] factors are now required to build a new
+[34:37] kind of applications
+[34:38] therefore it requires another way of
+[34:42] Performing those Ai and machine learning
+[34:44] the training can be done at the cloud
+[34:46] and inferencing can be done at the edge
+[34:48] so new kind of edge that means the
+[34:51] intelligence can be offloaded from Cloud
+[34:53] to the iot devices and that is called
+[34:55] The Edge computing
+[34:57] so this example of a edge Computing use
+[35:00] case can be seen over here that consider
+[35:03] an industrial
+[35:05] iot data so industrial iot let us say
+[35:10] that the sensors which are deployed at a
+[35:13] particular site let us say that oil
+[35:17] exploration site has a lot of sensors
+[35:19] deployed over there these sensors often
+[35:24] generate huge amount of data
+[35:27] and they are generated out of different
+[35:30] sensors oil and gas industry if you take
+[35:33] what sensors they are using is they are
+[35:35] using temperature sensor pressure sensor
+[35:38] velocity and many more sensors is being
+[35:42] often used now these sensors are keep on
+[35:46] sending the
+[35:48] data constantly to the cloud the size of
+[35:52] such data ranges from terabyte to the
+[35:54] petabyte so you can see that streaming
+[35:57] of this amount of data per second comes
+[36:00] under the Big Data generation and that
+[36:03] is only be supported by the cloud so it
+[36:06] is now another problem is that practical
+[36:08] to send all the data office sensors or
+[36:11] iot sensors to the cloud environment for
+[36:14] processing due to the number of factors
+[36:17] first is that there is a high cost of
+[36:20] connectivity of all the sensors to the
+[36:22] cloud another thing is the cost of
+[36:25] bandwidth latency invol moving all the
+[36:27] data to the cloud requires huge amount
+[36:29] of time delay and the security risk also
+[36:32] sometimes that vital sensor data is now
+[36:37] posted by the security threats all these
+[36:39] things has led to the edge Computing use
+[36:42] case Edge Computing will resolve all
+[36:44] that in the sense that data need not to
+[36:47] send to the cloud all the data need not
+[36:49] to be sent to the cloud only the data so
+[36:53] all the this one inferencing can be done
+[36:56] at The Edge so it will avoid sending the
+[36:58] data to the cloud so it is therefore
+[37:01] Edge Computing enables that not only
+[37:05] dependent upon the bandwidth not
+[37:07] dependent upon the connectivity so the
+[37:09] latency all these things have to be
+[37:11] removed and also important concept is
+[37:14] that security threat is also reduced in
+[37:17] this way of educ computing being
+[37:19] involved so what do you mean by The Edge
+[37:21] Computing let us summarize understanding
+[37:24] about the edge Computing so Edge
+[37:26] Computing makes the cloud truly
+[37:28] distributed that means earlier Cloud was
+[37:32] highly centralized but now with the edge
+[37:34] Computing it will make the cloud truly
+[37:37] distributed now it will move the core
+[37:40] cloud services closer to the origin of
+[37:43] the data using the concepts of the edge
+[37:45] Computing now this Edge Computing mimics
+[37:49] the public Cloud platform capabilities
+[37:52] that is it can also
+[37:55] deliver the storage AG it can also
+[37:57] deliver Computer and Network Services
+[38:00] not centrally but highly
+[38:02] locally by the H Computing Ed Computing
+[38:06] also reduces the delay by avoiding the
+[38:08] roundt trip time in sending the data and
+[38:11] getting the results back from the cloud
+[38:15] it also Ed computer also brings in data
+[38:17] sovereignty by keeping the data where it
+[38:20] actually belongs that means it is
+[38:23] processing at the source itself Source
+[38:25] means in that industrial environment
+[38:29] itself and thereby saving on the cloud
+[38:32] and the bandwidth
+[38:35] usages now let us understand more detail
+[38:37] about the functionalities which will be
+[38:40] there in the today's educ
+[38:43] Computing so data injection and machine
+[38:45] to machine Brokers object storage
+[38:48] function as a service containers
+[38:51] distributed computing no SQL time series
+[38:53] database stream processing machine
+[38:55] learning model Model S that means all
+[38:57] the functionalities whatever cloud
+[39:00] computing earlier offers has to be
+[39:02] mimicked by the decentralized edge
+[39:07] Computing so in the edge
+[39:10] Computing understanding so we have to
+[39:13] see that the edge Computing operates on
+[39:15] the underlying principles of Docker
+[39:16] container kubernetes mqt card time and
+[39:20] clock synchronization key values stored
+[39:23] at the edge recent advances in the
+[39:25] machine learning inferencing at the edge
+[39:27] for the use case such as predictive
+[39:29] maintenance image classifier
+[39:31] self-driving car for such as Internet of
+[39:34] Things or R industry 4.0
+[39:38] requires understanding of the concepts
+[39:40] and bringing the cloud bringing the edge
+[39:42] Computing or cloud-like functionalities
+[39:44] close to the
+[39:46] devices and that is called an edge
+[39:51] Computing now cloud data
+[39:55] centers what is the current demand in
+[39:57] the next decade you will see that the
+[40:00] that skyrocketing growth of Ip connected
+[40:04] mobile machine to machine
+[40:07] devices will handle significant IP
+[40:10] traffic and tomorrow's customer will
+[40:14] demand faster Wi-Fi application delivery
+[40:18] from online providers also some machine
+[40:20] to machine devices such as autonomous
+[40:23] vehicles will require realtime
+[40:24] communication with local processing
+[40:27] resources to guarantee safety today's IP
+[40:30] networks cannot handle highspeed
+[40:32] transmission that tomorrow's connected
+[40:34] devices will require in a traditional IP
+[40:36] architecture data must travel hundreds
+[40:38] of miles over the network between the
+[40:41] end users devices and the cloud
+[40:44] resources this results in the latency
+[40:46] and slow delivery of the time sensitive
+[40:51] data this you can see that how you can
+[40:55] increase the speed of the
+[40:57] network
+[41:00] delivery towards the cloud cloud data
+[41:03] center from that is in the client and
+[41:05] server mode of communication how the
+[41:07] networking has to be increased so you
+[41:10] can see that the current state of the
+[41:12] cloud uses the 4G that is only a few
+[41:16] large centralized data center it assumes
+[41:19] which but they are more than 500 mil
+[41:23] away so the applications letter us say
+[41:26] self-driving car where the latency is
+[41:30] more than 80 milliseconds in this
+[41:33] case is not acceptable or it will not be
+[41:36] able to drive the self-driving car by
+[41:39] getting so much of Del so vehicle moved
+[41:42] over the 4T by the time it has received
+[41:45] the response due to the large distance
+[41:47] from so this kind of latency in the
+[41:50] current 4G and the cloud data center
+[41:52] becomes a bottom
+[41:55] neck and therefore a new upcoming
+[41:57] technology
+[41:59] 5G where the data center becomes Micro
+[42:03] Data Centers that is data centers are
+[42:06] very often not centralized cloud data
+[42:09] center but they are Micro Data Center
+[42:10] very close by to the cell tower need not
+[42:14] have to send the data to a 500 miles
+[42:16] away to a centralized cloud data center
+[42:19] but they have to send it to the Micro
+[42:20] Data Center Which is less than 5 miles
+[42:23] away so the latency is substantially
+[42:25] reduced therefore the new kind of
+[42:27] application like self-driving car is now
+[42:30] experiencing a latency of less than five
+[42:34] millisecs and therefore you can now
+[42:37] think of building a self-driving car
+[42:41] using this kind of model where you are
+[42:44] now having a decentralized data center
+[42:48] they are called Micro Data Centers which
+[42:50] are there with the every cell tower
+[42:53] therefore we call it as s data center
+[42:56] centers so we are moving away from cloud
+[42:58] data center to the s data center is a
+[43:00] solution so solution to reducing the
+[43:02] latency lies in the edge Computing so by
+[43:05] establishing the it deployments of for
+[43:08] the cloud-based services in the s data
+[43:10] center in the localized areas so often
+[43:13] effectively bring it resources closer to
+[43:16] the end users and
+[43:18] devices so this helps us High delivery
+[43:21] data of high delivery of applications
+[43:25] and data so s data
+[43:29] centers are typically located on the
+[43:32] edge of the network so you can see that
+[43:34] this is the
+[43:36] devices and close by this is called The
+[43:40] Edge so the data centers are now often
+[43:43] Micro Data Centers and they are called s
+[43:46] data center which
+[43:47] are very close by to the cellular towers
+[43:51] in 5G and where the cloud is having
+[43:55] called cloud cloud data
+[44:02] center so again I repeating that s data
+[44:05] centers are typically located at the
+[44:07] edge of the network this is called the
+[44:09] edge of the network with the connections
+[44:12] back to the centralized
+[44:14] core now instead of
+[44:16] bringing so what we are now introducing
+[44:19] here is called s data center that sits
+[44:22] between the devices and the cloud data
+[44:24] center now now instead of bringing the
+[44:28] users and the devices to the data
+[44:32] center like earlier this particular
+[44:35] devices were earlier brought to the
+[44:39] cloud data center so instead of doing
+[44:41] that we bring the power of the data
+[44:43] center to the users and the devices
+[44:47] using this Edge data center so
+[44:50] establishing The Edge data centers at
+[44:52] the edge is making a this kind of
+[44:55] possibility bringing the all the
+[44:56] resources very close by to the devices
+[44:59] so Edge Computing relies on a
+[45:00] distributed data center architecture in
+[45:03] which the it Cloud servers houses in the
+[45:08] s data center and deployed outer edge of
+[45:10] the network by bringing it resources
+[45:13] closer to the end users and the devices
+[45:15] they serve now this you can achieve high
+[45:19] speed low latency processing of the
+[45:21] applications and the data so let us see
+[45:24] about the edge data set enter as a
+[45:26] solution in this particular scenario
+[45:29] which requires the low latency
+[45:32] applications so here you can see that
+[45:34] now you
+[45:36] have in the lowest layer in the lowest
+[45:40] layer you
+[45:42] have the internet of things or let us
+[45:46] say iot Gateway all of them are
+[45:48] generating the data and the data is now
+[45:52] often intercepted or being accessed very
+[45:55] close by to the device they are called
+[45:57] the agent they are called Micro Data
+[46:00] Centers with a very little latency they
+[46:04] are called Low or Ultra latency with a
+[46:06] very low latency they are being
+[46:08] processed then
+[46:11] comes a higher level than the Micro Data
+[46:14] Center they are called cloudlets so
+[46:18] cloudlets also has a little lower
+[46:20] latency compared to the cloud data
+[46:23] center and then finally
+[46:26] it becomes a core so core means the
+[46:29] cloud data center handles the core or
+[46:32] here in this case so core means that it
+[46:36] can be supported or with the high
+[46:38] latency it can be
+[46:41] supported but it is supporting with a
+[46:43] high latency it is supporting high
+[46:45] capacity fiber long-term data analysis
+[46:48] archiving and so on so you can see this
+[46:51] kind of scenario is there that there is
+[46:54] Edge Computing which is being provided
+[46:56] with the help of Micro Data Centers then
+[47:00] near the edge called Cloud LS again same
+[47:02] Micro Data Centers are providing in the
+[47:05] edge Computing and away from it is the
+[47:10] cloud data centers so cloud data center
+[47:12] as data center that is The Edge and
+[47:14] Cloud works together in
+[47:18] conjunction so why move the cloud
+[47:20] services to the edge there are four man
+[47:22] benefits of moving the data center to
+[47:24] the edge first is called latency second
+[47:27] is bandwidth third is operating cost
+[47:28] fourth is security let us Understand
+[47:31] Each one by one latency means that what
+[47:33] is the benefit of the first benefit is
+[47:36] the latency that if you move the data
+[47:41] center to the edge so Edge data center
+[47:45] it is called it will facilitate the low
+[47:48] latency meaning much faster response
+[47:50] times locating Edge and storage
+[47:53] functions closer to the end user reduces
+[47:56] the physical distance that the data
+[47:59] packets needs to Traverse as well as the
+[48:01] number of network hops involved also are
+[48:04] reduced so which reduce which lowers the
+[48:07] probability of hitting the transmission
+[48:09] path where the data is
+[48:13] impaired so latency is one of the
+[48:15] important benefit of moving the cloud
+[48:20] data center to the edge that is called s
+[48:23] data center brings in the loow
+[48:26] latency it will facilitate lower latency
+[48:28] and faster response time second
+[48:31] important benefit is about the bandwidth
+[48:33] so s data center process data locally
+[48:37] reducing the volume of data traffic
+[48:39] flowing to and from the central servers
+[48:43] so in turn it it saves a lot of
+[48:45] bandwidth and improves the overall
+[48:47] Network
+[48:48] performance so you can see that so much
+[48:51] of traffic which earlier in an iot pass
+[48:54] was moving to the cloud is now AED
+[48:56] bandwidth also is reduced here if you
+[49:00] move the cloud service to the edge third
+[49:03] important benefit moving the cloud
+[49:06] servic to the edge is called operating
+[49:07] cost because Edge data center reduce the
+[49:10] volume of traffic flowing to and from
+[49:14] the central servers they inherently
+[49:16] reduce the cost of data transmission and
+[49:20] routing which is important for high
+[49:22] bandwidth applications so more
+[49:24] specifically the as data center lessen
+[49:27] the number of necessity high cost
+[49:30] circuit interconnection hubs leading
+[49:33] back to the regional or the cloud data
+[49:36] center by moving compute storage closer
+[49:39] to the users thereby can see that can
+[49:42] effectively reduce the operating
+[49:44] cost fourth important thing is the
+[49:47] security now as data center moving the
+[49:50] cloud data center to the edge called
+[49:52] Edge data center enhance the security by
+[49:55] reducing in the amount of sensitive data
+[49:58] transmitted so second is limiting the
+[50:02] amount of data is stored in any
+[50:04] individual locations given their
+[50:06] decentralized architecture decreasing
+[50:09] the Border Network
+[50:12] vulnerabilities because breaches can be
+[50:16] the ring fa to the portion of the
+[50:18] network that they compromise so let us
+[50:21] see the s data center and take this kind
+[50:25] of production so major benefits of edge
+[50:27] data center is the quick delivery of
+[50:30] services with minimal latency so thanks
+[50:33] of using the edge
+[50:34] caching so latency may be a big issue
+[50:37] for the organization that have to work
+[50:40] with Internet of Things Big Data Cloud
+[50:42] streaming so therefore s data center is
+[50:45] the solution so s data center can be
+[50:47] used to provide high performance with a
+[50:49] low latency to the end users making for
+[50:52] a better user experience typical s data
+[50:55] center will connect to a larger
+[50:58] centralized data center or a multiple
+[51:00] other data centers in this example it is
+[51:03] shown that this particular cloud data
+[51:07] center is now the services of a cloud
+[51:11] data center is now bringing quite close
+[51:14] to the s data centers so data is
+[51:17] processed close to the end users as
+[51:19] possible while less integral or a Time
+[51:22] Centric data can be sent to the C data
+[51:25] center for processing this allows the
+[51:27] organization to reduce the latency so
+[51:30] take this example that if let us say you
+[51:32] provide the services in the basis
+[51:34] station with the help of s data center
+[51:36] so latency is in the range of 1 to 5
+[51:39] milliseconds that is what is shown over
+[51:45] here so that means in this basis
+[51:49] station the s data centers are being
+[51:53] providing the latency
+[51:59] 1 to 5
+[52:01] milliseconds if it is the regional data
+[52:04] center then it will add the latency to a
+[52:09] 30 milliseconds so if it is a regional
+[52:11] data center means that several such
+[52:14] basis stations are connected to one data
+[52:17] center called Regional data center then
+[52:19] the latency becomes much higher 10 times
+[52:22] more and that is called 30
+[52:26] milliseconds and if let us say that if
+[52:30] you are or if your application is
+[52:32] directly accessing the cloud data center
+[52:34] then the latency is in the range of uh
+[52:36] much more that is called 50 to 100
+[52:39] milliseconds quite substantial latency
+[52:42] compared to 1 milliseconds so you can
+[52:44] see that this way that is Edge Computing
+[52:47] provides that is the Computing and
+[52:50] storage makes closer becomes is reaches
+[52:53] closer to the end user and therefore
+[52:55] latency is reduced many new applications
+[52:57] are not possible with the s data center
+[53:01] so let us conclude so what we have
+[53:04] covered in today's discussion is current
+[53:09] status current state of today's Cloud we
+[53:13] have understood all the cloud scenarios
+[53:15] to understand what you mean by the
+[53:18] current cloud scenario we have also
+[53:22] covered the all objectives of the cloud
+[53:25] the current limitation of the
+[53:27] traditional Cloud we have
+[53:29] brought very carefully here in this
+[53:32] particular discussion and then we have
+[53:34] also introduced you about the need of
+[53:37] edge
+[53:39] Computing which is a new way
+[53:42] of introducing the latency sensitive
+[53:45] application that was the title of this
+[53:47] particular lecture we have also
+[53:49] introduced you that to perform this Ed
+[53:51] Computing you require the deployment of
+[53:54] the new new kind of data center called s
+[53:57] data centers we have uh we have
+[53:59] explained that
+[54:01] also thank
+[54:04] [Music]
+[54:19] [Music]
+[54:24] you
+[54:25] [Music]

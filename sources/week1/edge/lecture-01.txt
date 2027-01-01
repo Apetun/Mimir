@@ -1,0 +1,784 @@
+YouTube transcript
+Video ID: w2caA8ty36s
+Language: en
+Captions: auto-generated
+
+[0:10] [Music]
+[0:13] overview of cloud computing I am Dr Raji
+[0:17] Mishra as a professor Department of
+[0:19] computer science and engineering Indian
+[0:21] Institute of Technology Patna in this
+[0:25] particular
+[0:26] overview what we are going to cover is
+[0:29] about about the brief introduction of a
+[0:31] cloud computing that becomes the
+[0:33] background with the focus on aspects of
+[0:37] today's
+[0:38] Cloud then we will talk about the cloud
+[0:42] computing from previous generations of
+[0:44] distributed systems brief history
+[0:47] current demand of cloud data center
+[0:49] features of cloud computing private and
+[0:52] public Cloud are some of the topics
+[0:54] which we are going to discuss in this
+[0:56] particular lecture as part of the or
+[1:00] view of cloud
+[1:01] computing now let us trace the hype of
+[1:04] cloud which has grown to this stage of
+[1:08] today's
+[1:09] Cloud now forecasting agencies gner in
+[1:13] 2009 forecasted that cloud computing
+[1:17] Revenue will soar faster than
+[1:20] expected and exceed $150 billion by 2013
+[1:25] and this will represent 19% of it
+[1:27] spending by 2015 IDC forecast in 2009
+[1:32] that spending on it cloud services will
+[1:35] triple in next five years and reaching
+[1:38] 42 billion uh dollars Forester in 2010
+[1:42] forecasted that cloud computing will go
+[1:45] from $4.7 billion in 2010 to 241 billion
+[1:50] in
+[1:52] 2020 now based on these kind of Hypes
+[1:57] there is a complete Trend that industry
+[2:00] is spending so much of money in it cloud
+[2:03] services and which has resulted in the
+[2:06] growth of cloud computing companies and
+[2:09] even state governments are also started
+[2:11] using the cloud which has resulted into
+[2:16] this today's
+[2:18] Cloud now let us see about the cloud
+[2:22] that will give a scalable Computing over
+[2:25] the
+[2:26] Internet so evolutionary changes
+[2:30] have occurred in distributed and cloud
+[2:33] computing over last 30 years which are
+[2:37] now driven by the applications and
+[2:38] variable workloads and the large data
+[2:41] sets these are some of the challenges or
+[2:44] the requirements of today's Cloud which
+[2:47] has changes from
+[2:51] distributed and in the cloud computing
+[2:54] scenario now these evolutionary changes
+[2:58] uh have been made in the machine
+[3:01] architecture operating system network
+[3:03] connectivity application workloads so
+[3:07] therefore distributed computing system
+[3:09] uses now multiple computer to solve
+[3:12] large scale problems and that to or the
+[3:15] internet so distributed computing
+[3:17] becomes data intensive and network
+[3:20] Centric over this particular internet
+[3:23] based scalable Computing now the
+[3:26] emergence of computing Cloud thereafter
+[3:28] increases in instead demands High
+[3:31] throughput Computing systems built with
+[3:34] distributed computing principles so high
+[3:37] throughput Computing appeared appearing
+[3:40] as Computing clusters service oriented
+[3:43] architectures computational grids peer
+[3:45] topers networks internet clouds and
+[3:48] future internet of things so these are
+[3:51] some of
+[3:53] the precursors from distributed
+[3:56] computing to the current stage of
+[4:00] scalable Computing over the Internet
+[4:02] which is also now has gone into grown
+[4:05] into the cloud computing par L now with
+[4:10] this little background how from
+[4:13] distributed
+[4:14] computing it has grown to the current
+[4:18] cloud computing now this particular
+[4:21] Computing cloud computing is being
+[4:23] provided by different companies and they
+[4:27] are called Cloud providers so the
+[4:30] prominent Cloud companies are Amazon web
+[4:33] services Microsoft Azure Google compute
+[4:37] engine or app engine right scale
+[4:41] Salesforce EMC gig space Tangen Oracle
+[4:45] VMware Cloud era and 100 more companies
+[4:49] are having the presence as the cloud
+[4:52] providers now with this cloud computing
+[4:55] the customers often save time and money
+[4:58] both for example with AWS a new server
+[5:01] can be up and running within 3 minutes
+[5:04] compared to even 7 and a half weeks to
+[5:06] to purchase and deploy the server
+[5:08] internally in the form of a 64 node
+[5:12] Linux
+[5:13] cluster can be uh can be uh running in a
+[5:19] online mode in a 5 minutes internally
+[5:22] with the online services this will
+[5:24] reduce the it operational cost by
+[5:27] roughly 30% of his spending so the
+[5:29] private cloud of virtual servers inside
+[5:32] data centers has saved nearly crores of
+[5:35] rupees annually because the company can
+[5:37] share the computing power and storage
+[5:39] resources across the
+[5:41] servers thereby uh there is a
+[5:45] possibility of saving time and money
+[5:47] both from the customers perspective
+[5:50] hundreds of startups can harness this
+[5:53] large Computing resources without buying
+[5:56] their own machines in this way
+[6:00] customers save time and money both now
+[6:03] this particular cloud
+[6:06] computing which often allows sharing of
+[6:10] computing resources across multiple
+[6:14] customers inuring into resulting into
+[6:18] the saving of time and money deals are
+[6:21] is being provided with the help of a
+[6:23] technology which is called the
+[6:25] virtualization so virtualization has
+[6:28] brought the benefits of the cloud
+[6:31] computing that is to the customers time
+[6:34] and money and time both
+[6:38] savings so let us understand about what
+[6:40] you mean by the virtualization and and
+[6:44] how is it uh giving up the cloud
+[6:48] Technologies cloud computing
+[6:50] Technologies so virtual work spaces that
+[6:54] is an abstraction of an execution
+[6:56] environment that can be made dynamically
+[6:58] available
+[7:00] to authorized clients by using a well-
+[7:03] defined
+[7:04] protocols now it provides the resource
+[7:07] quota that is in the terms of CPU memory
+[7:10] share then software
+[7:13] configuration now this particular
+[7:16] virtual workpace is being also
+[7:19] facilitated using virtual machines or
+[7:21] VMS so VMS are nothing but an
+[7:23] abstraction of a physical host
+[7:26] machine and the hypervisor intercepts
+[7:29] and emulates the instruction from VMS
+[7:31] and allows the management of virtual
+[7:34] machines now important hypervisors are
+[7:37] vmw Zen
+[7:40] Etc and it provides an infrastructure
+[7:43] which is supported by an apis and plugin
+[7:47] to the hardware or the software and
+[7:49] source so let us see here in this
+[7:54] particular in this is stack here you can
+[7:57] see this is the hypervisor
+[8:00] and this is the
+[8:02] hardware and this entire thing is called
+[8:07] virtualized stack up to this
+[8:11] point now when you talk about the
+[8:14] virtual machines so this part which
+[8:18] contains the operating system and the
+[8:20] applications running is called the
+[8:22] virtual
+[8:24] machines so virtual machines are this
+[8:28] particular box so you can see here you
+[8:30] can form three different
+[8:32] boxes so you can say that there are
+[8:34] three different virtual machines are
+[8:37] running on top of the
+[8:40] hypervisors this is the
+[8:48] hypervisor so if you see this particular
+[8:50] virtual machine so it becomes an
+[8:53] abstraction of the physical host machine
+[8:56] so you can see that this particular
+[8:58] application is running on its own
+[9:00] operating system the other application
+[9:02] is running on another host operating
+[9:03] system and all these three different
+[9:06] virtual
+[9:07] machines will become an abstraction of a
+[9:10] physical host
+[9:14] machines now here you can see that to
+[9:17] support three different abstraction of
+[9:20] physical machines it
+[9:23] requires something which is called an
+[9:25] hypervisor so hypervisor
+[9:28] intercepts
+[9:30] and
+[9:31] emulates the instructions which are
+[9:34] coming from these virtual machines like
+[9:36] here for example there are three
+[9:38] different abstractions this is one this
+[9:41] is second one and this is third
+[9:45] one so they are being intercepted by the
+[9:48] hard by the hypervisors and then allows
+[9:51] the management of these virtual machines
+[9:54] sharing this particular Hardware uh
+[9:57] across these virtual machines so this
+[10:00] particular
+[10:02] prominent hypervisors are
+[10:05] VM Zen
+[10:09] Etc now this
+[10:12] particular uh hypervisor they provide
+[10:15] the infrastructure apis and that can be
+[10:18] plug into the hardware and support
+[10:24] system now let us go in more details
+[10:27] over here is the that virtual machine
+[10:30] technology allows multiple virtual
+[10:32] machines to run on single physical
+[10:34] machine here that example is shown work
+[10:38] in this particular slide that you can
+[10:40] see
+[10:41] that that this is the hardware this is
+[10:44] one piece of Hardware there is one
+[10:46] physical machine or you can also say
+[10:48] this is a single physical machine and
+[10:51] this particular single physical machine
+[10:52] is being shared
+[10:54] by by three virtual machines that you
+[10:57] can see this is is the virtual machine
+[11:01] number one this is virtual machine
+[11:03] number two and this is another virtual
+[11:05] machine 3 so there are three different
+[11:07] virtual machines they are sharing the
+[11:09] same hardware and that is being
+[11:11] facilitated with the virtual machine
+[11:15] technology which is called virtual
+[11:17] machine monitor or it is also called the
+[11:20] hypervisor now let us see what are the
+[11:22] advantages uh here of virtual machines
+[11:26] so virtual machines if you see in the
+[11:28] previous
+[11:32] figure virtual machines they have their
+[11:35] own guest operating system and this
+[11:38] guest operating system runs multiple
+[11:40] applications so advantage of virtual
+[11:43] machine is that it will run operating
+[11:45] system where physical Hardware is
+[11:48] unavailable so only the virtual form of
+[11:53] uh Hardware is being uh presented or let
+[11:57] us say that many virtual machines which
+[12:00] runs their own operating system without
+[12:03] any physical Hardware is allowed by the
+[12:05] virtual machines now advant another
+[12:08] advantage of virtual machine is easier
+[12:10] to create new machines and backup
+[12:13] machine Etc another Advantage forms
+[12:16] about software testing using clean
+[12:18] installed operating system and software
+[12:21] emulate more machines Than Physical
+[12:23] physically available time share lightly
+[12:26] loaded systems on one host debug
+[12:30] problems suspend resume problems easy
+[12:33] migration and run Legacy
+[12:37] systems now with this little background
+[12:40] of a
+[12:41] cloud and the use of hypervisor now let
+[12:45] us understand what is the cloud so the
+[12:48] advances in virtualization makes it
+[12:51] possible to see the growth of cloud as a
+[12:54] new Computing Paradigm so dramatic
+[12:57] difference between develop in the
+[12:59] software for billions to use as a
+[13:01] service versus Distributing software to
+[13:04] run on their PCS was being realized with
+[13:08] the help of a cloud so let us Trace back
+[13:10] the history to understand what is a
+[13:12] cloud
+[13:13] 1984 John goge from Sun microsystem said
+[13:18] for the cloud that network is the
+[13:20] computer in 2008 David Patterson of us
+[13:23] Barkley said the data center is the
+[13:26] computer recently Rajkumar baa of
+[13:29] melbour said the cloud is the
+[13:33] computer now some people view clouds as
+[13:35] the gits or clusters with changes
+[13:38] through virtualization since the clouds
+[13:41] are anticipated to process huge data
+[13:43] sets generated by the traditional
+[13:46] internet social networks and future iot
+[13:49] so the cloud can be a single side Cloud
+[13:53] which is also known as the data center
+[13:55] often comprises of a Computing noes
+[13:58] often grouped into the racks that is
+[14:01] shown by this red
+[14:04] arrows then in a single side Cloud not
+[14:08] only compute nodes which are grouped
+[14:10] into the racks but it also has the
+[14:12] switches which can connect across
+[14:15] different racks that you can see the
+[14:17] switch which is connecting three
+[14:19] different racks and which is also called
+[14:20] top of the rack switch then it has the
+[14:23] topology that is Network topology of all
+[14:27] that networking devices that is top the
+[14:29] rack switch is all connecting the
+[14:32] servers or the racks are often connected
+[14:35] together with the help of a code switch
+[14:38] then it has the
+[14:40] storage of that is the back end nodes
+[14:44] connected to the network then it has a
+[14:46] front end for submitting the jobs and
+[14:48] receiving the client requests and this
+[14:51] entire thing is often called as three
+[14:54] tier architecture and it runs the
+[14:57] software services
+[14:59] that was a single site cloud in in the
+[15:02] cloud and it is also called the data
+[15:05] center now another form another thing is
+[15:09] there inside
+[15:10] cloud or to understand the cloud is that
+[15:13] it's a geographically distributed Cloud
+[15:16] which consist of multiple such site or a
+[15:19] multiple single s side cloud and each
+[15:22] site perhaps with a different structure
+[15:25] and the services together it's called
+[15:27] geographically distributed
+[15:29] Cloud now cloud computing overlaps with
+[15:32] distributed computing as you know that
+[15:34] distributed systems are a precursor to
+[15:36] the cloud so they often uh overlaps with
+[15:40] the cloud computing overlaps with the
+[15:42] distributed computing in that sense so
+[15:45] distributed computing in distributed
+[15:47] system consist of multiple autonomous
+[15:50] computers having their own memory
+[15:52] communicating through messages that is
+[15:55] the simple form of distributed system
+[15:58] which gives it into the distributed
+[16:00] computing Paradigm whereas the cloud
+[16:03] computing the clouds are built with the
+[16:05] physical or the virtualized resources or
+[16:08] the large data centers that are nothing
+[16:10] but a distributed system so cloud
+[16:13] computing is also considered to be a
+[16:15] form of utility computing or the service
+[16:17] Computing so if you can see the
+[16:20] difference that distributed
+[16:22] computing is nothing but the distributed
+[16:26] systems where can see that the aut
+[16:28] autonomous computers which are connected
+[16:31] with the network having their own memory
+[16:34] they often communicate with each other
+[16:36] using the messages or a message passing
+[16:38] so message passing system uh um which is
+[16:42] being used to communicate across the
+[16:45] multiple autonomous computer forms a
+[16:47] distributed computing similarly as far
+[16:50] as the cloud computing is
+[16:52] concerned so the clouds can be built
+[16:54] with the physical or the virtualized
+[16:57] resources or the large data centers that
+[17:00] are distributed uh systems so this
+[17:03] particular entire distributed system
+[17:06] when it is virtualized will give a
+[17:08] virtualized
+[17:09] resources and that are nothing but uh
+[17:12] they are built with a large data centers
+[17:15] and often virtualized so cloud computing
+[17:17] is also considered to be in that way the
+[17:20] form of utility computing or the service
+[17:26] Computing so a cloudy
+[17:30] history for a cloud computing let us
+[17:32] Trace back the history of the time it
+[17:34] started with the First Data
+[17:38] Center and then you know that it's a
+[17:41] large system uh in 1950s and they were
+[17:44] also called initially it's a data
+[17:48] center
+[17:49] then then comes the time sharing systems
+[17:53] in 1970s 1980s it it it it forms into
+[17:57] the GR and the cluster
+[17:59] Computing and then in 201 uh2 around
+[18:04] that time it became the cloud data
+[18:07] center uh before that it was also called
+[18:11] as a peer-to-peer system they're all
+[18:12] precursors to the cloud data center or
+[18:15] peer-to-peer system grid and clusters
+[18:19] time share systems and the First Data
+[18:21] Centers and again the wheel has come to
+[18:25] the same point where it became the cloud
+[18:29] data
+[18:30] centers now if you see the scalable
+[18:33] Computing trends that is the technology
+[18:36] so there you can see that the storage is
+[18:38] doubling every 12 months on the same
+[18:42] cost bandwidth every 9 months and the
+[18:45] CPU compute capacity every 18 months and
+[18:49] this is called the moods law indicates
+[18:51] that the processor speed doubles every
+[18:53] 18 months gilder's law indicates that
+[18:56] the network bandwidth has doubled each
+[18:58] year in the past then and now the
+[19:02] bandwidth earlier in 1985 was mostly 56
+[19:06] kilobytes Nationwide and now in 2015 you
+[19:11] can see that this particular backbone
+[19:13] has become terabyte terabits per second
+[19:17] from kbps similarly it has the disc
+[19:20] capacity that is today species have uh
+[19:23] terabytes for more than
+[19:26] 1990s super
+[19:29] computer so the trend towards utility
+[19:32] computing is that aiming towards
+[19:34] autonomic operations can be
+[19:36] self-organized to support Dynamic
+[19:39] Discovery major Computing paradigms are
+[19:41] composable with quality of service and
+[19:45] service level agreements in 1965 mit's
+[19:48] Fernando forbat of multics operating
+[19:53] system and envisioned a Computing
+[19:55] facility operating like a power comp or
+[19:58] a water company that is the utility
+[20:00] computing plug your Thin Client into the
+[20:04] Computing utility and play intensive
+[20:06] compute and communication application
+[20:09] utility computing focuses on the
+[20:11] business model in which the the
+[20:13] customers receive the Computing
+[20:15] resources from a paid service provider
+[20:18] so the characteristics of cloud
+[20:20] computing uh some common characteristics
+[20:22] is that it is having a massive scale it
+[20:25] is having the homogeneity and then
+[20:28] virtualization low cost software
+[20:30] resilient Computing geographic
+[20:32] distribution service orientation and
+[20:35] advanced
+[20:36] security NOW essential characteristics
+[20:39] is that on demand
+[20:41] self-service broad network access rapid
+[20:44] elasticity resource pooling and measured
+[20:47] services are some of them so now let us
+[20:50] go inside of all that they are called
+[20:54] the features of today's cloud and they
+[20:57] are all divided into four different
+[21:00] categories to understand all the
+[21:01] features of today's Cloud the first
+[21:04] important feature is called the massive
+[21:07] scale in today's Cloud so what do you
+[21:09] mean by the massive scale it is nothing
+[21:11] but a very large data centers contains
+[21:14] tens and thousands and sometimes
+[21:16] hundreds of thousands of
+[21:18] servers and you can run your computation
+[21:21] across as many as server as you want as
+[21:24] as many as server your application will
+[21:27] scale and that
+[21:28] that huge infrastructure which is
+[21:33] providing the application which requires
+[21:35] the huge infrastrcture together is
+[21:37] called the massive scale in today's
+[21:39] cloud is important
+[21:41] feature another important feature is the
+[21:44] second important feature is called On
+[21:45] Demand access pay as you go no upfront
+[21:49] commitment that is anyone can access it
+[21:53] third important feature of cloud is data
+[21:56] intensive nature what megabytes has now
+[21:59] become terabytes and petabytes and
+[22:02] databytes for example daily locks
+[22:06] forensics web
+[22:08] data are a very large or a they can also
+[22:12] be rated as the big data so this kind of
+[22:15] Big Data are huge amount of large scale
+[22:18] data and requires the Computing called
+[22:21] Data intensive nature of computation is
+[22:23] one of the important feature of today's
+[22:26] Cloud fourth important feature is that
+[22:29] new Cloud programming Paradigm that is
+[22:31] map reduce Hardo no SQL Cassandra mongod
+[22:34] and many others so combination of one or
+[22:36] more of these gives rise to novel and
+[22:39] unsolved distributed computing
+[22:44] problems now let us understand about the
+[22:47] massive
+[22:48] scale from the cloud providers
+[22:51] perspective so Facebook you can
+[22:55] understand the Facebook in
+[22:58] 2012 has
+[23:01] 180k number of
+[23:04] servers similarly Microsoft
+[23:08] uses
+[23:09] 110,000 machines at four different sites
+[23:12] to run the application that is called
+[23:16] Microsoft Cosmos similarly Microsoft
+[23:19] Bing
+[23:20] requires 80,000 running
+[23:23] systems Yahoo in
+[23:26] 2009
+[23:28] uses 4,000 different clusters split into
+[23:32] 4,000 different clusters of 10,000
+[23:35] 100,000
+[23:36] machines AWS ec2 that is in 2009 uses to
+[23:44] run on 40,000 Machines of eight
+[23:51] course similarly eBay in
+[23:55] 2012 uses to run 50,000 machines HP 2012
+[24:02] uses
+[24:05] 380,000
+[24:06] 180 different data centers Google has a
+[24:10] lot so this is the size this is called
+[24:14] massive scale if you look inside the
+[24:16] data center from that perspective of
+[24:19] scale or the size or the massive scale
+[24:22] that you can see that these are the
+[24:24] figure you shown they are nothing but
+[24:27] they are called the
+[24:29] racks the room which is filled with the
+[24:31] racks and rack is filled with such so
+[24:33] many number of servers and all are
+[24:36] connected with a three tier
+[24:39] hierarchy Network topology and they're
+[24:43] all connected together can see over here
+[24:46] now this entire massive data center
+[24:49] having hundred thousands of computer
+[24:51] requires huge
+[24:53] power and energy so they are
+[24:59] power usage efficiency is a matric uh
+[25:03] which will tell pu
+[25:09] e pu is called power usage
+[25:24] efficiency so power usage efficiency is
+[25:27] total facility power divided by an IT
+[25:30] equipment power so low is good so Google
+[25:33] says that it is achieving
+[25:37] 1.11 uh that is power usage efficiency
+[25:40] similarly water usage efficiency water
+[25:42] is used to cooling uh for cooling
+[25:45] purposes so so the efficiency here is
+[25:48] water usage efficiency is nothing but
+[25:50] the annual water uses divided by it
+[25:53] equipment energy so a lot of new lot of
+[25:56] cooling Technologies are involved in the
+[25:58] data center now coming up the second
+[26:01] important feature of a cloud today's
+[26:04] cloud is called On Demand access so on
+[26:06] demand access uh is also called as a
+[26:10] service
+[26:11] classification so as a service
+[26:13] classification here it is shown as the
+[26:15] cloud application that is uh starting
+[26:17] with the cloud infrastructure as a
+[26:20] service if you see Cloud infrastructure
+[26:22] as a service called
+[26:24] IAS so Cloud infrastructure as a service
+[26:27] that is being provided in the form of
+[26:30] virtual
+[26:31] machines and this is be this is being
+[26:35] achieved with the help of having lot of
+[26:37] servers with the cloud providers storage
+[26:40] load balancer and network together it it
+[26:43] provides virtual machine and this is
+[26:46] called
+[26:47] Cloud
+[26:49] infrastructure the second sophisticated
+[26:53] service then infrastructure service
+[26:56] called platform as a service
+[26:58] that is
+[27:01] p so there it
+[27:04] provides the development tools or the
+[27:07] environments instead of uh dealing with
+[27:11] the the virtual
+[27:12] machines now Beyond this there is
+[27:16] another type of as a service called
+[27:19] software as a service so there the
+[27:23] application services are being provided
+[27:27] and that is not even dependent upon
+[27:30] virtual machines or a platforms but
+[27:33] directly the services for example
+[27:35] Gmail virtual desktop CRM and so on so
+[27:40] you can see
+[27:41] that when you say an on demand access so
+[27:47] you have to now compare it in terms of
+[27:51] buying or
+[27:53] renting as a service like cloud so AWS
+[27:58] is one
+[28:01] such service which is called elastic
+[28:04] compute Cloud a few cents to a few
+[28:07] dollar per hour CPU usage is being
+[28:11] measured similarly AWS simple storage
+[28:14] service S3 is a few cents per GB month
+[28:21] Hardware as a
+[28:23] service infrastructure as a service that
+[28:25] is get access to the flexible computer
+[28:27] storage infrastructure virtualization is
+[28:30] is the technology which gives which
+[28:33] provides infrastructure as a service
+[28:35] examples are Imagine web services AWS EC
+[28:38] provides two different type of
+[28:40] infrastructure service ec2 is a compute
+[28:44] plastic compute cloud is a compute
+[28:46] service and S3 is a Simply Storage
+[28:48] service that is a storage as a service
+[28:51] platform as a service get Flex get
+[28:53] access to the flexible Computing and
+[28:55] storage infrastructure coupled with the
+[28:57] software platform example is Google's
+[29:00] app engine which provides the platform
+[29:03] as a service for python Java and go
+[29:08] platforms software as a service SAS get
+[29:12] access to the software Services when you
+[29:14] need them and subsume the software as a
+[29:17] service architecture examples are Google
+[29:19] doc or an example of a software service
+[29:22] now uh if you
+[29:24] see the uh descript service versus
+[29:27] description what you will find is that
+[29:29] infrastructure focus is their hosting
+[29:33] storage and platform that is hosting
+[29:36] means that physical data centers which
+[29:39] are run by the presence of different
+[29:41] companies like IBM
+[29:43] HP um Google Microsoft and so on storage
+[29:47] means data storage or a cloud-based
+[29:51] Nas platform is the platform such as
+[29:54] cloud-based platforms provided by
+[29:56] virtualizations as we have already told
+[29:59] application focused Services
+[30:02] applications and development are uh we
+[30:05] have already seen that in the previous
+[30:08] now the
+[30:09] next feature of a cloud is data
+[30:12] intensive Computing so computation
+[30:15] intensive Computing we have already seen
+[30:18] earlier days like
+[30:23] called MPI based high performance and
+[30:26] grid computing and super computer was
+[30:28] called uh often the computation
+[30:31] intensive Computing but now we have
+[30:33] moved to another era of computing which
+[30:36] is called Data intensive nature of
+[30:38] computation typically it stores the data
+[30:42] at the data center and use the Computing
+[30:44] notes nearby so why the data is too huge
+[30:49] it cannot move where the compute notes
+[30:51] are but rather the compute notes if it
+[30:54] is being available near to the story
+[30:57] stage places then it is a possibility
+[31:00] and it is called Data intensive nature
+[31:01] of computation so the comput not runs
+[31:04] the computation Services now in a data
+[31:07] intensive Computing the Focus Shift from
+[31:09] computation to the
+[31:11] data now CPU utilization no longer the
+[31:15] most important resource matx instead of
+[31:18] here the input output is also very
+[31:21] important such as disk and the network
+[31:25] finally the next Paradigm next feature
+[31:27] of a cloud computing today's cloud is
+[31:29] called New Cloud programming Paradigm
+[31:32] easy to write and run highly parallel
+[31:34] programs in a new Cloud programming
+[31:37] paradigms such as Google provides map
+[31:39] ruce and
+[31:41] szal and Amazon provides elastic map
+[31:45] ruce a pay as you go by model now Google
+[31:49] Map ruce provides indexing as a chain of
+[31:53] 24 map rued jobs around 200,000 jobs
+[31:57] jobs they are being processed with 50
+[31:59] paby per month in 20
+[32:04] 2006 Yahoo has Hadoop and pig together
+[32:10] Facebook has Hadoop and ha and no SQL is
+[32:14] my SQL is an industry stand cendra can
+[32:18] see uh provides 2,400 times faster using
+[32:23] this new Cloud programming paradigm
+[32:28] now there are two categories of clouds
+[32:30] first is called public Cloud the other
+[32:32] is called private Cloud private clouds
+[32:35] are accessible only to the employees for
+[32:37] example a popular vendors for creating
+[32:40] the private clouds or
+[32:43] VMware Microsoft Azure eclips public
+[32:46] Cloud are being provide the service to
+[32:50] anyone uh to who can be a paying
+[32:54] customer examples of a public cloud
+[32:56] services
+[32:57] include uh Amazon AWS ec2 Google app
+[33:02] engine Gmail Office 365 and so
+[33:05] on so if you are starting a new company
+[33:08] or a startup you should use a public
+[33:12] cloud or purchase your own cloud so this
+[33:15] particular decision has to be
+[33:17] made Single side
+[33:20] Cloud to Outsource or to own let us
+[33:25] understand this particular
+[33:28] decision or a
+[33:29] question consider a mediumsized
+[33:33] organization that wishes to run a
+[33:36] service for a
+[33:38] months now that service which
+[33:40] mediumsized organization wishes to run
+[33:43] requires 128 servers for that
+[33:47] application and it requires 1024 course
+[33:52] and 524
+[33:55] terabytes so let us see that if you if
+[33:58] that organization decides to Outsource
+[34:02] via AWS service let us consider the
+[34:06] monthly cost now for the storage AWS
+[34:10] charges S3 cost as
+[34:15] .12 per gigabyte
+[34:18] month and ec2 cost
+[34:22] is10 per CPU
+[34:25] hour so let us see about the storage how
+[34:28] much costs for requirement of the
+[34:31] storage that is 524
+[34:35] tabes multiplied by 1,000 because it
+[34:40] is12 rate is .12 per gigabyte month it
+[34:44] comes out to be
+[34:49] $62,000 now uh
+[34:52] calculating the CPU
+[34:55] hour now the CPU time
+[35:00] is given as
+[35:02] .10 and it requires
+[35:06] 124 different cores and it requires 24
+[35:11] multiplied by 30 24 hours and 30 days it
+[35:16] comes out to be do
+[35:20] 136,000 that is if it Outsource on a
+[35:23] monthly basis similarly to own that that
+[35:27] means if the
+[35:29] organization is going to purchase it
+[35:32] what is the monthly cost works out to be
+[35:34] for the storage is $
+[35:39] 34900
+[35:41] $1,000 divided by m months that comes
+[35:44] out to be total of
+[35:49] $555,000 divided by m mons plus
+[35:53] 7.5 key that includes the system
+[35:56] Administration
+[35:58] cost considering uh that the split for
+[36:02] Hardware power and
+[36:04] network uh and threee lifetime of the
+[36:08] hardware now let us see calculate the
+[36:11] bra even analysis more preferably to own
+[36:15] if
+[36:17] 349 K dollar divided by month is less
+[36:21] than
+[36:24] 62,000 for storage
+[36:28] and
+[36:30] for uh and similarly
+[36:33] for uh this one um CPU infrastructure
+[36:38] that is
+[36:39] 1,555 K divided by m + 7.5k if it is
+[36:44] less than
+[36:46] $136,000 overall so Brack even comes out
+[36:49] to be if m is that is m is greater than
+[36:53] 5.55 months for storage and M is greater
+[36:56] than 12 months overall so that means if
+[36:59] medium siiz organization wishes to use
+[37:02] the storage for more than 5.55 months
+[37:06] then it is better to own that it will be
+[37:10] uh Break Even cost analysis says it
+[37:13] similarly if M that is the number of
+[37:15] months is more than 12 then uh it says
+[37:19] that overall uh system has to be now
+[37:24] better uh overall system has to be now
+[37:28] procured uh and use it so most of the
+[37:31] startup companies uses the cloud a lot
+[37:34] because it is uh bra one point comes out
+[37:37] to be less than a year and the cloud
+[37:40] providers then benefit monetarily moves
+[37:42] from the St so conclusion we have
+[37:45] covered the following Topic in this
+[37:47] lecture we have given the overview of
+[37:50] cloud computing then cloud computing
+[37:53] versus the previous generation of Cloud
+[37:57] that is nothing but a distributed
+[37:58] computing we have given brief history
+[38:00] and the current demand of cloud data
+[38:02] centers various features and
+[38:04] characteristics of cloud computing on
+[38:06] demand cloud computing with private and
+[38:10] public
+[38:11] clouds thank
+[38:15] [Music]
+[38:25] you
+[38:30] [Music]
+[38:35] [Music]

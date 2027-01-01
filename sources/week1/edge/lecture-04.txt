@@ -1,0 +1,1508 @@
+YouTube transcript
+Video ID: 1_k0PoMv0ts
+Language: en
+Captions: auto-generated
+
+[0:10] [Music]
+[0:13] as Computing paradigms I am Dr Raji
+[0:16] Mishra Professor Department of computer
+[0:19] science and engineering at Indian
+[0:21] Institute of Technology
+[0:25] Patna contents of this
+[0:28] lecture
+[0:30] that is the types of edge Computing we
+[0:33] will look upon three different types of
+[0:36] edge Computing thick Edge thin Edge
+[0:38] micro Edge we will introduce then we
+[0:42] will talk about the paradigms of edge
+[0:44] Computing in terms of cloudlet Micro
+[0:48] Data Centers then for computing
+[0:53] mobile and
+[0:55] multi-axis
+[0:57] Computing that is called MEC the then we
+[1:00] will talk about Edge Computing
+[1:03] collaborative
+[1:05] and Edge Computing we are talking about
+[1:08] then finally the latency models
+[1:11] for Edge cloud system Edge Computing
+[1:16] paradigms so Edge Computing is a term
+[1:19] used to describe intelligent
+[1:23] computational
+[1:24] resources located close to the source of
+[1:27] data consumption or the generation
+[1:37] so so again we are repeating this
+[1:40] particular definition that what do you
+[1:41] mean by this Edge Computing here we are
+[1:44] making another
+[1:45] definition that Ed Computing is a term
+[1:48] used to describe intelligent
+[1:52] computational
+[1:55] resources which are located close to the
+[1:58] source of data consumption or the
+[2:00] generation in this with this working
+[2:02] definition we will now talk about this
+[2:05] Edge Computing
+[2:07] paradigms so here the edge Computing has
+[2:09] become an important solution to break
+[2:12] the bottleneck of emerging Technologies
+[2:15] by virtue of taking the advantages of
+[2:18] reducing data transmission improving
+[2:21] service latency and easing the cloud
+[2:24] computing
+[2:25] pressure so the edge Computing
+[2:28] architecture will will become an
+[2:30] important complement to the cloud even
+[2:33] replacing the role of cloud in some of
+[2:35] the
+[2:37] cases so let us introduce all these
+[2:41] things in this particular lecture The
+[2:45] Edge
+[2:46] Computing so again we are believing that
+[2:52] in the cloud computing we are talking
+[2:54] about the computational
+[2:56] resources but now with the edge
+[2:58] Computing we have to introduce
+[3:00] the intelligent computational resources
+[3:03] that is when you say what do you mean by
+[3:05] the intelligence you have to now think
+[3:09] of that given the application
+[3:13] requirement they are called service
+[3:15] level agreement and quality of service
+[3:18] which comes as a specification from the
+[3:22] application so with this
+[3:26] application which is bounded by the
+[3:29] service level agreement quality of
+[3:30] service requires
+[3:33] intelligence
+[3:35] for providing the computational
+[3:39] resources now if let us say the
+[3:42] computational resources are such a way
+[3:47] that it can perform it should perform
+[3:51] the computational
+[3:55] task very fast with a little delay then
+[3:59] that intelligence will allocate those
+[4:04] computational
+[4:06] resources that are located close to the
+[4:09] source of data consumption that was not
+[4:12] their aler that is prior to the edge
+[4:16] Computing was the cloud computing that
+[4:20] particular requirement could not met
+[4:23] because of Highly centralized set of
+[4:27] resources computational storage and the
+[4:31] network often provided
+[4:35] by the centralized cloud data centers
+[4:38] but now it is the H Computing which will
+[4:41] use the
+[4:43] intelligent these kind of computational
+[4:46] resources at the source of data
+[4:48] consumption or generation for latency
+[4:51] sensitive application otherwise if the
+[4:55] application is not latency sensitive it
+[4:57] can now revert back to the cloud
+[5:01] computing way of Performing the
+[5:05] intelligent performing the
+[5:08] intelligently providing the
+[5:09] computational
+[5:11] resources now this therefore introducing
+[5:14] this
+[5:15] notion of providing intelligently the
+[5:18] computational resources located close to
+[5:21] the source of data
+[5:23] consumption so it has various advantages
+[5:27] such as it will reduce the data
+[5:30] transmission delays it will improve the
+[5:33] service latency and also ease the cloud
+[5:37] computing pressure now if you say that
+[5:39] it will reduce the data
+[5:42] transmission latency that means it is
+[5:45] also
+[5:46] saving the
+[5:53] bandwidth when you say that improving
+[5:56] the latency that means it is
+[6:00] avoiding the roundtrip time of using the
+[6:03] cloud resources so it will so it is now
+[6:09] able to to overtake the application
+[6:13] which are latency sensitive
+[6:15] application or the applications which
+[6:18] are intermittently connected to the
+[6:20] Cloud yet it is able to do this
+[6:23] particular service third important thing
+[6:25] is that it will reduce the cloud
+[6:27] computing pressure that means
+[6:30] Cloud connectivity at all points of time
+[6:34] is no longer a requirement with the edge
+[6:37] Computing so Edge Computing will now
+[6:40] reduce or rather you can also understand
+[6:44] that the cloud computing with the help
+[6:47] of edge
+[6:48] Computing brings the compute storage and
+[6:53] network resources close to the source of
+[6:57] data generation or you can also
+[7:00] understand that the cloud computing with
+[7:02] the help of edge Computing now is able
+[7:05] to handle lots and lots of applications
+[7:09] or a new kind of
+[7:11] applications so that is another way of
+[7:14] understanding the the Outreach of the
+[7:16] cloud with using the edge Computing so
+[7:19] with the edge Computing and cloud
+[7:21] computing together are now
+[7:24] able to accommodate large number of or
+[7:28] upcoming new kind of applic ation as
+[7:30] well so therefore this Edge Computing
+[7:34] architecture becomes a quite important
+[7:38] and that to a
+[7:39] compliment to
+[7:42] the
+[7:43] cloud even replacing the role of cloud
+[7:46] in some of the situations but that is
+[7:49] not very very important the important
+[7:53] thing is that edge Computing becomes a
+[7:55] complement to the cloud therefore the
+[7:58] edge
+[8:00] Computing is now making Outreach of
+[8:04] cloud to C to a large number of
+[8:09] applications let us understand through
+[8:12] this particular
+[8:14] figure the
+[8:17] entire cloud computing
+[8:19] Paradigm so here you can see that lot of
+[8:22] applications which were
+[8:25] running in the cloud for example YouTube
+[8:29] Microsoft Azure AWS
+[8:32] Netflix
+[8:35] Xbox and often
+[8:38] uses different type
+[8:40] of cloud providers like AWS Apple Azure
+[8:45] Alibaba Cloud Google cloud and so
+[8:49] on now these kind of
+[8:52] services are often being used by the
+[8:57] application such as Facebook or
+[8:59] Netflix and so
+[9:02] on now to make these
+[9:07] applications
+[9:09] Outreach and that to with a little
+[9:12] latency it
+[9:14] requires to exploit not only the cloud
+[9:17] or a centralized Cloud but the edge
+[9:20] nodes as well so you can see that the
+[9:23] cloud layer then
+[9:27] using the edge so Edge will complement
+[9:30] the cloud in this way and will be
+[9:34] serving the
+[9:36] requirements of
+[9:39] computation
+[9:41] Network and storage of all these
+[9:45] different
+[9:47] applications running at for the end
+[9:52] users so therefore there are two types
+[9:55] of things are happening here from
+[10:00] Edge to the end user or end use
+[10:05] case it uses something called Edge
+[10:09] intelligence that is these intelligent
+[10:13] intelligence are being provided very
+[10:17] close to the devices very close to the
+[10:19] end use and they are called intelligence
+[10:22] Ed
+[10:24] intelligence sometimes it is called Ed
+[10:28] AI
+[10:33] earlier it was a cloud a that means all
+[10:35] the artificial intelligence or all the
+[10:38] intelligence was being done at the cloud
+[10:41] so it was not it was called AI just AI
+[10:44] not an Cloud AI so you can understand
+[10:47] now it is called AI because if the
+[10:49] intelligence is being provided
+[10:51] intelligence services are being provided
+[10:53] from The Edge layer to the end use then
+[10:58] it is called
+[11:00] intelligence now on the other
+[11:02] hand to provide
+[11:06] this to provide
+[11:08] these intelligent computational
+[11:10] resources means
+[11:13] that whether to
+[11:15] exploit the s data center or to exploit
+[11:18] the cloud data
+[11:20] center or to
+[11:22] exploit the capabilities which
+[11:25] are
+[11:27] available by the nodes called Edge
+[11:31] nodes so all these
+[11:34] intelligent computational
+[11:37] resources
+[11:39] requires
+[11:40] intelligence to be enabled at the edge
+[11:44] and that is why it is called intelligent
+[11:46] Edge so the edge Computing requires this
+[11:49] kind of
+[11:50] intelligence that intelligence we have
+[11:53] already stated here if you see that
+[11:58] intelligent
+[11:59] computational resources so when what do
+[12:01] you mean by intelligent computational
+[12:03] resources is that depending upon the
+[12:05] service level
+[12:08] agreements and the quality of
+[12:11] service requirements of the
+[12:19] applications now it
+[12:22] requires the intelligent computational
+[12:26] resources whether it is to be provided
+[12:30] by The Edge nodes or by the cloud nodes
+[12:35] this requires an intelligence
+[12:40] classification and availability of these
+[12:42] resources and that is why it is called
+[12:44] intelligent Edge so it is intelligent
+[12:47] Edge or Edge
+[12:49] intelligence both are being required as
+[12:53] part of the edge Computing Paradigm that
+[12:57] we are explaining here
+[12:59] in this particular
+[13:04] diagram now coming to the more detail
+[13:07] about this Edge Computing Paradigm so we
+[13:10] see here that with a proliferation of
+[13:14] computing and storage devices from
+[13:18] server clusters in the cloud data
+[13:22] centers that is the cloud to the
+[13:25] personal computers and smartphones we
+[13:27] are now in the information C entric era
+[13:30] in which computation is ubiquitous and
+[13:34] computational services are overflowing
+[13:37] from Cloud to the
+[13:39] edge why this is needed is you can
+[13:42] understand with the requirement that
+[13:43] there are 50 billion of iot
+[13:46] devices now will be
+[13:50] connected by 2020 and we are now in
+[13:54] 2023 or
+[13:56] 24 so this particular particular
+[14:00] figure is to be more than much more than
+[14:04] what is being stated let us understand
+[14:07] that it is more than 50 billion iot
+[14:10] devices which are connected to the
+[14:13] internet so the Cisco is a
+[14:16] company which estimates that nearly
+[14:21] nearly 850 Zab
+[14:25] bytes of data will be generated each
+[14:28] year outside the cloud by
+[14:31] 2021 while the global data center is
+[14:36] traffic is only
+[14:40] 20.6 gabes so you can see there is a gap
+[14:44] so Cloud cannot
+[14:45] handle all of this kind of 850 zabte of
+[14:51] data which is
+[14:52] being generated by these
+[14:57] now connect Ed
+[15:00] world so how this kind of capacity is to
+[15:03] be handled it cannot be done only by the
+[15:06] cloud data center so without the help of
+[15:08] edge
+[15:10] Computing all these kind of new
+[15:13] applications or connected word or a
+[15:16] smart word cannot be
+[15:19] undertaken now this indicates that data
+[15:22] sources for Big Data are also undergoing
+[15:25] the transformation from large scale
+[15:29] cloud data center to increasingly wide
+[15:32] range of edge
+[15:34] devices however the existing cloud
+[15:37] computing is gradually unable to manage
+[15:39] these massively distributed computing
+[15:43] power and Li their
+[15:45] data therefore a large number of
+[15:48] computational task need to be delivered
+[15:50] to the cloud for processing which
+[15:53] undoubtedly poses the serious challenges
+[15:56] on the network capacity and the
+[15:57] computing power
+[15:59] power of cloud computing infrastructure
+[16:02] and many new applications such as
+[16:05] Cooperative autonomous driving have the
+[16:09] strict and tight delay
+[16:14] requirements that the cloud would have
+[16:17] difficulty in meeting this it may be far
+[16:19] away from the end users so these are
+[16:22] some of the limitations of the cloud and
+[16:26] because of these limitations we are
+[16:28] looking
+[16:29] up the
+[16:31] opportunities in the form of edge
+[16:33] Computing
+[16:34] paradigms to overcome from this so Edge
+[16:38] Computing Paradigm will now
+[16:42] complement the Computing capabilities of
+[16:46] cloud and also
+[16:49] complement the cloud to handle the low
+[16:53] Laten City low latency application which
+[16:56] has the strict or
+[16:59] tight deal requirements with the help of
+[17:01] educ computing
+[17:04] paradigms now Ed Computing thereby
+[17:11] emerges as an attractive alternative
+[17:14] especially to the host computational
+[17:17] task as Clos as possible to the data
+[17:20] sources and and user suddenly The Edge
+[17:22] Computing and cloud computing are not
+[17:24] mutually
+[17:27] exclusive so that that means Edge and
+[17:29] Cloud Edge is not replacing the cloud
+[17:32] but they are complimentary therefore
+[17:33] Edge and Cloud are not mutually
+[17:36] exclusive it's not that edge Computing
+[17:39] will replace the cloud
+[17:41] computing this is to be understood very
+[17:43] well in the edge complement and extends
+[17:46] the
+[17:50] cloud so compared to the cloud computing
+[17:53] only the main advantage of the edge
+[17:55] Computing combined with the cloud
+[17:57] computing are three-fold
+[17:59] first is called backbone Network
+[18:01] alleviation that is distributed Edge
+[18:04] Computing nodes can handle a large
+[18:06] number of computation task without
+[18:09] exchanging the corresponding data with
+[18:11] the cloud thus eleviating the network or
+[18:14] a traffic load of the network this is
+[18:19] how the edge
+[18:22] Computing brings in more Outreach or
+[18:25] more capabilities to undertake or extend
+[18:29] the capabilities of cloud computing by
+[18:31] eleviating the backboard Network
+[18:34] alleviation because the
+[18:38] network capabilities are now increasing
+[18:42] with the help of backbone Network
+[18:44] elevation second one is called agile
+[18:46] service response so Services hosted at
+[18:49] the edge can significantly reduce the
+[18:52] delay of transmissions and improve the
+[18:56] response speeds called a Gile service
+[18:59] response third important thing is
+[19:01] powerful cloud
+[19:04] backup so Cloud can provide the powerful
+[19:07] processing capabilities and massive
+[19:08] storage when Edge cannot afford that
+[19:12] enormous amount
+[19:14] of computing and
+[19:17] storage capabilities required for the
+[19:19] application so therefore still the cloud
+[19:22] will be available as a backup so as a
+[19:26] typical and more widely used a new form
+[19:29] of applications various deep learning
+[19:32] based intelligent services and
+[19:34] application have changed many aspects of
+[19:37] people's life due to the great
+[19:39] advantages of deep learning in the field
+[19:41] of computer
+[19:42] vision and natural language processing
+[19:46] now these achievements are not only
+[19:50] derived from the evolution of deep
+[19:53] learning but also
+[19:54] inria linked to increasing the data and
+[19:57] the comp computational power with the
+[20:00] help of Edge and Cloud so nevertheless
+[20:04] for a wide range of application
+[20:06] scenarios such as smart cities internet
+[20:09] of vehicles there are only a limited
+[20:12] number of intelligent services offered
+[20:15] due to the following factors the cost
+[20:17] latency reliability
+[20:19] privacy so when it comes to the cost
+[20:22] means that training and inferencing deep
+[20:24] learning models in the cloud requires
+[20:26] the devices or the users to transmit
+[20:28] massive
+[20:30] data to the cloud thus consuming large
+[20:33] amount of network bandwidth and incurs a
+[20:36] huge cost of performing The Deep
+[20:39] learning at the
+[20:42] cloud latency the delay to access the
+[20:45] cloud services is generally not
+[20:47] guaranteed and might not be short enough
+[20:50] to satisfy the requirement of many real
+[20:52] time or a Time critical application such
+[20:55] as autonomous driving reliability most
+[20:59] of the cloud computing application
+[21:01] relies on Wireless Communications and
+[21:03] backboard networks for connecting users
+[21:06] to the services but for many industrial
+[21:08] scenarios intelligent Services must be
+[21:12] highly reliable even when the network
+[21:14] connections are lost privacy the data
+[21:18] required for deep learning might carry a
+[21:21] lot of private information and the
+[21:23] privacy issues are critical to the areas
+[21:26] such as smart home cities Healthcare and
+[21:29] so on now let us understand different
+[21:32] type of
+[21:34] edge now we will look into the three
+[21:37] different type of edge they are called
+[21:39] thick Edge thin Edge and micro
+[21:44] Edge now compared to the cloud The Edge
+[21:47] has the lower distance from data source
+[21:50] that is less than 10
+[21:52] km and can support the low latency
+[21:54] Services less than 10
+[21:57] milliseconds using these three different
+[22:00] type of edge requirements it
+[22:03] requires the applications requirement as
+[22:06] well let us see that the
+[22:09] cloud
+[22:11] provides the
+[22:13] remote usage of computing storage and
+[22:17] Network Services Often by the cloud data
+[22:20] centers which are
+[22:22] located more than 10 km away therefore
+[22:26] the latency in round trip time is more
+[22:30] than 10 minutes so the applications such
+[22:33] as latency sensitive applications as a
+[22:36] self-driving car and all could not be
+[22:38] supported by the cloud therefore time
+[22:41] critical latency sensitive applications
+[22:44] requires the edge Computing now we are
+[22:46] dividing it into three different type of
+[22:49] edge one is called thick Edge second is
+[22:52] called thin Edge the finally third one
+[22:55] is called the micro Edge so you can see
+[22:57] that when you talk about when you talk
+[23:00] about the cloud so Cloud maybe we are
+[23:04] talking about the cloud data centers to
+[23:07] be
+[23:09] divided the National Data Centers or the
+[23:12] regional data centers or the local data
+[23:15] centers all of them are having more than
+[23:18] 10 kilometers away from the source and
+[23:22] they are being incurring the latency
+[23:24] more than 10 milliseconds now coming to
+[23:28] the thick Edge now you can see that
+[23:30] thick Edge is The Edge data centers
+[23:33] which are provided at the cell towers so
+[23:38] they are called
+[23:40] Edge data
+[23:42] centers which are often provided at the
+[23:45] cellular basis station or a cell tower
+[23:48] nearby cellular basis station and they
+[23:50] are called thick Edge it is full pled
+[23:53] data center which are being provided at
+[23:56] the Cellular Tower
+[23:59] or for an organization it is on premise
+[24:02] data center that is also called thick
+[24:06] Edge now these particular data centers
+[24:11] from The Source they are away
+[24:15] from 1 kilm to 10 km away so it is less
+[24:21] than 10 km that is why it is
+[24:24] distinguishes between the cloud and
+[24:27] thick Edge latency also is ranging less
+[24:30] than 10 milliseconds from 1 to 10
+[24:32] milliseconds using thick
+[24:35] Edge so thick Edge
+[24:39] describes the compute resources
+[24:42] typically located within the data center
+[24:45] which are equipped with the component
+[24:46] designed to handle the computer
+[24:47] intensive task such as data storage
+[24:50] analysis there are two types of compute
+[24:53] resources located at the thick Ed one is
+[24:55] Cellular Tower data centers that are
+[24:57] rack based compute resources located at
+[25:01] the base of cell tower on Prim data
+[25:05] centers they are rack based compute
+[25:07] resources located in the same location
+[25:09] as the sensors are generating the data
+[25:11] called thick
+[25:13] Edge now when we talk about the thin
+[25:16] Edge thin Edge are at the computers and
+[25:21] the servers or with the network
+[25:23] equipment or with the
+[25:25] controllers so thick Edge is ranging the
+[25:29] distance from 1
+[25:31] M to 1 kilom so it is ranging from 1 M
+[25:37] to 1 kilm away from the source and the
+[25:40] latency also thereby it is1 millisecond
+[25:43] to 1
+[25:45] milliseconds the thick Edge or a thin
+[25:47] Edge is being
+[25:50] provided by the computers and the
+[25:52] servers located close by to the source
+[25:56] or by the networking equipment M ments
+[25:58] which are connected to the source or by
+[26:00] the controllers in the source so let us
+[26:03] understand this thin Edge so thin as
+[26:06] describes the intelligent controllers
+[26:08] networking equipments and the computer
+[26:11] that aggregate the data from the sensors
+[26:13] and the
+[26:14] devices now the resources are typically
+[26:17] equipped with middle teer processors
+[26:21] sometimes include AI component GPU so
+[26:24] the resources are located at the thin
+[26:25] Edge such as computer
+[26:28] they are generic compute resources
+[26:31] located outside the data
+[26:33] centers that is in the form of
+[26:35] industrial pieces and panel pieces
+[26:37] networking equipments which are
+[26:40] intelligent routers switches gateways
+[26:42] and other communication Hardware primar
+[26:45] used for connecting other type of
+[26:47] computer sources third ones is called
+[26:50] controllers which are intelligent plc's
+[26:53] rtus DCS and other related Hardware
+[26:56] primarily Ed for controlling processes
+[27:00] they are also having the capabilities of
+[27:03] computer storage and network which is
+[27:06] being provided to the
+[27:10] source and they are often called thin
+[27:13] finally the micro Edge so micro Edge
+[27:18] are micro Edge is in the form of sensors
+[27:21] and
+[27:22] devices so the micro Edge is less than 1
+[27:26] meter from the source and the latency is
+[27:29] also less than .1
+[27:31] milliseconds so let us understand about
+[27:34] the micro age so micro described the
+[27:36] intelligent sensors and devices that
+[27:38] generate the data Micro Devices are
+[27:40] typically equipped with low
+[27:43] processors due to the
+[27:45] constraint related to the cost and power
+[27:49] some compute resources located at the
+[27:51] micro and the data generating devices
+[27:54] themselves and distance from compute is
+[27:56] essentially zero
+[27:58] so you might have seen Raspberry Pi
+[28:00] boards connected to the sensors is one
+[28:03] such example of a micro
+[28:05] Edge so one type of computer sources is
+[28:08] find the microedge the devices are
+[28:10] typically the piece of the hardware that
+[28:12] generate the data or actuate the are
+[28:14] located very farthest in any of these
+[28:17] kind of devices now type of edge
+[28:20] architecture to realize this use
+[28:23] cases so Edge only is one type of
+[28:31] architecture So when you say Edge only
+[28:34] that means it does not have the cloud
+[28:36] you can see that the opice cloud is
+[28:39] missing so only entire Edge
+[28:44] Computing which is being provided by on
+[28:47] Prim data centers or the computers or
+[28:51] the networking or the controllers or the
+[28:53] sensors
+[28:54] devices so all type of edge this is
+[28:57] called called thick Edge this is called
+[28:59] thin
+[29:02] Edge and this is called the micro
+[29:06] Edge micro Edge this is called thin
+[29:09] Edge and this is called thick Edge so
+[29:12] this is called Edge Edge
+[29:17] only the second type of edge
+[29:20] architecture to realize the use cases is
+[29:22] thick Edge Plus
+[29:25] Cloud so you can see that off premise
+[29:28] cloud is
+[29:30] also enabled and on premise as data
+[29:37] centers other resources Also may be
+[29:39] included but not very essential these
+[29:42] two are the essential resources and this
+[29:44] is called thick Edge Plus Cloud so large
+[29:46] on premise system supplemented by the
+[29:49] cloud for expanded storage and analytics
+[29:53] and compute capabilities finally thin
+[29:57] oblique thick
+[29:59] micro thin oblique micro Edge Plus the
+[30:03] cloud so here you can see that thick
+[30:06] Edge is missing so on Prim Edge data
+[30:09] center is not available whereas cloud is
+[30:12] there and then thin this is thin and
+[30:16] this
+[30:17] is this is micro and this is thin sorry
+[30:21] this is
+[30:22] thin and this is micro so thick Edge is
+[30:25] missing thick Edge is not there so there
+[30:28] are different type of possibilities of
+[30:30] edge architectures so the edge Computing
+[30:33] specialist has to decide that a
+[30:36] particular use case what architecture is
+[30:39] needed if you compare this Edge
+[30:42] Computing architecture to realize the
+[30:44] use cases so the use cases where the
+[30:48] maintenance downtime reduction if it is
+[30:51] very high for Edge only and very low for
+[30:56] thick Edge and the cloud
+[30:57] and very high still for micro Edge
+[31:01] similarly through put and process
+[31:04] optimization it is quite high for
+[31:08] Edge and low for thick Edge Plus cloud
+[31:13] and very high for thin Edge micro Edge
+[31:16] and plus
+[31:18] Cloud so control oblique labor
+[31:21] optimization for Edge only is quite low
+[31:25] and thick Edge plus cloud is also low
+[31:29] whereas thin Edge micro Edge Plus cloud
+[31:31] is quite
+[31:32] high now paradigms of edge Computing so
+[31:35] in the development of edge Computing
+[31:38] there have been various new technologies
+[31:40] aimed at working at the data at the edge
+[31:45] of the network with the same principles
+[31:48] with different focuses such as cloudlet
+[31:51] Micro Data Centers for
+[31:54] computing mobile Edge computing or
+[31:57] multiaxis Edge Computing or different
+[32:01] paradigms of edge Computing or you can
+[32:03] also understand they are the part of
+[32:05] edge Computing now so precursors to the
+[32:08] edge Computing was the fog Computing
+[32:11] mobile Edge Computing and so on so
+[32:15] moreover The Edge Computing Community
+[32:17] has not yet reached a consensus on
+[32:19] standardized definitions architectures
+[32:22] Protocols of edge Computing so we use a
+[32:25] common term Edge computing for these set
+[32:28] of emerging Technologies let us
+[32:30] understand the emerging Technologies
+[32:32] which are form of Ed which will become a
+[32:35] part of edge Computing which are a part
+[32:37] of edge Computing are as follows so
+[32:40] cloudlets and Micro Data Center is uh
+[32:44] categorized as Edge Computing part of
+[32:46] the edge Computing then F Computing is
+[32:48] also part of the edge Computing but it
+[32:51] confines only for an iot then comes the
+[32:55] mobile Edge computing
+[32:57] MEC this is also called as a multi
+[33:01] access Edge Computing called MEC so we
+[33:04] are talking about Edge Computing now it
+[33:07] is called mobile Edge Computing or MEC
+[33:10] is also a part of edge
+[33:12] Computing then it is a
+[33:14] collaborative
+[33:16] and Edge cloud computing so all are
+[33:20] different type of major paradigms of
+[33:23] edge Computing that we are going to see
+[33:25] so let us start with one first Paradigm
+[33:27] of edge Computing is cloudlets and Micro
+[33:31] Data Centers so cloudlets can be used in
+[33:34] the environment where Superior situation
+[33:36] awareness decision making and reliable
+[33:39] connectivities are required so you can
+[33:42] see that in the
+[33:45] figure in the figure this is the
+[33:48] cloudlet so this is away from the
+[33:55] cloud so away from from the cloud is
+[33:58] something called the
+[34:01] age
+[34:03] and so cloudlets are
+[34:09] now the environment where the superior
+[34:12] situational awareness decision making
+[34:14] and
+[34:14] reliability and reliable connectivities
+[34:17] are
+[34:19] required so you can also understand that
+[34:21] dedicated Edge for different
+[34:24] applications because it has the
+[34:27] situation awareness decision making
+[34:30] possibilities and reliable
+[34:32] connectivity now Cloud lights can be
+[34:34] integrated with the sensors that you can
+[34:37] see in this particular
+[34:40] figure image processing pattern
+[34:43] recognition and video analytics to
+[34:44] improve the performance such
+[34:46] Technologies are compute intensive and
+[34:49] have stringent quality of service
+[34:51] requirement that can be achieved using
+[34:53] cloudlets which are located in users Loc
+[34:56] quality and provide
+[34:59] considerable processing capabilities and
+[35:01] low communication
+[35:03] delays now cloudlets can continually
+[35:07] provide services in the absence of
+[35:09] Enterprise clouds and subsequently
+[35:12] synchronize their activity with the
+[35:13] cloud when it comes alive in this manner
+[35:16] Cloud let can provide users with
+[35:19] persistent connectivity now Cloud lights
+[35:22] offer numerous utilities such as
+[35:24] lowering communication delay improving
+[35:27] connectivity cloudlets often use Wi-Fi
+[35:31] connections and extend the battery life
+[35:34] of mobile by offloading the compute
+[35:38] intensive task to the cloudlet for
+[35:41] processing so here you can see that
+[35:44] heavy or our compute loads can be lifted
+[35:49] at the cloud lights is also called
+[35:52] offloading computer intensive task
+[35:54] thereby saving the battery
+[35:57] and enhancing the computational
+[36:00] capabilities of the devices without
+[36:03] adding extra Hardware at the device
+[36:06] level so Cloud LS combined with the
+[36:09] Enterprise Cloud such as Google or
+[36:11] beneficial as they provide applications
+[36:14] and services to the users moreover Cloud
+[36:17] do not need to reach an Enterprise Cloud
+[36:20] to synchronize themselves with each
+[36:21] other however when reaching an
+[36:23] Enterprise cloud is necessary cloudlet
+[36:25] must process the data and
+[36:28] send less traffic towards Cloud
+[36:30] resulting in a low data storage
+[36:33] requirement low
+[36:35] bandwidth and reduce communication
+[36:37] latency delays and jiter similar to the
+[36:41] cloud are the Micro Data Center which we
+[36:45] have also
+[36:47] seen in the micro Edge so Micro Data
+[36:52] Center also designed to complement the
+[36:54] cloud the idea is to package all the
+[36:56] computing storage and networking
+[36:58] equipment needed to run the customer
+[37:00] applications in one uh in one enclosure
+[37:04] as a standalone secure Computing
+[37:06] environment for application that require
+[37:08] lower latency or end devices with
+[37:11] limited battery or Computing
+[37:14] capabilities then comes the next Edge
+[37:19] Computing Paradigm called fog Computing
+[37:22] so fog
+[37:23] Computing here you can see that the
+[37:25] location of the
+[37:27] fog is between the cloud and Edge there
+[37:32] is a layer called a fog layer so they
+[37:36] are all called fog layer is being
+[37:38] provided by the nodes they are called
+[37:40] the fog
+[37:46] nodes and these fog nodes are millions
+[37:51] of nodes has the computer storage
+[37:55] capabilities and and this also can be
+[37:59] exploited but it comes before the age so
+[38:03] let us understand the fog Computing so
+[38:06] fog Computing assumes a fully
+[38:08] distributed
+[38:09] multi-tier cloud computing architecture
+[38:12] with billions of devices with large
+[38:14] scale cloud data
+[38:16] centers so while cloud and fog Computing
+[38:19] share the similar type of services such
+[38:22] as computer storage and networking the
+[38:24] deployment of the fog is targeted to a
+[38:26] specific geographic
+[38:28] area so in addition the fog is designed
+[38:31] for applications that require real time
+[38:34] responding with less latency such as
+[38:37] interactive and iot application unlike
+[38:40] cloudlet micro dat
+[38:42] centers and mobile Edge Computing the
+[38:46] fog Computing is more focused on
+[38:49] Internet of Things iot
+[38:52] applications so fog Computing is now
+[38:54] targeting to the internet of things type
+[38:57] of
+[38:58] applications and uh it provides these
+[39:02] part type of services Computing storage
+[39:05] and
+[39:07] networking uh for applications that
+[39:11] require real time responding with a less
+[39:16] latency now if you
+[39:18] compare the cloud fog and Edge Computing
+[39:22] regarding deployment you can see
+[39:25] that it is the cloud is highly
+[39:29] centralized deployment using the cloud
+[39:32] data centers whereas the fog is
+[39:34] completely decentralized a lot of fog
+[39:38] nodes are being deployed for specific
+[39:42] applications Edge is also deployed
+[39:44] decentralized so Edge is more close to
+[39:47] the source now distance from the user so
+[39:50] you can see that the edge is very small
+[39:53] fog is a small and the cloud has the
+[39:58] largest
+[40:00] tenses so large means it is more than
+[40:03] more than 10
+[40:05] kilomet fog is let us say that less than
+[40:08] 10 km and here it is 1
+[40:12] M to 10
+[40:15] kilm computational power if you see
+[40:19] Cloud will provide a p pervasive
+[40:21] computational power where the fog has a
+[40:23] limited and Edge is also having The
+[40:25] Limited
+[40:27] but it is changing not very limited but
+[40:31] also not as powerful as the cloud it
+[40:34] mimics the cloud like
+[40:37] services so it is less
+[40:42] limited whereas the efficiency is
+[40:44] concerned the cloud has low
+[40:46] efficiency fog has a high efficiency and
+[40:50] as has very high efficiency latency is
+[40:53] quite high for the cloud low low for the
+[40:57] fog and very ultra low for the
+[41:00] edge processing location in the cloud it
+[41:03] is the remote data
+[41:05] center where as for fog it is remote fog
+[41:09] nodes and it is for the edge local Edge
+[41:12] servers storage
+[41:15] capacity storage capacity with the cloud
+[41:19] it is quite High fog is limited and Edge
+[41:23] is less Limited now coming to the mobile
+[41:27] Edge
+[41:28] Computing now it
+[41:30] ISS the mobile Edge Computing means we
+[41:33] are talking
+[41:43] about the edge Computing supported for
+[41:47] mobile users the the mobility to support
+[41:51] the
+[41:55] mobility
+[41:58] of the
+[42:01] devices that edge
+[42:04] Computing now with the cellular
+[42:09] operator the it is now changing its form
+[42:12] it's called multi access Edge Computing
+[42:15] so mobile Edge Computing places
+[42:17] Computing capabilities and service
+[42:19] environment at the edge of cellular
+[42:21] networks it is designed to provide lower
+[42:24] latency context and location awareness
+[42:27] and high band width deploying the S
+[42:31] servers or s data
+[42:36] centers on the cellular Bas station
+[42:39] allows the users to deploy new
+[42:42] applications and
+[42:44] services flexibly
+[42:47] quickly now European telecommunication
+[42:50] standard at C further extends the
+[42:52] terminology of MEC from mobile Edge
+[42:55] Computing to m multi access Ed
+[42:58] Computing by accommodating more Wireless
+[43:00] technology such as Wi-Fi so here you can
+[43:03] see that these are all cellular base
+[43:08] stations that is being mentioned over
+[43:10] here called basis
+[43:13] station and near to basis station you
+[43:15] can see that these kind
+[43:21] of these kind of uh data centers or Edge
+[43:24] data center is being
+[43:30] being
+[43:33] deployed to support the mobile Edge
+[43:37] Computing and this forms the mobile Edge
+[43:40] Cloud
+[43:42] MEC so
+[43:44] therefore the users are being served
+[43:47] quite close
+[43:50] by using mobile Edge Cloud yet user can
+[43:54] be
+[43:55] mobile
+[43:57] now let us see the next Paradigm called
+[43:59] collaborative and Edge cloud computing
+[44:02] so cloud computing is created for
+[44:05] processing computational intensive task
+[44:08] it cannot guarantee the delay
+[44:10] requirement throughout the whole process
+[44:13] from data generation to the transmission
+[44:15] to the execution moreover independent
+[44:17] processing on the end or the edge
+[44:20] devices limited by their Computing
+[44:23] capabilities power consumption cost bot
+[44:26] therefore collaborative and Edge cloud
+[44:30] computing is emerging as the
+[44:32] important Trend now for computational
+[44:35] intensive task it will be reasonbly
+[44:39] segmented and dispatched separately to
+[44:41] end Edge and Cloud for execution
+[44:44] reducing the execution delay of the task
+[44:47] while ensuring the accuracy of the
+[44:49] results the focus of this collaborative
+[44:51] Paradigm is not only the successful
+[44:54] completion of the task but but also
+[44:57] achieving the optimal balance of energy
+[45:01] consumption server loads transmission
+[45:03] and execution
+[45:05] delay now let us introduce the edge
+[45:09] cloud system
+[45:11] architecture which can
+[45:14] support collaborative and Edge cloud
+[45:17] system computation
+[45:20] model so the number of Internet of
+[45:23] Things devices connected and the data
+[45:26] produced by these devices has increased
+[45:28] dramatically this would require
+[45:30] offloading task from iot devices to
+[45:34] release heavy computational and storage
+[45:37] to Resource Rich no such as Edge
+[45:39] Computing and cloud
+[45:41] computing however different offloading
+[45:44] strategies
+[45:46] require Cloud Edge Cloud architecture
+[45:49] which has a different impact on service
+[45:53] time
+[45:54] performance of the new new application
+[45:56] such as autonomous driving augumented
+[45:58] reality online gaming CCTV so the edge
+[46:02] cloud system architecture supports
+[46:03] scheduling offloading task of iot
+[46:06] applications in order to minimize the
+[46:09] enormous amount of transmission
+[46:11] transmitting data in the network now for
+[46:14] Time Performance measurements in in
+[46:16] latency sensitive application introduces
+[46:18] the offloading latency models to
+[46:20] investigate the delay of different
+[46:22] offloading scenarios schemes and
+[46:24] explodes the eff the effect of
+[46:27] computational and communication
+[46:30] Demand
+[46:32] on each
+[46:35] one so for
+[46:37] enhancing the customer experience and
+[46:41] accelerating job execution iot task of
+[46:44] loading enables mobile and devices to
+[46:47] release heavy computational and storage
+[46:50] to the resource which notes in the
+[46:52] collaborative Edge or the cloud let us
+[46:55] understand this with the simple
+[47:00] diagram
+[47:03] okay so here you can see that this is
+[47:05] the
+[47:08] cloud and then
+[47:12] comes the
+[47:24] edge
+[47:29] and here you
+[47:32] have the resource constraint devices let
+[47:35] us say the mobile phone or self-driving
+[47:46] car or
+[47:49] arvr
+[47:54] devices headsets
+[48:14] so this is the mobile
+[48:20] devices this is self-driving
+[48:24] car
+[48:31] and this is
+[48:32] AR
+[48:39] VR now
+[48:42] this particular devices are
+[48:46] having having
+[48:48] uh
+[48:50] constraint on the
+[48:54] computational
+[48:58] storage
+[49:00] capabilities maybe a low comput storage
+[49:04] so
+[49:07] this particular devices running the
+[49:10] application having heavy computational
+[49:12] and
+[49:13] storage they have to be now offloaded
+[49:19] often from these mobile
+[49:24] devices
+[49:29] from these mobile
+[49:30] devices to the
+[49:34] edge or
+[49:37] Cloud for
+[49:40] minimizing the computational and
+[49:43] communication for daily sensitive
+[49:45] application they are all daily sensitive
+[49:50] application so let us understand that
+[49:54] for enhancing the customer experience in
+[49:58] case of AR and
+[50:00] VR accelerating the job execution
+[50:04] iot task of
+[50:07] loading so here this particular task of
+[50:10] loading from these devices to release
+[50:13] the high computation and storage to the
+[50:17] resource Rich collaborative Edge or a
+[50:20] cloud environment so resource management
+[50:22] at the cloud Edge environment is
+[50:24] challenging so how to do this so it
+[50:28] requires several deals with several
+[50:31] complex
+[50:32] factors so it is so complicated that the
+[50:38] optimization formulas or
+[50:43] optimization algorithms will not work so
+[50:47] so
+[50:48] therefore the
+[50:51] intelligence
+[50:54] intelligent
+[50:57] computational resource allocation is to
+[51:00] be enabled so additionally how different
+[51:03] service architecture and offloading
+[51:05] strategies quantitatively impact the end
+[51:08] to endend service time performance of an
+[51:10] iot becomes complex due to the dynamic
+[51:13] and unpredictable assortment of
+[51:16] interconnected virtual and the physical
+[51:18] devices so latency sensitive
+[51:20] applications have various changing
+[51:23] characteristics such as computational
+[51:24] demand and communication demand
+[51:26] consequently the latency depends upon
+[51:29] the scheduling policy of the
+[51:30] applications offloading task as well as
+[51:34] where the job is to be placed therefore
+[51:37] Edge Cloud Resource Management
+[51:40] requires to consider these characters in
+[51:43] order to meet the requirement of a
+[51:44] latency sensitive
+[51:48] applications now we shall discuss the
+[51:49] delay model for latency sensitive
+[51:52] applications within the edge cloud
+[51:55] environment then we will provide a
+[51:57] detailed analysis of the being factors
+[52:00] of service latency considering both
+[52:04] application characteristics and Edge
+[52:07] Cloud
+[52:08] resources so the approach is to minimize
+[52:11] the overall service time of latency
+[52:14] sensitive application and enhance the
+[52:17] resource utilization here in Edge cloud
+[52:20] system so we will discuss the following
+[52:23] first is that edge cloud system
+[52:25] architecture that includes the Rel the
+[52:29] required component to support the
+[52:31] scheduling offloading task of iot
+[52:34] applications then we will talk about
+[52:37] Edge Cloud latency model that shows the
+[52:40] impact of
+[52:42] different task of loading schemes for
+[52:44] time sensitive application in terms of
+[52:47] endtoend service times so Edge cloud
+[52:51] system architecture this is a working
+[52:54] system architecture for our
+[52:56] understanding it's not final it's not
+[52:59] standardized it's just a working as
+[53:03] cloud system architecture for our
+[53:07] standing for our understanding so Ed
+[53:11] cloud system architecture which we are
+[53:13] considering here supports the scheduling
+[53:18] offloading task of iot applications in
+[53:21] order to minimize the enormous amount of
+[53:24] transmitting data in the network now it
+[53:27] forms three tier and user forms the tier
+[53:31] one then Edge layer or Edge nodes form
+[53:35] tier two and then Cloud forms the tier
+[53:38] three so latency model for this delay
+[53:42] analysis of different offloading
+[53:44] scenarios schemes that explores the
+[53:47] effect of computational and
+[53:49] communication Demand on each task is
+[53:52] needed to be understood that we are
+[53:55] going to see how the latency model will
+[53:58] work out in different kind of edge cloud
+[54:00] system
+[54:01] architecture now different offloading
+[54:04] decisions within the edge cloud system
+[54:07] can lead to various service time due to
+[54:09] computational resources and
+[54:11] communication types and open for AIML on
+[54:15] the task of loading issues in the edge
+[54:18] Cloud environment so this requires a
+[54:22] very complex intricacies in involved
+[54:25] thereby using the AI and ml for task of
+[54:30] loading would be more advantages that we
+[54:33] will see so here in this particular
+[54:36] architecture there sits between the
+[54:40] cloud and Edge a layer and this layer is
+[54:43] called Edge controller or E so Edge
+[54:46] controller is also sometimes called as
+[54:48] orchestrator and this is the centralized
+[54:51] component responsible for planning
+[54:53] deploying and managing applic
+[54:55] application services in the edge cloud
+[54:58] system now this Edge controller
+[55:00] communicates with other components in
+[55:02] the architecture to know the status of
+[55:04] the resources in the system that is
+[55:06] available and used and the number of iot
+[55:08] devices their applications task and
+[55:11] where these iot applications have been
+[55:13] allocated whether at the edge or through
+[55:17] the cloud so the location of edge
+[55:19] controller can be deployed in any layer
+[55:22] between the edge and the cloud and Edge
+[55:25] controller consist of the following
+[55:27] components application manager can see
+[55:30] over here application manager
+[55:34] infrastructure
+[55:35] manager monitoring and planner there are
+[55:39] four different
+[55:40] components and which are the part of
+[55:43] edge
+[55:45] controller now this for example Edge
+[55:48] controller access the independent entity
+[55:51] at the edge layer that manages all the
+[55:53] edge nodes in its control it is also
+[55:55] responsible for scheduling the
+[55:56] offloading task in order to satisfy the
+[55:58] application
+[56:00] users through Edge
+[56:04] cloud system architecture for the
+[56:09] requirements so the
+[56:12] edge controller is synchronizing its
+[56:15] data with the centralized Cloud because
+[56:17] if there is any failure other Edge node
+[56:20] can take over the responsibilities let
+[56:24] us start with
+[56:26] understanding the components so Edge
+[56:28] controller or castrator has four
+[56:30] components that we have already known
+[56:34] first is called application manager
+[56:36] infrastructure manager monitoring and
+[56:38] planner infrastructure manager is
+[56:40] responsible for managing for managing
+[56:43] the applications running in the Hedge
+[56:45] cloud system this includes the
+[56:48] requirement of application tasks such as
+[56:50] the amount of data to be transferred
+[56:53] amount of computational resources
+[56:54] required that a CPU and the latency
+[56:56] const and number of applications users
+[56:59] on each Edge notes so application
+[57:02] manager deals with understanding of the
+[57:06] requirements of resources for the
+[57:09] applications second is about the
+[57:11] infrastructure manager infrastructure
+[57:12] role of infrastructure
+[57:14] manager is to be in charge of the
+[57:17] physical resources in the entire Edge
+[57:20] cloud system architecture for instance
+[57:23] the processors networking and connected
+[57:26] devices for all Ed
+[57:28] nodes the resources which are available
+[57:31] are being used is about the
+[57:35] infrastructure manager or what are the
+[57:37] nodes which are available coming up and
+[57:39] down so Edge cloud is a virtualized
+[57:41] environment thus the component
+[57:43] responsible for virtual machines as well
+[57:46] in this context this component provides
+[57:49] the edge controller with the utilization
+[57:51] level of the virtual machines then
+[57:55] monitoring the main
+[57:57] component the main responsibility of
+[57:59] this component is to monitor the
+[58:00] application tasks such as computational
+[58:04] and communication delay computational
+[58:07] resources
+[58:09] utilization during the execution of the
+[58:11] application task in the cloud system
+[58:14] Edge cloud system furthermore detecting
+[58:17] the task failures due to the network
+[58:19] issues or shortage of computational
+[58:22] resources is the part of the monitor
+[58:24] ring planner the main role of this
+[58:27] component is to propose the scheduling
+[58:29] policy of the offloading tasks in the
+[58:32] edge cloud system and location where
+[58:35] they are they will be placed this
+[58:37] offloading task works on this component
+[58:41] and passes its result to the EC for
+[58:44] execution latency sensitive applications
+[58:47] latency sensitive applications have high
+[58:49] sensitivity to any delay ACW in the
+[58:51] communication or computational during
+[58:53] the interaction with Edge cloud system
+[58:56] for instance iot device sends the data
+[58:58] to the point that processing is complete
+[59:01] at the edge or the cloud in the back end
+[59:03] of the network and subsequent the
+[59:05] communication are produced by the
+[59:07] network in response to the received
+[59:10] results low priority applications which
+[59:14] can be offloaded and not vital as high
+[59:17] priority applications such as
+[59:19] infotainment multimedia speech
+[59:21] processing now let us take this high
+[59:24] priority application or latency
+[59:26] sensitive application such as
+[59:27] self-driving car now self-driving car
+[59:30] consist of sever several Services
+[59:32] classified these services in the
+[59:34] categories based on their latency
+[59:37] sensitive quality constraint and
+[59:39] workload
+[59:40] profile this is to be categorized for
+[59:43] communication and
+[59:45] computation based latency sensitivity so
+[59:49] first critical applications which must
+[59:51] be processed in the car's computational
+[59:53] resources for instance aut autonomous
+[59:55] driving Road Safety application second
+[59:56] high priority application which can be
+[59:59] offloaded but with a minimal uh latency
+[1:00:02] such as image AED navigation parking
+[1:00:05] navigation system traffic control and so
+[1:00:07] on third low priority applications which
+[1:00:10] can be offloaded and not vital as high
+[1:00:12] priority
+[1:00:14] applications so latency sensitive
+[1:00:17] applications such as Industrial
+[1:00:19] Automation the app under this industry
+[1:00:22] Industrial Automation industry control
+[1:00:25] robot Control process control is a type
+[1:00:30] of Industrial Automation based latency
+[1:00:34] sensitive in the healthcare industry
+[1:00:36] remote diagnosis emergency response
+[1:00:38] remote surgery are
+[1:00:41] Healthcare latency sensitive application
+[1:00:44] under healthcare industry entertainment
+[1:00:46] industry immersive experience online
+[1:00:48] gaming are some of the latency sensitive
+[1:00:50] application transport industry driver
+[1:00:54] assistance application autonomous
+[1:00:56] driving traffic management or the
+[1:00:59] latency sensitive application
+[1:01:01] manufacturing industry motion control
+[1:01:04] remote control arvr or latency sensitive
+[1:01:08] application now let us understand the
+[1:01:10] latency model for Edge cloud system
+[1:01:13] latency consideration for Edge cloud
+[1:01:15] system is an essential step toward
+[1:01:17] developing and effective scheduling
+[1:01:19] policy and modeling various offloading
+[1:01:22] decision for iot task that can increase
+[1:01:24] the quality of
+[1:01:26] service with increasing the number of
+[1:01:28] iot devices the amount of produced data
+[1:01:31] service time has been considerable as
+[1:01:33] one of the important factor to be
+[1:01:35] handled in Edge Computing additionally
+[1:01:37] using Edge Computing will enhance the
+[1:01:39] application performance in terms of
+[1:01:42] overall service time compared to the
+[1:01:44] traditional crowd system firstly task
+[1:01:47] allocation in Edge cloud system is not
+[1:01:50] only two but could be on any Edge note
+[1:01:55] moreover The Edge nodes connected in a
+[1:01:58] Loosely coupled way in a heterogeneous
+[1:02:00] Wireless environment making the process
+[1:02:03] of resource management and offloading
+[1:02:05] more
+[1:02:06] sophisticated secondly given that the
+[1:02:09] task processing is allocated among
+[1:02:12] multiple Edge notes so working
+[1:02:14] collectively and the cloud it is
+[1:02:17] challenging to make an offloading
+[1:02:19] decisions the latency models to
+[1:02:22] investigate the delay of different off
+[1:02:24] loading scenarios so we will discuss
+[1:02:26] different offloading schemes such as
+[1:02:29] offload to the local Edge their latency
+[1:02:32] model then we will talk about offloading
+[1:02:35] to local edge with the cloud that lency
+[1:02:38] model then we will talk about offloading
+[1:02:40] to local Edge and other Edge nodes and
+[1:02:44] the cloud that latency models so let us
+[1:02:47] see the latency model that is latency
+[1:02:50] to the local Edge and the cloud lets so
+[1:02:55] in one level
+[1:02:57] offloading system is offloaded to the
+[1:03:01] cloudlet or the local Edge aims to
+[1:03:04] provide the Micro Data Center that
+[1:03:06] supports iot devices within the specific
+[1:03:08] area such as coffee shop Mall centers
+[1:03:12] airport so in here the iot devices can
+[1:03:16] offload their task to be processed on
+[1:03:18] the edge or on the cloud for example
+[1:03:20] this offloading schemes provides ultra
+[1:03:23] low latency due to the avoidance of the
+[1:03:25] network back hall delays the end to end
+[1:03:28] service comprised of two delays Network
+[1:03:32] and computational delay the network
+[1:03:34] delay consists of the time sending the
+[1:03:36] data to the edge and the time to receive
+[1:03:38] the data uh receive the output from The
+[1:03:42] Edge to the iot device the computational
+[1:03:44] time is the time from arriving the task
+[1:03:47] to the edge note until the processing is
+[1:03:50] completed therefore the end to endend
+[1:03:52] Edge service time Laten
+[1:03:55] under this local Edge oblique cloudlet
+[1:04:00] is the sum of communication delay that
+[1:04:03] is and the computational delay which is
+[1:04:07] calculated as the total latency for
+[1:04:11] computing on the local Edge is equal to
+[1:04:15] time for the transmission between and
+[1:04:18] iot to the edge node off
+[1:04:23] loading that is
+[1:04:25] called T of
+[1:04:29] te
+[1:04:31] upload that means
+[1:04:34] offloading the time to offload the
+[1:04:36] entire thing to the edge node for doing
+[1:04:40] the computation
+[1:04:42] plus TC that is a that is the
+[1:04:45] computational time in the Ed
+[1:04:52] nodes Plus
+[1:04:55] the transmission time between the
+[1:05:01] iot transmission
+[1:05:05] time between the
+[1:05:09] iot to the edge node for
+[1:05:11] downloading that is called
+[1:05:14] T te
+[1:05:18] download so you can see
+[1:05:23] that
+[1:05:26] so in this formula all three components
+[1:05:29] are there so this is the computational
+[1:05:32] delay and this together will form the
+[1:05:35] the communication delay so here one and
+[1:05:40] 2 1 + 2 is a communication
+[1:05:48] delay that is mentioned over
+[1:05:52] here and and T of C that is
+[1:05:56] computational delay this is the
+[1:05:57] computational delay so total
+[1:06:00] delay for computing at the local edge
+[1:06:03] comprises of computational delay plus
+[1:06:06] communication delay
+[1:06:09] and the communication delay is
+[1:06:14] offloading the task to the edge node
+[1:06:18] that requires the communication
+[1:06:21] delay and downloading the results from
+[1:06:26] as node to the iot device download that
+[1:06:29] is also getting the results back so
+[1:06:33] communication delay involves offloading
+[1:06:35] and
+[1:06:38] downloading delays whereas computational
+[1:06:42] delay is the time which it takes to
+[1:06:46] perform the computation at the Ed node
+[1:06:49] called computational delay now in
+[1:06:51] another model where iot
+[1:06:55] device can make use of the edge node and
+[1:06:59] the cloud so the edge
+[1:07:02] Cloud together local Edge and the cloud
+[1:07:05] if we include let us understand the
+[1:07:09] latency model for this particular
+[1:07:12] architecture so in this offloading
+[1:07:14] scheme rather than relying on one Ed
+[1:07:18] node the iot task can be processed
+[1:07:21] collaboratively between EDG node and
+[1:07:25] the cloud servers this has combined
+[1:07:28] benefit of both the edge and the cloud
+[1:07:31] where the cloud has a massive Computing
+[1:07:34] massive amount of computing resources Ed
+[1:07:36] has a little lower communication time so
+[1:07:39] it device send the computational task to
+[1:07:43] the connected Edge where a part of these
+[1:07:46] task are forwarded to the cloud once the
+[1:07:49] cloud
+[1:07:50] finishes the compu will send the result
+[1:07:53] back to the The Edge and then Edge will
+[1:07:55] send it to the iot so end to end service
+[1:07:58] time is composed of the communication
+[1:08:01] time that is the time between an iot
+[1:08:03] device to the edge node and the time
+[1:08:06] between the edge node to the cloud node
+[1:08:08] computation time that is the processing
+[1:08:10] time in the edge and the processing time
+[1:08:12] in the cloud so end to endend service
+[1:08:15] time can be calculated in this following
+[1:08:18] Manor so the latency
+[1:08:21] for computing at the local edge with the
+[1:08:23] CL
+[1:08:25] out is break up into two parts
+[1:08:29] communication time that is commun
+[1:08:33] communication time comprises
+[1:08:36] of time to offload the
+[1:08:40] task to the edge node that is T of te
+[1:08:48] upload that is the transmission time
+[1:08:50] between an iot node to the edge node for
+[1:08:53] for
+[1:08:55] uploading then coming
+[1:08:59] the the computational time at the Ed
+[1:09:01] node
+[1:09:02] tce then here tce is the comp
+[1:09:07] computational time at the edge
+[1:09:09] node Then followed
+[1:09:13] by
+[1:09:15] here the transmission
+[1:09:18] time between the edge node to the cloud
+[1:09:22] for uploading that is here it is in this
+[1:09:27] form T of
+[1:09:30] TC
+[1:09:33] upload then it will take the time to do
+[1:09:36] the computation at the cloud that is T
+[1:09:40] of CC and then
+[1:09:44] downloading then it will be uh the
+[1:09:47] transmission
+[1:09:49] time uh transmission time between the
+[1:09:53] edge node to the the cloud load for
+[1:09:55] downloading so this is called
+[1:09:58] tce down TC this is called TC down sorry
+[1:10:02] this is
+[1:10:04] TC
+[1:10:05] down so this is shown here TC down and
+[1:10:11] then finally the downloading from Edge
+[1:10:14] to the iot devices called
+[1:10:18] te down this is a transmission time
+[1:10:21] between the iot to the edge node for
+[1:10:23] download loing so overall this part this
+[1:10:26] is the formula that is called latency
+[1:10:30] model is a latency to the local edge
+[1:10:33] with the cloud finally the latency to
+[1:10:36] multiple Edge nodes so here we can
+[1:10:38] understand this particular model that
+[1:10:40] it's not only one Edge node but let us
+[1:10:42] say we introduce one more Edge node but
+[1:10:45] it may be a more than such several Edge
+[1:10:48] note can be involved so iot with several
+[1:10:50] Edge nodes in the edge layer with a
+[1:10:52] cloud
+[1:10:54] let us see the latency model so three
+[1:10:56] level off loading aims to utilize more
+[1:10:58] resources at the edge layer and support
+[1:11:01] the iot device in order to reduce the
+[1:11:03] overall service time it adds another
+[1:11:06] level by considering other available
+[1:11:09] computational resources in the Ed layer
+[1:11:12] so the end to end service time is
+[1:11:13] composed of communication time there is
+[1:11:16] a time between the iot device to the Ed
+[1:11:19] node the time between the Ed node to the
+[1:11:21] other collaborative Ed nodes and the
+[1:11:23] time between the Ed node to the cloud so
+[1:11:27] the computation time is the processing
+[1:11:29] time in the edge processing time in the
+[1:11:32] other collaborative Ed node and the
+[1:11:34] processing therefore end to endend
+[1:11:35] service time can be
+[1:11:37] calculated here in this particular three
+[1:11:41] level
+[1:11:42] offloading is the time which it takes to
+[1:11:45] upload or offload the task to the edge
+[1:11:48] node then perform the computation at the
+[1:11:52] edge node then time it takes the
+[1:11:56] transmission time between Ed node to
+[1:11:57] other nearby Ed node for uploading then
+[1:12:02] performing the
+[1:12:04] computation at the other nearby Edge
+[1:12:07] nodes then time to offload from Edge to
+[1:12:12] the
+[1:12:13] cloud here it is talking
+[1:12:16] about and then time to take the
+[1:12:19] computation at the cloud and then time
+[1:12:22] to download from the cloud this time to
+[1:12:27] download and then time to download from
+[1:12:30] the other
+[1:12:32] Edge and then finally the time to
+[1:12:35] download from The Edge to the iot
+[1:12:38] devices so all this formula is being
+[1:12:42] mentioned over here so conclusion we
+[1:12:45] have covered the following topic
+[1:12:47] overview of edge intelligence and
+[1:12:50] intelligent services at the edge we have
+[1:12:53] also seen different Edge such as thick
+[1:12:56] Edge thin Edge and micro Edge the
+[1:12:58] different Paradigm of edge Computing
+[1:13:00] such as cloudlet Micro Data Centers fog
+[1:13:02] Computing M mobile Edge Computing
+[1:13:06] collaborative and Edge Computing and
+[1:13:09] Edge Computing system architecture that
+[1:13:11] includes the required component to
+[1:13:13] support scheduling offloading task of
+[1:13:16] iot applications an edge Cloud latency
+[1:13:19] model that show the impact of different
+[1:13:22] task offloading scenarios schemes for
+[1:13:25] time sensitive application in terms of
+[1:13:27] end to end service times thank
+[1:13:32] [Music]
+[1:13:47] [Music]
+[1:13:52] you
+[1:13:53] [Music]

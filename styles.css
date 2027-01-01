@@ -82,3 +82,7 @@
 .checkpoint details p{margin-bottom:0}
 .textbook-actions{margin-top:20px}
 @media(max-width:640px){.textbook-section>h2{font-size:1.25rem}.source-panel{padding:10px}.source-panel-head{flex-direction:column;align-items:stretch}.source-text{padding:9px}.chapter-btn{flex-wrap:wrap}.textbook-actions{flex-wrap:wrap}.textbook-actions .btn{flex:1}.source-page p{font-size:.91rem}}
+.lecture-video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#17202d;border-radius:8px;margin:12px 0}
+.source-deck{border:1px solid var(--line);padding:15px;border-radius:10px;margin:15px 0 20px;background:var(--white)}
+.source-deck p{margin:4px 0}
+@media(max-width:640px){.source-deck .row-between{align-items:stretch;flex-direction:column;gap:8px}}
