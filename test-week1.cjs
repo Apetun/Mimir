@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const noop=()=>{};const node=()=>({innerHTML:'',textContent:'',dataset:{},style:{},classList:{add:noop,remove:noop,contains:()=>false,toggle:noop},addEventListener:noop,focus:noop,querySelector:()=>null,querySelectorAll:()=>[],setAttribute:noop,scrollIntoView:noop});const els=new Map();const get=k=>{if(!els.has(k))els.set(k,node());return els.get(k)};
 const context={window:{scrollTo:noop,addEventListener:noop,scrollY:0},document:{querySelector:get,getElementById:k=>get('#'+k),addEventListener:noop,title:''},location:{hash:'#home'},localStorage:{getItem:()=>null,setItem:noop},setInterval:noop,setTimeout:noop,clearTimeout:noop,console,confirm:()=>true,Date};vm.createContext(context);
-for(const f of ['curriculum.js','week1.js','week1-ui.js','textbook-cloud.js','textbook-distributed.js','textbook-edge.js','textbook-algorithms.js','slide-decks.js','source-practice.js','visuals-index.js','visuals-ui.js','textbook-ui.js','mastery.js','mastery-labs.js','mastery-ui.js','app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f});
+for(const f of ['curriculum.js','week1.js','week1-ui.js','textbook-cloud.js','textbook-distributed.js','textbook-edge.js','textbook-algorithms.js','slide-decks.js','source-practice.js','visuals-index.js','visuals-ui.js','textbook-ui.js','mastery.js','mastery-labs.js','mastery-ui.js','week2-source-vault.js','app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f});
 const run=s=>vm.runInContext(s,context);
 const ls=run('lessons.filter(l=>l.week===1)');assert.equal(ls.length,4);assert.equal(ls.reduce((a,l)=>a+l.deep.chapters.length,0),17);
 assert.equal(ls.reduce((a,l)=>a+l.quiz.length,0),194);assert.equal(ls.reduce((a,l)=>a+l.interviews.length,0),87);
@@ -85,3 +85,5 @@ run("mockState={mode:'done',answers:{},deadline:0,items:examForms().find(f=>f.id
 assert.match(run("mockPage()"),/Review exact reading section/);
 assert.match(run("mockPage()"),/0 \/ 40 correct/);
 console.log('PASS: 82 source-mapped questions, 75 automatically graded exercises, 20 interview rehearsals, 17 new reading labs, 27 unique exam forms, correct answer grading and progress migration.');
+
+assert.ok(run("byId['cloud-02'].sources.some(s=>s.url==='sources/week2/slides/cloud-week2.pdf')"));
