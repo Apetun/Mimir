@@ -1,11 +1,11 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const noop=()=>{};const node=()=>({innerHTML:'',textContent:'',dataset:{},style:{},classList:{add:noop,remove:noop,contains:()=>false,toggle:noop},addEventListener:noop,focus:noop,querySelector:()=>null,querySelectorAll:()=>[],setAttribute:noop,scrollIntoView:noop});const els=new Map();const get=k=>{if(!els.has(k))els.set(k,node());return els.get(k)};
 const context={window:{scrollTo:noop,addEventListener:noop,scrollY:0},document:{querySelector:get,getElementById:k=>get('#'+k),addEventListener:noop,title:''},location:{hash:'#home'},localStorage:{getItem:()=>null,setItem:noop},setInterval:noop,setTimeout:noop,clearTimeout:noop,console,confirm:()=>true,Date};vm.createContext(context);
-for(const f of ['curriculum.js','week1.js','week1-ui.js','textbook-cloud.js','textbook-distributed.js','textbook-edge.js','textbook-algorithms.js','slide-decks.js','source-practice.js','visuals-index.js','visuals-ui.js','textbook-ui.js','app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f});
+for(const f of ['curriculum.js','week1.js','week1-ui.js','textbook-cloud.js','textbook-distributed.js','textbook-edge.js','textbook-algorithms.js','slide-decks.js','source-practice.js','visuals-index.js','visuals-ui.js','textbook-ui.js','mastery.js','mastery-labs.js','mastery-ui.js','app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context,{filename:f});
 const run=s=>vm.runInContext(s,context);
 const ls=run('lessons.filter(l=>l.week===1)');assert.equal(ls.length,4);assert.equal(ls.reduce((a,l)=>a+l.deep.chapters.length,0),17);
-assert.equal(ls.reduce((a,l)=>a+l.quiz.length,0),112);assert.equal(ls.reduce((a,l)=>a+l.interviews.length,0),67);
-assert.equal(ls.reduce((a,l)=>a+l.tasks.length,0),30);assert.equal(ls.reduce((a,l)=>a+l.code.length,0),8);
+assert.equal(ls.reduce((a,l)=>a+l.quiz.length,0),194);assert.equal(ls.reduce((a,l)=>a+l.interviews.length,0),87);
+assert.equal(ls.reduce((a,l)=>a+l.tasks.length,0),105);assert.equal(ls.reduce((a,l)=>a+l.code.length,0),25);
 for(const l of ls){assert.equal(new Set(l.quiz.map(q=>q.id)).size,l.quiz.length);assert.ok(l.quiz.every(q=>q.options.length===4&&q.answer>=0&&q.answer<4&&new Set(q.options).size===4));assert.ok(l.deep.interviews.every(q=>q.source?.url.startsWith('https://')));assert.ok(l.deep.chapters.every(c=>c.body.length>600));}
 assert.equal(run('mockItems().length'),32);assert.equal(run('new Set(mockItems().map(({q})=>q.id)).size'),32);
 assert.match(run("week1Reading(byId['cloud-01'])"),/Cloud Computing: Overview/);
@@ -51,7 +51,7 @@ assert.match(reading,/<details class="source-reference" data-source-reference="[
 assert.match(reading,/<details class="source-text" data-source-details="[^"]+"\s*>/);
 console.log('PASS: consolidated lessons in all 73 sections, 31k+ instructional words and closed optional source panels');
 console.log('PASS: 73 sequential sections, 13 Week 1 + 3 bridge source PDFs, four Edge lecture transcripts, standalone slide decks, persisted progress and chapter completion');
-console.log('PASS: Week 1 data, source links, 17 lectures, 112 MCQs, 67 interview prompts, 30 tasks, 8 examples, 32-question mock, renderer and progress compatibility.');
+console.log('PASS: Week 1 data, source links, 17 lectures, 194 MCQs, 87 interview prompts, 105 tasks, 25 examples, 32-question mock, renderer and progress compatibility.');
 const visualManifest=context.window.MIMIR_VISUALS;assert.equal(visualManifest.figureCount,138);assert.equal(Object.keys(visualManifest.sections).length,73);
 assert.equal(visualManifest.coverage.cloud.length,134);assert.equal(visualManifest.coverage.distributed.length,91);
 const allFigures=Object.values(visualManifest.sections).flat();assert.equal(new Set(allFigures.map(f=>f.id)).size,138);
@@ -65,3 +65,23 @@ for(const file of fs.readdirSync('visuals')) vm.runInContext(fs.readFileSync('vi
 for(const f of allFigures){const uri=context.window.MIMIR_VISUAL_ASSETS[f.id];assert.ok(uri.startsWith('data:image/webp;base64,'));assert.equal(Buffer.from(uri.split(',')[1],'base64').subarray(0,4).toString(),'RIFF');}
 assert.match(run("week1SourceAudit(byId['cloud-01'])"),/Slide-to-section crosswalk \(134 slides\)/);
 console.log('PASS: 138 inline figures, all 73 sections, 20 lazy-load bundles, valid WebP headers, unique figure IDs, 225 slide mappings.');
+assert.equal(run('Object.keys(MASTERY).length'),73);
+assert.equal(run('Object.keys(DRILL_BY).length'),75);
+assert.equal(run('examForms().length'),27);
+assert.equal(run("examForms().find(f=>f.id==='mastery').items.length"),40);
+assert.equal(run("examForms().find(f=>f.id==='comprehensive').items.length"),82);
+assert.ok(run('examForms().every(f=>f.items.length>0&&new Set(f.items.map(x=>x.q.id)).size===f.items.length)'));
+assert.ok(run('Object.values(TEXTBOOK).every(b=>b.sections.every(s=>s.mastery.quiz.length&&s.mastery.drills.length))'));
+assert.ok(run('Object.values(DRILL_BY).every(a=>drillGrade(a,a.kind==="number"?String(a.answer):a.answer))'));
+assert.ok(run('Object.values(DRILL_BY).every(a=>!drillGrade(a,a.kind==="number"?"":[]) )'));
+assert.ok(run('Object.values(DRILL_BY).filter(a=>a.kind==="order").every(a=>!drillGrade(a,[...a.answer].reverse()))'));
+assert.ok(run('Object.values(DRILL_BY).filter(a=>a.kind==="multi").every(a=>!drillGrade(a,[...a.answer, a.options.findIndex((_,i)=>!a.answer.includes(i))]))'));
+assert.ok(run('Object.values(DRILL_BY).every(a=>validIds.tasks.has(a.id))'));
+assert.equal(run("sanitize({version:1,tasks:{'cloud-01-ch1-s1-drill1':true}}).tasks['cloud-01-ch1-s1-drill1']"),true);
+assert.match(run("week1Reading(byId['cloud-01'])"),/Practice what you just learned/);
+assert.match(run("week1Reading(byId['cloud-01'])"),/Take lecture test/);
+assert.match(run("practice(byId['algorithms-01'])"),/Read a first-feasible capacity solver/);
+run("mockState={mode:'done',answers:{},deadline:0,items:examForms().find(f=>f.id==='mastery').items,form:'mastery'}");
+assert.match(run("mockPage()"),/Review exact reading section/);
+assert.match(run("mockPage()"),/0 \/ 40 correct/);
+console.log('PASS: 82 source-mapped questions, 75 automatically graded exercises, 20 interview rehearsals, 17 new reading labs, 27 unique exam forms, correct answer grading and progress migration.');

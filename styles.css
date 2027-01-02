@@ -116,3 +116,13 @@
 @media(max-width:640px){.figure-dialog-header{align-items:flex-start;flex-direction:column}.figure-dialog-actions{width:100%;justify-content:flex-end}}
 .figure-image img{width:auto;max-width:100%;height:auto;max-height:650px;margin:0 auto}
 .figure-image img:not([src]){width:100%;min-height:120px}
+/* Week 1 graded section practice */
+.mastery-section {border-top:1px solid var(--line,#d9dfeb);padding-top:20px;margin-top:28px}
+.mastery-section .exercise-card,.mastery-section .quiz-card {margin-top:12px}
+.mastery-drill .drill-selected {border:2px solid var(--accent,#5c75cf);background:rgba(92,117,207,.12)}
+.drill-number {display:block;width:min(100%,280px);margin:8px 0 16px;padding:12px;border:1px solid var(--line,#bdc5d4);border-radius:8px;font:inherit;color:inherit;background:var(--surface,#fff)}
+.mastery-group,.mastery-oral {margin:12px 0;border:1px solid var(--line,#d9dfeb);border-radius:10px;padding:14px}
+.mastery-group summary,.mastery-oral summary {cursor:pointer;font-weight:650}
+.mastery-group[open] summary,.mastery-oral[open] summary {margin-bottom:14px}
+.exam-controls {display:flex;flex-wrap:wrap;gap:10px}
+.exam-controls select {max-width:100%;padding:10px;border:1px solid var(--line,#d9dfeb);border-radius:8px;background:var(--surface,#fff);color:inherit;font:inherit}
